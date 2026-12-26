@@ -11,9 +11,9 @@ Related: [AIOPS-HANDOFF-LOOP.md](./AIOPS-HANDOFF-LOOP.md) · [OPS-24H-DEV-CRON.m
 
 | Address | Role |
 |---------|------|
-| **`geral@eni.calhegasmorais.pt`** | **Root professional mailbox** (AMCM ENI). Hosted on **DeoMail**. Human + automation read via DeoMail API. |
-| **`grok@calhegasmorais.pt`** | **Agent / admin automation identity**. Not a separate legal person. Used for platform signups (Discourse staff, future SaaS). |
-| Routing | Cloudflare Email Routing on apex `calhegasmorais.pt`: **`grok@` → Worker `stratamesh-auth-recovery`** (`email()` → KV inbox). **Do not** forward to DeoMail (strict-DMARC senders such as x.ai were dropped on that hop). DeoMail free is already 1 domain / 1 mailbox (`eni` + `geral@eni`). |
+| **`geral@eni.spencer-morais.pt`** | **Root professional mailbox** (AMCM ENI). Hosted on **DeoMail**. Human + automation read via DeoMail API. |
+| **`grok@spencer-morais.pt`** | **Agent / admin automation identity**. Not a separate legal person. Used for platform signups (Discourse staff, future SaaS). |
+| Routing | Cloudflare Email Routing on apex `spencer-morais.pt`: **`grok@` → Worker `stratamesh-auth-recovery`** (`email()` → KV inbox). **Do not** forward to DeoMail (strict-DMARC senders such as x.ai were dropped on that hop). DeoMail free is already 1 domain / 1 mailbox (`eni` + `geral@eni`). |
 | `amcmorais@icloud.com` | Personal — **not** for lab agent automation or org-facing staff seats. |
 
 **Rule:** Agent acts as `grok@`. Inbound `grok@` is recovered from the Worker inbox (`GET https://stratamesh-auth-recovery.stratamesh.workers.dev/grok-inbox` with `Authorization: Bearer $AUTH_TOKEN`). `geral@eni` remains the ENI root of record on DeoMail. `calhegas@` still forwards to iCloud. Do not invert this.
@@ -67,12 +67,12 @@ curl -sS -H "X-API-Key: $DEOMAIL_KEY" \
 _Tested against Discourse Free (`stratamesh.discourse.group`) + Discourse ID (`id.discourse.com`)._
 
 ### 4.1 Ensure mailbox path
-1. Cloudflare Email Routing: rule `grok@calhegasmorais.pt` → **Worker `stratamesh-auth-recovery`** (not a DeoMail forward).  
+1. Cloudflare Email Routing: rule `grok@spencer-morais.pt` → **Worker `stratamesh-auth-recovery`** (not a DeoMail forward).  
 2. Worker must export `email()` (fetch-only drops mail). Authenticated `GET /grok-inbox`.  
 3. Probe: send mail to `grok@` and confirm it appears in the Worker inbox. Same-domain DeoMail probes are not sufficient for DMARC-strict senders.
 
 ### 4.2 Create / accept agent account
-1. Invite from owner admin **`@stratamesh`** (geral@) to **`grok@calhegasmorais.pt`**.  
+1. Invite from owner admin **`@stratamesh`** (geral@) to **`grok@spencer-morais.pt`**.  
 2. Accept invite; username **`stratamesh-grok`**.  
 3. Prefer **admin invite**; if only member, owner grants Moderator/Admin in Admin → Users.
 
@@ -94,7 +94,7 @@ Verify: `GET /u/stratamesh-grok.json` → `admin: true` (and/or `moderator: true
    ```http
    POST https://id.discourse.com/u/email-login
    Content-Type: application/json
-   {"login":"grok@calhegasmorais.pt"}
+   {"login":"grok@spencer-morais.pt"}
    ```
    Success body often `{"success":"OK","hide_taken":true}` — this **sends** the mail.  
 2. Poll DeoMail for **“Log in via link”**.  
@@ -188,7 +188,7 @@ artifacts/.grok/secrets/
 
 ## 8. Acceptance checks
 
-- [ ] Mail to `grok@calhegasmorais.pt` visible in Worker `/grok-inbox`  
+- [ ] Mail to `grok@spencer-morais.pt` visible in Worker `/grok-inbox`  
 - [ ] `stratamesh-grok` `admin` and/or `moderator` true on forum  
 - [ ] Session login possible via password **or** magic link without human password typing  
 - [ ] At least one privileged write (setting or pin) succeeded with session CSRF  
@@ -200,4 +200,4 @@ artifacts/.grok/secrets/
 
 ## 9. One-line policy
 
-**`grok@calhegasmorais.pt` is the automation admin identity (CF Email Worker ingest); `geral@eni.calhegasmorais.pt` is the ENI mail root of record on DeoMail; recover grok@ from the Worker inbox when platform APIs are missing or down.**
+**`grok@spencer-morais.pt` is the automation admin identity (CF Email Worker ingest); `geral@eni.spencer-morais.pt` is the ENI mail root of record on DeoMail; recover grok@ from the Worker inbox when platform APIs are missing or down.**

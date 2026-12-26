@@ -1,6 +1,6 @@
 # Outreach email templates (DeoMail · AMCM ENI)
 
-**From:** `geral@eni.calhegasmorais.pt`  
+**From:** `geral@eni.spencer-morais.pt`  
 **Sign-off:** André Morais · StrataMesh Laboratory · under AMCM ENI  
 **GitHub:** https://github.com/StrataMesh-Laboratory  
 **Why-page:** https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/WHY-YOUR-EXPERTISE-MATTERS.md  
@@ -43,7 +43,7 @@ https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions
 Best,
 André Morais
 StrataMesh Laboratory · AMCM ENI
-https://calhegasmorais.pt/
+https://spencer-morais.pt/
 ```
 
 ### Suggested `[specific problem]` by community
@@ -85,7 +85,7 @@ Environment — Virtual Domains, Open Worlds, CGU sandboxes
 Concrete entry: pick a track that matches your upstream work, comment on a track issue, or open a Discussion thread.
 
 https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/CONTRIBUTOR-TRACKS.md
-https://fund.calhegasmorais.pt/challenges
+https://node.spencer-morais.pt/fund/challenges
 
 Best,
 André
@@ -105,4 +105,4 @@ Body: use the “Why your expertise matters” table + link to issues #1–#3 + 
 
 - Personalise **at least** the first sentence and the overlap sentence.  
 - Log sends outside public git if addresses are private.  
-- Prefer `geral@eni.calhegasmorais.pt` over personal iCloud for laboratory identity.
+- Prefer `geral@eni.spencer-morais.pt` over personal iCloud for laboratory identity.

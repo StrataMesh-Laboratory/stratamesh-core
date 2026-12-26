@@ -128,7 +128,7 @@ Same-machine dialect via `ops/bin/fog-peer-rehearsal.sh start` against live `:87
 
 | Port | node_id | /health | /gossip | /inv | oracle_live |
 |------|---------|---------|---------|------|-------------|
-| 8787 | FOG-NODE-PT-CM-001 | ok | 200 | 200 | false |
+| 8787 | FOG-NODE-PT-SM-001 | ok | 200 | 200 | false |
 | 8887 | FOG-NODE-REHEARSAL-001 | ok | 200 | 200 | false |
 
 Health snippets: both return `"ok": true`, `"version": "0.6.0-lab"`, `"oracle_live": false`. Rehearsal uses `$FOG_HOME/data/rehearsal/fog.db` + pidfile. Banner: same machine ≠ M-II.

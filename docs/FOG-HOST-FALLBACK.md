@@ -1,7 +1,7 @@
 # Fog host fallback ladder (Oracle optional / non-blocking)
 
 **Lab cut:** v0.6.0-lab · **n=2** Adversarial P1 · `oracle_live=false` until a **real remote Fog host** exists.
-**Operator:** André Manuel Calhegas Morais · FOG-NODE-PT-CM-001
+**Operator:** André Manuel Calhegas Morais · FOG-NODE-PT-SM-001
 **Purpose:** Keep desk Acts moving when Oracle Free Tier tenancy **grok90** is stuck (login/reset/Support). Oracle is **never** a hard gate for Mac Fog, MariaDB offload, EDGE pair work, or M-II planning.
 
 See also: [FOG-MARIADB-ADAPTER.md](./FOG-MARIADB-ADAPTER.md), [HYBRID-ORACLE-CF-TUNNEL.md](./HYBRID-ORACLE-CF-TUNNEL.md) (OPTIONAL), [P0-INV-TX-MULTIHOST.md](./P0-INV-TX-MULTIHOST.md), [EDGE-GROK-LOCAL.md](./EDGE-GROK-LOCAL.md).
@@ -30,7 +30,7 @@ Honesty preserved:
 
 ## 1. Primary continuous Fog (LIVE)
 
-- Process: Mac Fog `FOG-NODE-PT-CM-001` on `:8787`
+- Process: Mac Fog `FOG-NODE-PT-SM-001` on `:8787`
 - Edge front: workerd + named Cloudflare tunnel (existing Mac keepup)
 - Cadence: LaunchAgent / `fog-auto-update.sh` (g/auto-g)
 - Status: lab continuous path — desk progress does **not** wait on Oracle Support
@@ -49,7 +49,7 @@ Honesty preserved:
 
 ## 3. Complementary session host (n=2 P1)
 
-- `EDGE-GROK-CMN-001` on `:8788` — same Mac or session as Fog
+- `EDGE-GROK-SMN-001` on `:8788` — same Mac or session as Fog
 - Honest label: `same_host_as_edge_local=true` until a distinct machine
 - Useful for session/pair drills; does **not** close P0/M-II multi-host INV/TX
 
@@ -153,7 +153,7 @@ Also annotate the morning HOLD prove as superseded by noon PASS.
 | `fog_cmn` tables | **9** (transactions, meta, staff, staff_otp, subsistence_*, gossip_*) |
 | Fog `/status` `storage.backend` | **sqlite** (honest — PersistentDAG not on fog_db yet) |
 | `storage.mariadb_offload.configured` | **true** after `fog-node-run.sh` sources `load-fog-mysql.sh` |
-| LaunchAgent | `pt.calhegasmorais.fog` ProgramArguments → `deploy/mac-fog/fog-node-run.sh` |
+| LaunchAgent | `pt.spencer-morais.fog` ProgramArguments → `deploy/mac-fog/fog-node-run.sh` |
 | `oracle_live` | **false** (MariaDB ≠ remote Fog host) |
 | M-II / m2-twohost | still **HOLD** `distinct_second_host` |
 

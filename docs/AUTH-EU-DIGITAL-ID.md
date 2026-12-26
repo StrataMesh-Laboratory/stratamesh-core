@@ -4,7 +4,7 @@
 
 ## Hierarchy of means
 
-| Means | Status for CMN | Notes |
+| Means | Status for SMN | Notes |
 |-------|----------------|--------|
 | **Email + password** | **Live** | Fallback; `POST /register`, `POST /login` |
 | **Portugal CMD (Autenticação.gov)** | **Scaffold — needs AMA onboarding** | OAuth 2.0 and/or SAML as **Service Provider** |
@@ -36,7 +36,7 @@ Official technical docs: [amagovpt/doc-AUTENTICACAO](https://github.com/amagovpt
 
 - Private/lab projects must **apply** as relying party; not a public free API key  
 - Legal/DPA review for attributes received  
-- Production certs and redirect URI allow-list on calhegasmorais.pt / workers.dev  
+- Production certs and redirect URI allow-list on spencer-morais.pt / workers.dev  
 
 Until AMA credentials exist, `/auth/cmd` returns **501** with setup instructions.
 
@@ -62,7 +62,7 @@ References: [eu-digital-identity-wallet](https://github.com/eu-digital-identity-
 
 | Field | Behaviour |
 |-------|-----------|
-| `email` | From eID if released; else synthetic `nic_<hash>@id.calhegasmorais.pt` |
+| `email` | From eID if released; else synthetic `nic_<hash>@id.spencer-morais.pt` |
 | `doc_hash` | Stable hash of national identifier (not raw NIC in plaintext) |
 | `verification_status` | `verified` if LoA high + policy allows |
 | `clearance_level` | Default `basic` / `public` — **not** inferred from eID alone |

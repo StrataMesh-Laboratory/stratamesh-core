@@ -1,7 +1,7 @@
 # Discourse automation (Free plan session path)
 
 **Forum:** https://stratamesh.discourse.group  
-**Bot user:** `stratamesh-grok` (`grok@calhegasmorais.pt`) — admin via session  
+**Bot user:** `stratamesh-grok` (`grok@spencer-morais.pt`) — admin via session  
 **No Admin API keys** (Pro-gated). Uses Discourse ID password + CSRF cookie jar.
 
 ## Local tooling

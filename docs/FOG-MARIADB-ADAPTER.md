@@ -1,6 +1,6 @@
 # Fog MariaDB DSN adapter (LAB, exclusive-off)
 
-Optional local MariaDB offload for **FOG-NODE-PT-CM-001** (`n=1`).
+Optional local MariaDB offload for **FOG-NODE-PT-SM-001** (`n=1`).
 Not a mesh. `oracle_live=false`. Not workers.dev, D1, KV, R2, RDS, or a paid DB.
 
 Operator: André Manuel Calhegas Morais. Fog substrate — desk review before merge.
@@ -128,7 +128,7 @@ Optional: `fog-auto-update.sh` may call the ensure script as a soft step (docume
 
 ## Honesty
 
-- Lab single host (`FOG-NODE-PT-CM-001`). `n=1`.
+- Lab single host (`FOG-NODE-PT-SM-001`). `n=1`.
 - `oracle_live=false`, `mesh_member=false`.
 - Not a Cloudflare Worker job. Do not point this adapter at workers.dev.
 - `grok` is not MySQL root and is not SCA.

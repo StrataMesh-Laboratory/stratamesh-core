@@ -9,7 +9,7 @@ plus five named asserts on top of Track A1. The still-open multi-host gate is
 [P0-INV-TX-MULTIHOST.md](./P0-INV-TX-MULTIHOST.md). A1 itself is
 [A1-PRIVATE-MESH.md](./A1-PRIVATE-MESH.md) (one runner, three OS processes).
 
-Fog kernel **at ingest-guard landing:** `FOG-NODE-PT-CM-001` · n=1 · `oracle_live=false` · `mesh_member=false`. **Do not copy those n=1 flags as today’s live lab.** Today: n=2 pair; public `/health` n=1 is session-origin software flag.
+Fog kernel **at ingest-guard landing:** `FOG-NODE-PT-SM-001` · n=1 · `oracle_live=false` · `mesh_member=false`. **Do not copy those n=1 flags as today’s live lab.** Today: n=2 pair; public `/health` n=1 is session-origin software flag.
 
 Design source: Fog Assistant chat `c765a597` (reviewed). Bot lands because the
 Assistant PAT is `contents:write` 403.

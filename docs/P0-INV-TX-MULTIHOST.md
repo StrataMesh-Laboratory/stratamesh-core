@@ -1,7 +1,7 @@
 # P0 — Multi-host INV/TX (Stage 1 adversarial lab)
 
 **Status:** grok90 two-host INV/TX **evidence pack** — **later bar**, not the current phase name. Lab only.  
-**Current lab:** Adversarial **P1** · **v0.6.0-lab** · **n=2** (`FOG-NODE-PT-CM-001` + `EDGE-GROK-CMN-001`).  
+**Current lab:** Adversarial **P1** · **v0.6.0-lab** · **n=2** (`FOG-NODE-PT-SM-001` + `EDGE-GROK-SMN-001`).  
 **Roadmap:** [ROADMAP-PUBLIC-v0.3.md](./ROADMAP-PUBLIC-v0.3.md) Stage 1 — Adversarial lab (current).  
 **Desk:** [ops/EDGE-GROK-DESK-CONTRACT.md](../ops/EDGE-GROK-DESK-CONTRACT.md) (locked 2026-08-28).  
 **Not:** mainnet · aBFT · investment product · public testnet exit.
@@ -19,9 +19,9 @@ This page is the honesty gate for **≥2 real hosts** exchanging INV/TX.
 
 | Fact | Value |
 |------|--------|
-| Fog | `FOG-NODE-PT-CM-001` · local-process · n=1 |
+| Fog | `FOG-NODE-PT-SM-001` · local-process · n=1 |
 | Substrate | `fog_substrate=local-process` · `oracle_vm=false` · `oracle_live=false` |
-| Local EDGE | `EDGE-GROK-CMN-001` on `:8788` · **same host** as Fog `:8787` |
+| Local EDGE | `EDGE-GROK-SMN-001` on `:8788` · **same host** as Fog `:8787` |
 | `same_host_as_edge_local` | `true` |
 | Local `GET /inv` | genesis-only (`tx_count=1`) |
 | Local `POST /gossip` / `POST /tx/ingest` | handlers exist in `src/node_persistent.py`; **not wired to a second machine** |
@@ -29,8 +29,8 @@ This page is the honesty gate for **≥2 real hosts** exchanging INV/TX.
 | Resource-proof MVP | landed (`src/resource_proof.py`, class `compute`, in-process) |
 | Process-gossip CI | landed (PR #7 / `src/test_process_gossip.py`) — still one machine |
 | Oracle tenancy grok90 | incident `260826-001576` · second host waits |
-| Pages origin | https://calhegasmorais.pt/ · fail-open · source of truth |
-| calhegasmorais.grok.me | **unbound** |
+| Pages origin | https://spencer-morais.pt/ · fail-open · source of truth |
+| spencer-morais.pt | **unbound** |
 
 Do not claim mesh. Do not treat Worker `stratamesh-gossip` peer lists as multi-host INV/TX.
 
@@ -44,7 +44,7 @@ P0 exits only when **two distinct machines** sustain INV/TX. Host identity is th
 
 | Host | Where | Process |
 |------|--------|---------|
-| **A — Fog** | grok90 Oracle Always Free VM (incident `260826-001576` recovered) | `node_persistent.py --port 8787 --id FOG-NODE-PT-CM-001` (or a distinct fog id if local-temp keeps the name) |
+| **A — Fog** | grok90 Oracle Always Free VM (incident `260826-001576` recovered) | `node_persistent.py --port 8787 --id FOG-NODE-PT-SM-001` (or a distinct fog id if local-temp keeps the name) |
 | **B — this box** | EDGE-GROK local machine that is **not** the grok90 VM | Fog or EDGE process that speaks INV/TX |
 
 Required fingerprints — **all** of:
@@ -65,7 +65,7 @@ A third host is welcome later (roadmap ≥2–3 peers). Two is the P0 floor.
 | `testnet_launcher.py --nodes 3` / `test_process_gossip.py` | A1: one Actions runner, three PIDs. Documented as not multi-host. |
 | `multi_node_sim.py` / `protocol_benchmark.py` | In-process. No OS boundary. |
 | Two Docker/containers/cgroups on this box | Same physical host as EDGE. Not grok90. |
-| CF Worker `stratamesh-gossip` listing `EDGE-GROK-CMN-001` | Observer identity on Free Workers, not a Fog DAG peer. STASIS/HOLD under INC-1027. |
+| CF Worker `stratamesh-gossip` listing `EDGE-GROK-SMN-001` | Observer identity on Free Workers, not a Fog DAG peer. STASIS/HOLD under INC-1027. |
 | `workers.dev` hop as the "second host" | Forbidden rail. Not a Fog. |
 | Pages origin / Project Space srcdoc mirror | Document surface. Not INV/TX. |
 | In-process I1–I6 or resource-proof CI green | Landed; not mesh. |
@@ -137,7 +137,7 @@ A GitHub artifact / PR comment, not a marketing sentence:
 
 ```text
 p0_inv_tx_multihost:
-  host_a: { role: fog, where: grok90, ocid: …, node_id: FOG-NODE-PT-CM-001, inv_len: N }
+  host_a: { role: fog, where: grok90, ocid: …, node_id: FOG-NODE-PT-SM-001, inv_len: N }
   host_b: { role: box,  where: edge-local, hostname: …, node_id: …, inv_len: N }
   same_host: false
   oracle_live: true
@@ -171,7 +171,7 @@ Reserved peak `R = remaining / hours_left`. SuperGrok does **not** refill Cloudf
 
 | Rail | Now | Probe rule |
 |------|-----|------------|
-| `cf-worker-req` | **STASIS** consume=0 until **2026-08-29T00:00:00Z**, then Q-gated ALLOW, hold `R` through 31 Aug | Multi-host INV/TX **must not** GET/POST Workers (`edge.calhegasmorais.pt`, `*.workers.dev`, gossip/status/aiops ingest). After refill: **one** Orchestrator `/health` on Pages origin — never `/actions`, never workers.dev. |
+| `cf-worker-req` | **STASIS** consume=0 until **2026-08-29T00:00:00Z**, then Q-gated ALLOW, hold `R` through 31 Aug | Multi-host INV/TX **must not** GET/POST Workers (`edge.spencer-morais.pt`, `*.workers.dev`, gossip/status/aiops ingest). After refill: **one** Orchestrator `/health` on Pages origin — never `/actions`, never workers.dev. |
 | `hf-inference` | **HOLD** remaining 0, `canPay=false` until **2026-09-01T00:00:00Z** | No inference. No Worker `HF_TOKEN`. No AI Gateway. Hub whoami/catalog/static commits stay LIVE. |
 | `aiops-actions` | hard_cap **0** | Forbidden. |
 | `cf-cron` | 5/5 | No 6th. |
@@ -193,7 +193,7 @@ FORBIDDEN until the matching rail is ALLOW **and** Q-gated:
 - Live Worker HTTP (`/api/v1/gossip/peers`, edge `/status`, status `/ingest`, AIOps `/actions`)
 - ~3 Hz host-walks
 - HF inference, bucket pull, Challenge 0
-- Publishing calhegasmorais.grok.me
+- Publishing spencer-morais.pt
 - Partial Direct Upload of Pages (would wipe `/roadmap`, `/clp`)
 
 If `decide(rail)` returns STASIS or HOLD, write a six-line note and stop. No retry-loop.
@@ -225,7 +225,7 @@ Oracle chase remains incident `260826-001576` (**optional**). Second host waits 
 Operator (André) provisions the VM. Bot then:
 
 1. **Record the host.** OCID, region, image, `uname -a`, public IP (or "tunnel-only"), `node_id`. Write GitHub first (`ops/HANDOFF-LATEST.md`, this page's status table).
-2. **Install Fog on the VM** per `HYBRID-ORACLE-CF-TUNNEL.md`: `node_persistent.py --port 8787`, systemd, SQLite on disk. Do not open 8787 to the world; cloudflared → `fog.calhegasmorais.pt` (or chosen hostname).
+2. **Install Fog on the VM** per `HYBRID-ORACLE-CF-TUNNEL.md`: `node_persistent.py --port 8787`, systemd, SQLite on disk. Do not open 8787 to the world; cloudflared → `node.spencer-morais.pt` (or chosen hostname).
 3. **Clear temp markers** (`version: 0.2.1-lab-temp`, `source: Grok managed temporary Fog`) on the next honest publish. Local-process on this box may keep running as a different peer, not as a second name for the same Fog.
 4. **Wire INV/TX** between grok90 `:8787` and this box using `mesh_sync.sync_pair` over SSH/tunnel. Turn on `POST /gossip` only if the envelope is useful; HTTP INV/TX is enough for P0.
 5. **Run the honesty checks** in §2.3. Produce the evidence pack in §2.4. Post it to the PR and t/20 (Discourse cap 6/Lisbon day).
@@ -243,7 +243,7 @@ Bot does not click Upgrade, add a 6th cron, PUT Workers/D1, ingest via `stratame
 | CF cron | 5/5 · no 6th |
 | Worker `HF_TOKEN` / AI Gateway | do not create |
 | RealworldQA bucket on Fog | never |
-| calhegasmorais.grok.me | unbound until desk says publish (preview already srcdoc-mirrors Pages; still not bound) |
+| spencer-morais.pt | unbound until desk says publish (preview already srcdoc-mirrors Pages; still not bound) |
 | Pages Direct Upload | no partial land (wipes `/roadmap`, `/clp`) |
 | Public "mesh is live" / mainnet / aBFT / investment copy | never from this page |
 | Challenge 0 | unfunded |
@@ -287,4 +287,4 @@ Assistant (Project Space) does not chase Oracle, mail, t/20, or Hub. One shot: t
 
 Document version: P0-INV-TX-MULTIHOST · 2026-08-28 · LAB
 
-Node: FOG-NODE-PT-CM-001 · n=1 · oracle_live=false
+Node: FOG-NODE-PT-SM-001 · n=1 · oracle_live=false

@@ -1,7 +1,7 @@
 # IoT Edge — StrataMesh / Nó Calhegas Morais
 
 **Versão:** 2.1.0-universal  
-**Base:** `https://stratamesh-iot.stratamesh.workers.dev` · domínio `https://calhegasmorais.pt/iot`
+**Base:** `https://stratamesh-iot.stratamesh.workers.dev` · domínio `https://spencer-morais.pt/iot`
 
 ## Princípios
 

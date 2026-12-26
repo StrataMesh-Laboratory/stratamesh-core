@@ -3,7 +3,7 @@
 ## Roster (real ACB IDs)
 | ACB | Role | Labour category | Rate (STRATA/h) |
 |-----|------|-----------------|-----------------|
-| ACB-ORCH-CMN-001 | Orchestrator lead | orchestration | 3.0 |
+| ACB-ORCH-SMN-001 | Orchestrator lead | orchestration | 3.0 |
 | ACB-AIOPS-devops | DevOps | devops | 1.5 |
 | ACB-AIOPS-security | Security | security | 1.8 |
 | ACB-AIOPS-analysis | Analysis | analysis | 1.6 |
@@ -18,8 +18,8 @@
 
 ## Holonic placement
 - Sandbox draft: `sbx_9bed54e8-880` (AIOps roster UGC)
-- Virtual Domain: `realm_1f20890b` (CMN AIOps Realm)
-- DAG vertex: `metaverse_acb_roster` anchored from FOG-NODE-PT-CM-001
+- Virtual Domain: `realm_1f20890b` (SMN AIOps Realm)
+- DAG vertex: `metaverse_acb_roster` anchored from FOG-NODE-PT-SM-001
 
 ## Live contracts (examples)
 - CTR devops completed (0.75 STRATA paid)

@@ -1,12 +1,12 @@
 # Lab hygiene log — 2026-08-25
 
-Executed from diagnostic (FOG-NODE-PT-CM-001), **without** enabling Bot Fight / crawler blocks for legitimate AI or search bots.
+Executed from diagnostic (FOG-NODE-PT-SM-001), **without** enabling Bot Fight / crawler blocks for legitimate AI or search bots.
 
 ## Done
 
 | Action | Result |
 |--------|--------|
-| DNS `cpanel.calhegasmorais.pt` A | **Deleted** (legacy origin surface) |
+| DNS `cpanel.spencer-morais.pt` A | **Deleted** (legacy origin surface) |
 | DNS `_dnslink` TXT | **Deleted** (stale May-2026 CID; re-add when current site root CID is pinned) |
 | Workers deleted (unbound, no routes) | contribution, contribution-portal, cpanel-proxy, edge-cmn-01/02, ipfs-pinner, kyc, kyc-ocr, portal, ui |
 | Worker count | **56 → 46** |

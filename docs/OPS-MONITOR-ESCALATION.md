@@ -1,15 +1,15 @@
 # Platform ops final — monitoring, escalation, edge desk
 
-**As of:** 2026-08-26 · **Lab only** · Agent `grok@calhegasmorais.pt` (external assistant)
+**As of:** 2026-08-26 · **Lab only** · Agent `grok@spencer-morais.pt` (external assistant)
 
 ## Always-on surfaces (Cloudflare)
 
 | Component | URL / role |
 |-----------|------------|
-| Fog status | https://status.calhegasmorais.pt/ |
-| Edge desk UI | https://edge.calhegasmorais.pt/ |
-| AIOps actions | https://aiops.calhegasmorais.pt/actions |
-| Gossip peers | https://calhegasmorais.pt/api/v1/gossip/peers (live health-checked edge) |
+| Fog status | https://status.spencer-morais.pt/ |
+| Edge desk UI | https://edge.spencer-morais.pt/ |
+| AIOps actions | https://aiops.spencer-morais.pt/actions |
+| Gossip peers | https://spencer-morais.pt/api/v1/gossip/peers (live health-checked edge) |
 | AIOps cron | hourly `stratamesh-aiops` 1.7.1 |
 
 ## Grok Automations (Europe/Lisbon)
@@ -47,8 +47,8 @@ Local processes run while the session host is up (idle priority). **24/7 truth**
 ## Quick verify
 
 ```bash
-curl -s https://edge.calhegasmorais.pt/health
-curl -s https://calhegasmorais.pt/api/v1/gossip/peers | jq .count
+curl -s https://edge.spencer-morais.pt/health
+curl -s https://spencer-morais.pt/api/v1/gossip/peers | jq .count
 bash artifacts/ops-monitor/bin/monitor-status
 bash artifacts/edge-grok/bin/edge-status
 ```

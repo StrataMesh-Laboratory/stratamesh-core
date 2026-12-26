@@ -2,7 +2,7 @@
 
 **Status:** laboratory architecture — v0.6.0-lab, not mainnet.  
 **Integrates:** [FOG-APPLIANCE.md](FOG-APPLIANCE.md) · [FOG-INFRASTRUCTURE.md](FOG-INFRASTRUCTURE.md) · stratamesh-core protocol.  
-**Pages:** <https://calhegasmorais.pt/fog-stack>
+**Pages:** <https://spencer-morais.pt/fog-stack>
 
 Physical substrate (S0–S1) + node runtime + evidence + DAG/gossip + STRATA receipts + holonic apps (S2–S6). Spine object: **ResourceOffer → Receipt → settlement**. The node is not a trusted oracle.
 
@@ -14,7 +14,7 @@ The important shift is this:
 
 The infrastructure/appliance documents describe the physical substrate. The StrataMesh repositories describe the protocol and economic layer that turns that substrate into a coordinated resource network.
 
-I checked the current public lab state and the two key repositories. The lab currently describes itself as a DLT for Fog/Edge resource coordination and STRATA settlement, with FOG-NODE-PT-CM-001 as the reference node. The current core is v0.6.0-lab, explicitly still laboratory/adversarial-lab rather than mainnet. 
+I checked the current public lab state and the two key repositories. The lab currently describes itself as a DLT for Fog/Edge resource coordination and STRATA settlement, with FOG-NODE-PT-SM-001 as the reference node. The current core is v0.6.0-lab, explicitly still laboratory/adversarial-lab rather than mainnet. 
 
 1. The real StrataMesh stack
 
@@ -58,22 +58,22 @@ That distinction is extremely important.
 
 ⸻
 
-2. What calhegasmorais.pt actually represents
+2. What spencer-morais.pt actually represents
 
 The public site should be understood as the Node surface, not as StrataMesh itself.
 
 The current lab documentation exposes several surfaces:
 
-* calhegasmorais.pt — node/site surface
-* fog.calhegasmorais.pt — Fog service
-* gossip.calhegasmorais.pt — gossip surface
-* origin.calhegasmorais.pt — origin/archive surface
-* status.calhegasmorais.pt — operational status
+* spencer-morais.pt — node/site surface
+* node.spencer-morais.pt — Fog service
+* gossip.spencer-morais.pt — gossip surface
+* origin.spencer-morais.pt — origin/archive surface
+* status.spencer-morais.pt — operational status
 * academy / hub / fund surfaces around the ecosystem. 
 
 So conceptually:
 
-calhegasmorais.pt
+spencer-morais.pt
        │
        ├── identity
        ├── human interface
@@ -81,7 +81,7 @@ calhegasmorais.pt
        ├── CLP / temporal layer
        ├── public service endpoints
        │
-       └── FOG-NODE-PT-CM-001
+       └── FOG-NODE-PT-SM-001
                     │
                     └── StrataMesh Core
 
@@ -89,7 +89,7 @@ This is much closer to a physical-digital node than to a conventional website.
 
 The repository identifies the node as:
 
-FOG-NODE-PT-CM-001
+FOG-NODE-PT-SM-001
 
 in Lisbon, with AMCM ENI as operator and the StrataMesh Laboratory as the associated laboratory. 
 
@@ -134,7 +134,7 @@ This is the part that connects directly to your infrastructure/appliance documen
 The physical node produces something like:
 
 {
-  "node": "FOG-NODE-PT-CM-001",
+  "node": "FOG-NODE-PT-SM-001",
   "compute": {
     "cpu": "...",
     "cores": 8,
@@ -324,7 +324,7 @@ For example:
 
 Receipt #8472
 Provider:
-    FOG-NODE-PT-CM-001
+    FOG-NODE-PT-SM-001
 Consumer:
     SCA-XYZ
 Resource:
@@ -638,9 +638,9 @@ This is the point where energy-aware Fog computing becomes a first-class StrataM
 
 The current repository says the lab has moved into an adversarial P1 stage with two hosts:
 
-FOG-NODE-PT-CM-001
+FOG-NODE-PT-SM-001
         +
-EDGE-GROK-CMN-001
+EDGE-GROK-SMN-001
 
 and identifies two major tracks:
 
@@ -925,7 +925,7 @@ That’s the architecture I see emerging from the actual repositories.
 
 20. And that gives us a much sharper definition of the Calhegas Morais node
 
-I would define FOG-NODE-PT-CM-001 as:
+I would define FOG-NODE-PT-SM-001 as:
 
 A physically instantiated StrataMesh resource node whose infrastructure, compute capacity, network connectivity, energy state, execution state and evidence state are continuously observable and can participate in Fog/Edge resource coordination and STRATA settlement.
 
@@ -939,7 +939,7 @@ The current node repository already separates the reference node’s identity/op
 
 I would now stop thinking of the three projects as separate things:
 
-calhegasmorais.pt
+spencer-morais.pt
 stratamesh-laboratory
 physical Fog appliance
 
@@ -963,7 +963,7 @@ and instead define them as three manifestations of one architecture:
 
 stratamesh-core is the protocol brain.
 calhegas-morais-node is the reference-node identity/operational package.
-calhegasmorais.pt is the public/digital surface.
+spencer-morais.pt is the public/digital surface.
 The Fog Appliance is the physical resource engine.
 The Fog Infrastructure is what makes that resource continuously available.
 

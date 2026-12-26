@@ -1,13 +1,13 @@
 # api.edge — integration management API
 
-**Managed by:** `EDGE-GROK-CMN-001` · **agent:** `grok@calhegasmorais.pt` (external assistant) · **lab only**
+**Managed by:** `EDGE-GROK-SMN-001` · **agent:** `grok@spencer-morais.pt` (external assistant) · **lab only**
 
 ## Hosts
 
 | Host | Status |
 |------|--------|
-| https://api.edge.calhegasmorais.pt | DNS + route (propagate) |
-| https://api-edge.calhegasmorais.pt | Alias (propagate) |
+| https://api.edge.spencer-morais.pt | DNS + route (propagate) |
+| https://api-edge.spencer-morais.pt | Alias (propagate) |
 | https://stratamesh-edge-api.stratamesh.workers.dev | **Live now** |
 
 ## Endpoints
@@ -47,7 +47,7 @@ Rejected fields matching `secret|password|private_key|api_key|token` (except doc
 - Write = lab catalog only (`registered_lab`, `mesh_member: false`)
 - Mesh listing still requires fog health-check of public `/health`
 - KV TTL 90 days for voluntary registrations
-- Desk UI: https://edge.calhegasmorais.pt/
+- Desk UI: https://edge.spencer-morais.pt/
 
 ## Example
 

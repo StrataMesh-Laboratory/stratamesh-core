@@ -21,5 +21,5 @@ python3 test_fog_ledger_invariants.py
 ```
 
 Honesty banner in the test module states single-host STRATAGROK lab
-(FOG-NODE-PT-CM-001 + EDGE-GROK-CMN-001). Passing these tests is not
+(FOG-NODE-PT-SM-001 + EDGE-GROK-SMN-001). Passing these tests is not
 mesh membership, Oracle VM, aBFT, or mainnet.

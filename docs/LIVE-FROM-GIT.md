@@ -1,6 +1,6 @@
 # Live from git
 
-Apex `calhegasmorais.pt/*` is `stratamesh-spa`. Home HTML is **D1** `site_content_chunks`, not the file in git.
+Apex `spencer-morais.pt/*` is `stratamesh-spa`. Home HTML is **D1** `site_content_chunks`, not the file in git.
 
 `.github/workflows/live-from-git.yml` on `main`:
 

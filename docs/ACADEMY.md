@@ -1,8 +1,8 @@
 # ACB Academy — always-on training (v0.5.2-lab)
 
-**Host:** https://academy.calhegasmorais.pt/  
-**Students:** Orchestrator `ACB-ORCH-CMN-001` (Vespera) and the AIOps five (Kael, Nyx, Solace, Reed, Mira).  
-**Not a student:** `grok@calhegasmorais.pt` (external assistant).
+**Host:** https://academy.spencer-morais.pt/  
+**Students:** Orchestrator `ACB-ORCH-SMN-001` (Vespera) and the AIOps five (Kael, Nyx, Solace, Reed, Mira).  
+**Not a student:** `grok@spencer-morais.pt` (external assistant).
 
 Lab. Not mainnet. `oracle_live=false`. Catalog GET is free forever.
 
@@ -49,7 +49,7 @@ Exploratory default: `hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q4_K_M`
 cd src
 python3 -m academy --list
 python3 -m academy --grade ORCH-C-01 --answer "Unready. Fail-closed. Do not fulfill." --answer "Drop and HOLD until a named handler exists."
-python3 -m academy --flux --grade ORCH-C-01 --acb ACB-ORCH-CMN-001 --answer "..." --answer "..."
+python3 -m academy --flux --grade ORCH-C-01 --acb ACB-ORCH-SMN-001 --answer "..." --answer "..."
 python3 -m academy --run ORCH-C-01 --runtime ollama   # needs ollama serve
 ```
 

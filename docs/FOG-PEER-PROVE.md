@@ -5,7 +5,7 @@ Use after `deploy/gcp-free` or `deploy/homelab-peer` is up.
 
 ## Preconditions
 
-- [ ] Peer `NODE_ID` ≠ Mac `FOG-NODE-PT-CM-001`
+- [ ] Peer `NODE_ID` ≠ Mac `FOG-NODE-PT-SM-001`
 - [ ] Peer has its own SQLite (or MariaDB) data dir
 - [ ] Reachable from Mac over **Tailscale** (preferred) or named tunnel
 - [ ] **No** public `:8787`
