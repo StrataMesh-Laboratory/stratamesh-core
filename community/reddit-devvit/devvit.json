@@ -8,8 +8,8 @@
     "http": {
       "enable": true,
       "domains": [
-        "calhegasmorais.pt",
-        "www.calhegasmorais.pt",
+        "spencer-morais.pt",
+        "www.spencer-morais.pt",
         "api.github.com",
         "discord.com",
         "discordapp.com"
