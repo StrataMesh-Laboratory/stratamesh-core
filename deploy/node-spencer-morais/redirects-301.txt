@@ -1,0 +1,4 @@
+# Redirects 301 legado -> canónico (preparado, sem apagar origem)
+fund.calhegasmorais.pt/* https://node.spencer-morais.pt/fund/:splat 301
+fog.calhegasmorais.pt/* https://node.spencer-morais.pt/:splat 301
+calhegasmorais.pt/* https://spencer-morais.pt/:splat 301
