@@ -8,8 +8,8 @@
   "note": "v0 stubs \u2014 desk teachers fill protocolar measurements + qualitative adjustments/recognitions. Not a desk KPI meter.",
   "students": [
     {
-      "acb_id": "ACB-ORCH-CMN-001",
-      "sca_id": "SCA-ORCH-CMN-001",
+      "acb_id": "ACB-ORCH-SMN-001",
+      "sca_id": "SCA-ORCH-SMN-001",
       "name": "Vespera",
       "role": "orchestrator",
       "formation_id": "ORCH-C-03",

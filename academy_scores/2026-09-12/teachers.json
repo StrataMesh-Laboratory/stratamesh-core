@@ -21,12 +21,12 @@
     {
       "id": "fog-assistant",
       "role": "external_assistant",
-      "label": "CMN FOG ASSISTANT"
+      "label": "SMN FOG ASSISTANT"
     },
     {
       "id": "edge-assistant",
       "role": "external_assistant",
-      "label": "CMN EDGE ASSISTANT"
+      "label": "SMN EDGE ASSISTANT"
     },
     {
       "id": "stratagrok",
