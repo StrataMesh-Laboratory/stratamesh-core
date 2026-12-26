@@ -3,7 +3,7 @@
 > **Superseded as current** by **v0.6.0-lab** (via debug precursor **v0.5.2-dev**); historical cut unchanged.
 
 
-**Historical lab cut (2026-09-02).** Adversarial LAB **P1**. Mesh **n=2** (`FOG-NODE-PT-CM-001` + `EDGE-GROK-CMN-001`). Not 0.4.1. Public `/health` n=1 origin=session mac_live=false is a session-origin software flag, not lab n=1.
+**Historical lab cut (2026-09-02).** Adversarial LAB **P1**. Mesh **n=2** (`FOG-NODE-PT-SM-001` + `EDGE-GROK-SMN-001`). Not 0.4.1. Public `/health` n=1 origin=session mac_live=false is a session-origin software flag, not lab n=1.
 
 Pre-release after v0.5.0-lab. Same kits (Fog macOS / Edge iOS), plus:
 

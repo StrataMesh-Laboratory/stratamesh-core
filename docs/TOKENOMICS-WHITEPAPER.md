@@ -59,7 +59,7 @@ Buyer holds STRATA → spends on network / tokenisation / subsistence
 | Real EUR/BTC rails | ❌ still lab intent (`tx_hash` / pending) |
 | Pre-policy genesis balances | tagged `lab_genesis_pre_policy` (treasury / domain); test dust zeroed |
 
-**UNCLASSIFIED // FOG-NODE-PT-CM-001**
+**UNCLASSIFIED // FOG-NODE-PT-SM-001**
 
 ## Resource versus function
 

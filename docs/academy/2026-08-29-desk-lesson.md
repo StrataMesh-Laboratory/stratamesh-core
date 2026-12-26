@@ -4,8 +4,8 @@
 
 **This is TRAINING, not a torch pass.** No new Worker crons. No wrangler deploy. No `workers.dev`. No 6th CF cron. LAB only. No investment claims.
 
-**Students:** Orchestrator `SCA-ORCH-CMN-001` and the AIOps team (devops / security / analysis / mesh / economy).
-**Not a student / not an SCA:** `grok@calhegasmorais.pt` is Fog `external_assistant` at secret. Holonic layer (see `docs/HOLONIC-LAYERS.md`): Orchestrator + AIOps sit in **SO do Metaverso**; grok@ does not.
+**Students:** Orchestrator `SCA-ORCH-SMN-001` and the AIOps team (devops / security / analysis / mesh / economy).
+**Not a student / not an SCA:** `grok@spencer-morais.pt` is Fog `external_assistant` at secret. Holonic layer (see `docs/HOLONIC-LAYERS.md`): Orchestrator + AIOps sit in **SO do Metaverso**; grok@ does not.
 
 **Unready rule (fail closed):** missing handlers **or** empty `next_actions` = **unready**. Do not fulfill. Do not ship. Do not pass the torch. Green + empty `mandatory_actions` in `stratamesh.handoff.v1` is HOLD-success for the *handoff snapshot* (`docs/AIOPS-HANDOFF-LOOP.md`); it is **not** a claim that Orchestrator/AIOps can run desk jobs.
 
@@ -32,8 +32,8 @@ If a handler is missing for a `verb` you emit, drop the action and stay HOLD. In
 
 | Surface | Chat id (prefix) | Owns | Must not |
 |---------|------------------|------|----------|
-| **CMN FOG ASSISTANT** | `c765a597` (project Nó Calhegas Morais / STRATAMESH LAB) | Fog protocol, ingest-guard design, Fog MariaDB DSN (`fog_cmn`, `FOG_MYSQL_URL`), host fingerprint on `:8787` | EDGE desk UI, grok.me publish, mixing MariaDB into EDGE |
-| **CMN EDGE ASSISTANT** | `57f83a9d` | EDGE preview **consume-origin** of `https://edge.calhegasmorais.pt/` (unpublished) | Fog SQLite/MariaDB, `FOG_MYSQL_URL`, phpMyAdmin, ingest-guard |
+| **SMN FOG ASSISTANT** | `c765a597` (project Nó Calhegas Morais / STRATAMESH LAB) | Fog protocol, ingest-guard design, Fog MariaDB DSN (`fog_cmn`, `FOG_MYSQL_URL`), host fingerprint on `:8787` | EDGE desk UI, grok.me publish, mixing MariaDB into EDGE |
+| **SMN EDGE ASSISTANT** | `57f83a9d` | EDGE preview **consume-origin** of `https://edge.spencer-morais.pt/` (unpublished) | Fog SQLite/MariaDB, `FOG_MYSQL_URL`, phpMyAdmin, ingest-guard |
 
 Rules you will enforce:
 
@@ -53,7 +53,7 @@ Baseline: `docs/RELEASE-v0.2.2-lab.md` + `docs/CHANGELOG-LAB.md`.
 | Cut | **v0.2.2-lab**. Ingest guard is `0.2.3-lab-wip` on top — n=1 kernel evidence only |
 | P0 | **OPEN.** Gate: `docs/P0-INV-TX-MULTIHOST.md`. Process ingest (`docs/P0-PROCESS-INV-TX.md`, #48) **does not close** it |
 | Out of this cut | **#16** Worker gossip · **#36** on-graph STRATA (NFT/ACB/user) |
-| Kernel | `FOG-NODE-PT-CM-001` n=1 · `oracle_live=false` · `mesh_member=false` · `same_host_as_edge_local=true` |
+| Kernel | `FOG-NODE-PT-SM-001` n=1 · `oracle_live=false` · `mesh_member=false` · `same_host_as_edge_local=true` |
 | Lab | Not mainnet · not aBFT · not an investment product |
 
 A1 (`src/test_process_gossip.py`) is one Actions runner / three OS processes. That is **not** two hosts.
@@ -105,8 +105,8 @@ No `renovate create-all`. No concurrent PR storm (`prConcurrentLimit: 5` is alre
 
 ## 5. EDGE preview / grok.me
 
-- EDGE Assistant (`57f83a9d`) **consume-origin** of `https://edge.calhegasmorais.pt/`. Preview is **unpublished**.
-- `https://calhegasmorais.grok.me` is **HOLD** (unbound / 404). Do not click Publish. Pages origin `https://calhegasmorais.pt/` stays source of truth (fail-open).
+- EDGE Assistant (`57f83a9d`) **consume-origin** of `https://edge.spencer-morais.pt/`. Preview is **unpublished**.
+- `https://spencer-morais.pt` is **HOLD** (unbound / 404). Do not click Publish. Pages origin `https://spencer-morais.pt/` stays source of truth (fail-open).
 - Do not probe Worker chat/API to "align" preview.
 
 ---

@@ -1,7 +1,7 @@
 # StrataMesh Core — v0.2.0-lab
 
 **Date:** 2026-08-10  
-**Node:** FOG-NODE-PT-CM-001 (Calhegas Morais)  
+**Node:** FOG-NODE-PT-SM-001 (Calhegas Morais)  
 **Scope:** Reference implementation — **not mainnet**
 
 ## What this is

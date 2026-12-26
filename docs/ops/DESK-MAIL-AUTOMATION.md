@@ -1,15 +1,15 @@
 # automation.desk@ — general collegium desk mail
 
-**Address:** `automation.desk@calhegasmorais.pt`  
-**Standing:** `external_assistant` for the automation desk (CMN) — identity used by **all six** desk agents for collegium send/receive and for auth where an email identity is required.  
+**Address:** `automation.desk@spencer-morais.pt`  
+**Standing:** `external_assistant` for the automation desk (SMN) — identity used by **all six** desk agents for collegium send/receive and for auth where an email identity is required.  
 **Not** Gmail. **Not** DeoMail / ENI `geral@eni`. **Not** workers.dev as an Assistant fetch target. Apex MX unchanged.
 
 ## Split vs `grok@`
 
 | Mailbox | Who | Purpose |
 |---------|-----|---------|
-| `grok@calhegasmorais.pt` | STRATAGROK + Fog/EDGE Assistant **digest path only** | **Private** Bot/Fog/EDGE gateway. Maildir `/home/box/mail/grok` (grok-mail-sync). Keep as-is — **not** general desk cloud auth. |
-| `automation.desk@calhegasmorais.pt` | **All six:** stratagrok, hermes, opencode, openclaw, fog-assistant, edge-assistant | **General collegium** shared staff mail + **canonical general desk cloud auth**. Shared client + per-agent config pointers. |
+| `grok@spencer-morais.pt` | STRATAGROK + Fog/EDGE Assistant **digest path only** | **Private** Bot/Fog/EDGE gateway. Maildir `/home/box/mail/grok` (grok-mail-sync). Keep as-is — **not** general desk cloud auth. |
+| `automation.desk@spencer-morais.pt` | **All six:** stratagrok, hermes, opencode, openclaw, fog-assistant, edge-assistant | **General collegium** shared staff mail + **canonical general desk cloud auth**. Shared client + per-agent config pointers. |
 
 Fog/EDGE Assistants still get **sanitized digests** of `grok@` via STRATAGROK for the Assistant Act path. Collegium operational mail uses `automation.desk@`.
 
@@ -19,8 +19,8 @@ André HALTED `grok@` for **general desk cloud auth**. Canonical:
 
 | Identity | Scope |
 |----------|-------|
-| `automation.desk@calhegasmorais.pt` | **General desk** — GCP/hyperscaler Always Free, collegium SaaS (new), `external_assistant` mail, NEW cloud accounts |
-| `grok@calhegasmorais.pt` | **Private Bot/Fog/EDGE gateway** only — Maildir grok-mail-sync, SuperGrok/Assistants if tied, x.ai reset, staff grok gateway |
+| `automation.desk@spencer-morais.pt` | **General desk** — GCP/hyperscaler Always Free, collegium SaaS (new), `external_assistant` mail, NEW cloud accounts |
+| `grok@spencer-morais.pt` | **Private Bot/Fog/EDGE gateway** only — Maildir grok-mail-sync, SuperGrok/Assistants if tied, x.ai reset, staff grok gateway |
 
 Oracle chase OPTIONAL may stay on `grok@`; prefer `automation.desk@` for **NEW** cloud. Discourse: prefer `automation.desk@` when cutting over — live `stratamesh-grok` may stay `grok@` for now (do not break without care).
 
@@ -88,14 +88,14 @@ KeePass `lab.kdbx` may materialize the above — never paste master password.
 
 ## Cloudflare Email Routing steps
 
-1. Zone `calhegasmorais.pt` — Email Routing **enabled**.
-2. Rule (literal `to` = `automation.desk@calhegasmorais.pt`) → action **Worker** `stratamesh-auth-recovery` (same pattern as `grok@`).
+1. Zone `spencer-morais.pt` — Email Routing **enabled**.
+2. Rule (literal `to` = `automation.desk@spencer-morais.pt`) → action **Worker** `stratamesh-auth-recovery` (same pattern as `grok@`).
 3. Worker `email()` stores under KV prefix `desk-mail:` (not `grok-mail:`) when `to` contains `automation.desk`.
 4. HTTP GET `/desk-inbox` (Bearer) for sync — parallel to `/grok-inbox`.
 5. If API cannot create the rule: André clicks **Email Routing → Create address/rule** in CF dashboard (do not invent tokens).
 6. Never point Assistants at `*.workers.dev` URLs.
 
-## Protocol / CMN
+## Protocol / SMN
 
 - `automation.desk@` holds **`external_assistant`** standing for collegium communications.
 - Used by desk agents for collegium mail and for **auth where email identity is required** (not ENI, not SCA enrollment).

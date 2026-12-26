@@ -29,7 +29,7 @@ This model is a prerequisite for testnet. It does not claim the lab mesh is secu
 
 | Id | Assumption | If false |
 |----|------------|----------|
-| S1 | Operators of FOG-NODE-PT-CM-001 are trusted for lab resets | Lab can be wiped/equivocated by operator |
+| S1 | Operators of FOG-NODE-PT-SM-001 are trusted for lab resets | Lab can be wiped/equivocated by operator |
 | S2 | Cloudflare account controls are not adversary-controlled | Full edge rewrite possible |
 | S3 | Lab signing secrets are not production root of trust | Forged lab txs |
 | S4 | Single-operator mesh is the default topology | Multi-operator claims need extra Sybil analysis |
@@ -272,4 +272,4 @@ A vote about SCA rights must not silently change tip selection or mint rules.
 3. Do not mark residual “Low” without reproducible test evidence linked from CI.
 
 **Document version:** THREAT-MODEL-v1 · 2026-08-23 · LAB  
-**Node:** FOG-NODE-PT-CM-001
+**Node:** FOG-NODE-PT-SM-001

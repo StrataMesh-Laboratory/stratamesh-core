@@ -1,8 +1,8 @@
 # StrataMesh DLT — Public Roadmap v0.2
 
-**Fog Node:** Calhegas Morais (`FOG-NODE-PT-CM-001`)  
+**Fog Node:** Calhegas Morais (`FOG-NODE-PT-SM-001`)  
 **Location:** 38.7169° N, 9.1427° W — Lisbon, Portugal  
-**Domain:** [calhegasmorais.pt](https://calhegasmorais.pt/)  
+**Domain:** [spencer-morais.pt](https://spencer-morais.pt/)  
 **Core repo:** [StrataMesh-Laboratory/stratamesh-core](https://github.com/StrataMesh-Laboratory/stratamesh-core)  
 **Lab release:** [v0.2.1-lab](https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.2.1-lab) (2026-08-10; supersedes v0.2.0-lab)  
 **Motto:** *Intelligentia · Vigilantia · Veritas*
@@ -95,7 +95,7 @@ Track A — Mesh reality          Track B — Protocol depth
 | Workstream | Content |
 |------------|---------|
 | **Orchestrator** | Federated summaries from live nodes; QIGA-tuned tip/pin policies under symbolic SPA constraints |
-| **Security** | WAF/tuning for calhegasmorais.pt; auth recovery hardened; no debug auth paths |
+| **Security** | WAF/tuning for spencer-morais.pt; auth recovery hardened; no debug auth paths |
 | **Formalism** | Tip-selection properties → tests → eventual formal spec |
 | **Portal** | Wallet / SPA / status widgets backed by live APIs (not only D1 static HTML) |
 
@@ -193,5 +193,5 @@ Production host + external peers remain operator actions.
 Maintained by the Orchestrator under the Calhegas Morais Fog Node.  
 Next revision: close of **A0** (always-on status) or first external SPA.
 
-**UNCLASSIFIED // FOG-NODE-PT-CM-001**  
+**UNCLASSIFIED // FOG-NODE-PT-SM-001**  
 © 2026 Calhegas Morais · StrataMesh DLT

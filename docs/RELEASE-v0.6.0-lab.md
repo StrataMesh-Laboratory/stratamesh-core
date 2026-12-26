@@ -1,6 +1,6 @@
 # v0.6.0-lab
 
-**Current lab cut (2026-09-05 PT).** Adversarial LAB **P1**. Mesh **n=2** (`FOG-NODE-PT-CM-001` + `EDGE-GROK-CMN-001`). Packaged Fog automation-desk / collegium milestone.
+**Current lab cut (2026-09-05 PT).** Adversarial LAB **P1**. Mesh **n=2** (`FOG-NODE-PT-SM-001` + `EDGE-GROK-SMN-001`). Packaged Fog automation-desk / collegium milestone.
 
 **Tag:** `v0.6.0-lab` · **Baseline:** [v0.5.1-lab](./RELEASE-v0.5.1-lab.md) · **Debug precursor:** [v0.5.2-dev](./RELEASE-v0.5.2-dev.md)
 
