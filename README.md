@@ -6,13 +6,13 @@ Welcome to the StrataMesh Core documentation. This section covers the release de
 
 - **Release Version:** v0.6.0-lab
 - **Status:** Adversarial learning phase P1
-- **Reference Fog Node:** FOG-NODE-PT-CM-001
-- **Access Note:** Public access via `https://fog.calhegasmorais.pt/health` is denoted as `n=1` `origin=session` `mac_live=false`. Please do not treat it as `mac_live=true`.
+- **Reference Fog Node:** FOG-NODE-PT-SM-001
+- **Access Note:** Public access via `https://node.spencer-morais.pt/health` is denoted as `n=1` `origin=session` `mac_live=false`. Please do not treat it as `mac_live=true`.
 - **Further Documentation:** For detailed instructions and setup, please refer to the [Fog Node kit](deploy/fog-node/README.md).
 
 ### Mesh Configuration
 
-- Fog Mesh `n=2`: Comprising a Mac Fog node `FOG-NODE-PT-CM-001` and an Edge-Grok node `EDGE-GROK-CMN-001`
+- Fog Mesh `n=2`: Comprising a Mac Fog node `FOG-NODE-PT-SM-001` and an Edge-Grok node `EDGE-GROK-SMN-001`
 - **Not Main Network:**
 - **Access Mode:** Public access controlled by `mac_live=false` flag on the JSON.
 
@@ -28,5 +28,5 @@ Intelligentia · Vigilantia · Veritas
 
 ### API Endpoint Reference
 
-- `https://calhegasmorais.pt/api/v1/token/monetary` for emission source operations.
+- `https://spencer-morais.pt/api/v1/token/monetary` for emission source operations.
 - `POST /api/v1/token/burn` for usage and resource management.

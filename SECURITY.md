@@ -1,8 +1,8 @@
 # Security
 
-Lab node and public Workers. Please **do not** open public issues for exploitable flaws that could harm FOG-NODE-PT-CM-001 or contributors.
+Lab node and public Workers. Please **do not** open public issues for exploitable flaws that could harm FOG-NODE-PT-SM-001 or contributors.
 
-Email: **geral@eni.calhegasmorais.pt** (AMCM ENI)
+Email: **geral@eni.spencer-morais.pt** (AMCM ENI)
 
 Include: surface URL or repo path, impact, repro if safe.
 
