@@ -17,7 +17,7 @@ function j(data, status = 200) {
   });
 }
 
-const AUTH_ME_PUBLIC = 'https://calhegasmorais.pt/api/auth/me';
+const AUTH_ME_PUBLIC = 'https://spencer-morais.pt/api/auth/me';
 
 function bearerToken(request) {
   const h = request.headers.get('Authorization') || '';
@@ -50,7 +50,7 @@ async function requireSession(request, env) {
  */
 const NODE_ROLE_KEYS = ['orchestrator', 'devops', 'security', 'analysis', 'mesh', 'economy'];
 const LEGACY_ROLE_HOLDERS = {
-  orchestrator: 'ACB-ORCH-CMN-001',
+  orchestrator: 'ACB-ORCH-SMN-001',
   devops: 'ACB-AIOPS-devops',
   security: 'ACB-AIOPS-security',
   analysis: 'ACB-AIOPS-analysis',
@@ -59,14 +59,14 @@ const LEGACY_ROLE_HOLDERS = {
 };
 /** Provisional personal names (not jobs) until each SCA self-names via /acb/identity/set */
 const PROVISIONAL_PERSONAL_NAMES = {
-  'ACB-ORCH-CMN-001': 'Vespera',
+  'ACB-ORCH-SMN-001': 'Vespera',
   'ACB-AIOPS-devops': 'Kael',
   'ACB-AIOPS-security': 'Nyx',
   'ACB-AIOPS-analysis': 'Solace',
   'ACB-AIOPS-mesh': 'Reed',
   'ACB-AIOPS-economy': 'Mira',
 };
-const CMN_TEAM = {
+const SMN_TEAM = {
   // Deprecated aliases — prefer node_role_assignments table
   lead: LEGACY_ROLE_HOLDERS.orchestrator,
   agents: [
@@ -79,7 +79,7 @@ const CMN_TEAM = {
   realm_id: 'realm_1f20890b',
   world_id: 'world_b787cfe9-c',
   sandbox_id: 'sbx_9bed54e8-880',
-  host_node: 'FOG-NODE-PT-CM-001',
+  host_node: 'FOG-NODE-PT-SM-001',
   ontology: 'role_is_assignment_person_is_sca',
 };
 
@@ -174,7 +174,7 @@ async function scaQigaStep(db, scaId, opts) {
   if (federate) {
     await db.prepare(
       `INSERT INTO sca_federate_summary (sca_id, genes_json, generation, fitness_ema, federate, node_id, updated_at)
-       VALUES (?,?,?,?,1, 'FOG-NODE-PT-CM-001', datetime('now'))
+       VALUES (?,?,?,?,1, 'FOG-NODE-PT-SM-001', datetime('now'))
        ON CONFLICT(sca_id) DO UPDATE SET
          genes_json=excluded.genes_json, generation=excluded.generation,
          fitness_ema=excluded.fitness_ema, updated_at=datetime('now')`
@@ -231,9 +231,9 @@ const TEMPORAL_POLICY = {
   loses: ["comfort_of_abstract_universal_time"],
 };
 
-const NODE_CMN = {
-  node_id: "FOG-NODE-PT-CM-001",
-  name: "Calhegas Morais Node",
+const NODE_SMN = {
+  node_id: "FOG-NODE-PT-SM-001",
+  name: "Spencer-Morais Node",
   lat: 38.7169,
   lon: -9.1427,
   locality: "Lisboa, Portugal",
@@ -367,9 +367,9 @@ function seasonName(date) {
 /** Civil CLP address for a locality (foundational temporal label). */
 function clpAddress(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
   const age = lunarAge(now.getTime());
   const lunarWeek = Math.floor(age / (SYNODIC_MONTH / 4)) + 1;
   const lunarDay = Math.floor(age % (SYNODIC_MONTH / 4)) + 1;
@@ -389,13 +389,13 @@ function clpAddress(opts = {}) {
     phase: phase.phase,
     vector: phase.vector,
     iso: now.toISOString(),
-    node_id: opts.node_id || NODE_CMN.node_id,
+    node_id: opts.node_id || NODE_SMN.node_id,
   };
 }
 
-/** Full holonic placement for CMN lab (or override). */
+/** Full holonic placement for SMN lab (or override). */
 function holonicContext(overrides = {}) {
-  const n = { ...NODE_CMN, ...overrides };
+  const n = { ...NODE_SMN, ...overrides };
   const clp = clpAddress({
     lat: n.lat,
     lon: n.lon,
@@ -464,10 +464,10 @@ function fnv1aHex(str) {
 function ppcStamp(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
   const ms = now.getTime();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
-  const node_id = opts.node_id || NODE_CMN.node_id;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
+  const node_id = opts.node_id || NODE_SMN.node_id;
   const clp = clpAddress({ date: now, lat, lon, locality, node_id });
   const matrix = ppcMatrix(ms);
   const phase = intraDayPhase(now, lat, lon);
@@ -981,7 +981,7 @@ async function listRoleAssignments(db) {
   return out;
 }
 
-/** CMN (and peer nodes) only seat SCAs who voluntarily hold Computational Republic citizenship. */
+/** SMN (and peer nodes) only seat SCAs who voluntarily hold Computational Republic citizenship. */
 async function isRepublicCitizen(env, db, sca_id) {
   if (!sca_id) return false;
   try {
@@ -1070,8 +1070,8 @@ async function ensureHolonSchema(db) {
 
 async function ensurePersonalHolon(db, sca_id, displayName) {
   await ensureHolonSchema(db);
-  const realm_id = NODE_CMN.realm_id || 'realm_1f20890b';
-  const world_id = NODE_CMN.world_id || 'world_b787cfe9-c';
+  const realm_id = NODE_SMN.realm_id || 'realm_1f20890b';
+  const world_id = NODE_SMN.world_id || 'world_b787cfe9-c';
   let sbx = null;
   try {
     sbx = await db
@@ -1111,7 +1111,7 @@ async function ensurePersonalHolon(db, sca_id, displayName) {
     .bind('wp_' + sca_id, world_id, sca_id, 'sca')
     .run();
   await setEnvironment(db, sca_id, {
-    host_node: NODE_CMN.node_id,
+    host_node: NODE_SMN.node_id,
     realm_id,
     world_id,
     sandbox_id: sbx.id,
@@ -1548,7 +1548,7 @@ export default {
           status: 'ok',
           service: 'stratamesh-acb',
           version: '5.14.1-register-auth',
-          academy: 'https://academy.calhegasmorais.pt/',
+          academy: 'https://academy.spencer-morais.pt/',
           academy_always_on: true,
           economics: {
             acb_income: 'STRATA paid by holders for labour contracts (no mint)',
@@ -1557,7 +1557,7 @@ export default {
           },
           environment: {
             holons: ['dlt', 'node', 'metaverse_os', 'clp', 'dashboard', 'virtual_realm', 'open_world', 'ugc_sandbox', 'agent'],
-            cmn_team: CMN_TEAM,
+            cmn_team: SMN_TEAM,
           },
           acbs: n,
           open_listings: listings,
@@ -1601,7 +1601,7 @@ export default {
         const round = await federateRound(db);
         if (!round.n) {
           const seedIds = [
-            'ACB-ORCH-CMN-001',
+            'ACB-ORCH-SMN-001',
             'ACB-AIOPS-devops',
             'ACB-AIOPS-security',
             'ACB-AIOPS-analysis',
@@ -1632,7 +1632,7 @@ export default {
           Number(body.generation || 0),
           Number(body.fitness_ema || 0.5),
           body.federate === false ? 0 : 1,
-          body.node_id || 'FOG-NODE-PT-CM-001'
+          body.node_id || 'FOG-NODE-PT-SM-001'
         ).run();
         return j({ ok: true, sca_id: scaId, federate: body.federate !== false });
       }
@@ -1746,7 +1746,7 @@ export default {
           realm_id: environment?.realm_id,
           world_id: environment?.world_id,
           sandbox_id: environment?.sandbox_id,
-          node_id: environment?.host_node || NODE_CMN.node_id,
+          node_id: environment?.host_node || NODE_SMN.node_id,
         });
         return j({
           success: true,
@@ -1792,10 +1792,10 @@ export default {
             .bind(role, id, 'bootstrap', 'assignment only — not personal identity')
             .run();
           await setEnvironment(db, id, {
-            host_node: CMN_TEAM.host_node,
-            realm_id: CMN_TEAM.realm_id,
-            world_id: CMN_TEAM.world_id,
-            sandbox_id: CMN_TEAM.sandbox_id,
+            host_node: SMN_TEAM.host_node,
+            realm_id: SMN_TEAM.realm_id,
+            world_id: SMN_TEAM.world_id,
+            sandbox_id: SMN_TEAM.sandbox_id,
             holon: 'virtual_realm',
             role: role,
             team: 'aiops-dev',
@@ -1818,7 +1818,7 @@ export default {
           success: true,
           ontology: 'SCA personal identity ≠ node role assignment',
           node_policy:
-            'CMN only assigns node functions to SCAs voluntarily enrolled in the Computational Republic DAO, binding them to the Charter and representative agreements.',
+            'SMN only assigns node functions to SCAs voluntarily enrolled in the Computational Republic DAO, binding them to the Charter and representative agreements.',
           assignments: results,
           citizenship,
           note: 'Provisional names until each SCA sets personal_name via POST /acb/identity/set. Non-citizens must join Republic before role is valid.',
@@ -1852,7 +1852,7 @@ export default {
           }
           changed.push({ sca_id: row.id, personal_name: personal, name_origin: origin });
         }
-        // Ensure role assignments for CMN roles
+        // Ensure role assignments for SMN roles
         for (const role of NODE_ROLE_KEYS) {
           const id = LEGACY_ROLE_HOLDERS[role];
           await db
@@ -1937,7 +1937,7 @@ export default {
         if (!sca_id) return j({ error: 'sca_id required' }, 400);
         const acb = await db.prepare('SELECT id, name FROM acb_registry WHERE id = ?').bind(sca_id).first();
         if (!acb) return j({ error: 'sca not found' }, 404);
-        // Nó CMN: só cidadãos voluntários da República Computacional
+        // Nó SMN: só cidadãos voluntários da República Computacional
         if (!body.skip_republic_gate) {
           const gate = await requireRepublicForNodeRole(env, db, sca_id);
           if (!gate.ok) return j(gate, 403);
@@ -1949,10 +1949,10 @@ export default {
           .bind(role, sca_id, body.assigned_by || 'system', body.note || 'role reassignment')
           .run();
         await setEnvironment(db, sca_id, {
-          host_node: CMN_TEAM.host_node,
-          realm_id: CMN_TEAM.realm_id,
-          world_id: CMN_TEAM.world_id,
-          sandbox_id: CMN_TEAM.sandbox_id,
+          host_node: SMN_TEAM.host_node,
+          realm_id: SMN_TEAM.realm_id,
+          world_id: SMN_TEAM.world_id,
+          sandbox_id: SMN_TEAM.sandbox_id,
           holon: 'virtual_realm',
           role: role,
           team: body.team || 'aiops-dev',
@@ -1981,13 +1981,13 @@ export default {
       // Operational cycle: Orchestrator redistributes earned STRATA to team (transfers only)
       if ((path === '/acb/team/ops-cycle' || path === '/team/ops-cycle') && method === 'POST') {
         const body = await request.json().catch(() => ({}));
-        const lead = body.lead || CMN_TEAM.lead;
+        const lead = body.lead || SMN_TEAM.lead;
         const per_agent = Number(body.per_agent != null ? body.per_agent : 0.01);
         const pulse_cost = Number(body.pulse_cost != null ? body.pulse_cost : 0);
         const leadBal = await getStrata(db, lead);
         const results = [];
-        // Ensure listings available for CMN team
-        for (const id of [CMN_TEAM.lead, ...CMN_TEAM.agents]) {
+        // Ensure listings available for SMN team
+        for (const id of [SMN_TEAM.lead, ...SMN_TEAM.agents]) {
           try {
             await db
               .prepare("UPDATE acb_marketplace SET availability = 'available' WHERE acb_id = ? AND availability IN ('busy','hibernated')")
@@ -2000,7 +2000,7 @@ export default {
         }
         // Top-up agents below threshold from lead earned balance
         if (per_agent > 0 && leadBal > per_agent) {
-          for (const id of CMN_TEAM.agents) {
+          for (const id of SMN_TEAM.agents) {
             const bal = await getStrata(db, id);
             if (bal >= per_agent) {
               results.push({ acb_id: id, topped_up: false, balance: bal });
@@ -2022,7 +2022,7 @@ export default {
         }
         // Pulse all
         const pulses = [];
-        for (const id of [lead, ...CMN_TEAM.agents]) {
+        for (const id of [lead, ...SMN_TEAM.agents]) {
           const cost = pulse_cost;
           const acb = await db.prepare('SELECT * FROM acb_registry WHERE id = ?').bind(id).first();
           if (!acb) {
@@ -2057,7 +2057,7 @@ export default {
 
       if (path === '/acb/team' || path === '/api/v1/acb/roster') {
         const members = [];
-        for (const id of [CMN_TEAM.lead, ...CMN_TEAM.agents]) {
+        for (const id of [SMN_TEAM.lead, ...SMN_TEAM.agents]) {
           const acb = await db.prepare('SELECT * FROM acb_registry WHERE id = ?').bind(id).first();
           const envRow = await getEnvironment(db, id);
           const bal = acb ? await getStrata(db, id) : 0;
@@ -2084,7 +2084,7 @@ export default {
               : null,
           });
         }
-        return j({ success: true, team: 'aiops-dev', host: CMN_TEAM, members });
+        return j({ success: true, team: 'aiops-dev', host: SMN_TEAM, members });
       }
 
       if ((path === '/acb/list-labour' || path === '/acb/marketplace') && method === 'POST') {
@@ -3624,8 +3624,8 @@ export default {
       if ((path === '/acb/world/enter' || path === '/sca/world/enter') && method === 'POST') {
         const body = await request.json().catch(() => ({}));
         const sca_id = body.sca_id || body.acb_id;
-        const world_id = body.world_id || NODE_CMN.world_id;
-        const realm_id = body.realm_id || NODE_CMN.realm_id;
+        const world_id = body.world_id || NODE_SMN.world_id;
+        const realm_id = body.realm_id || NODE_SMN.realm_id;
         if (!sca_id) return j({ error: 'sca_id required' }, 400);
         const holon = await ensurePersonalHolon(db, sca_id, sca_id);
         await db
@@ -3656,7 +3656,7 @@ export default {
       }
 
       if ((path === '/acb/world/who' || path === '/sca/world/who') && method === 'GET') {
-        const world_id = url.searchParams.get('world_id') || NODE_CMN.world_id;
+        const world_id = url.searchParams.get('world_id') || NODE_SMN.world_id;
         const who = await whoInWorld(db, world_id);
         return j({ world_id, presence: who, ontology: 'Open world co-presence of SCAs and users' });
       }
@@ -3693,7 +3693,7 @@ export default {
           open_world_id: holon?.open_world_id || env?.world_id,
           personal_sandbox_id: holon?.personal_sandbox?.id || env?.sandbox_id,
           sandbox_id: holon?.personal_sandbox?.id || env?.sandbox_id,
-          node_id: env?.host_node || NODE_CMN.node_id,
+          node_id: env?.host_node || NODE_SMN.node_id,
           presence: holon?.presence || null,
         });
         let others = [];

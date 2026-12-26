@@ -74,7 +74,7 @@ async function dagSubmit(env, payload, content) {
   const body = JSON.stringify({
     payload,
     content: content || null,
-    node_id: payload.emission_node || 'FOG-NODE-PT-CM-001',
+    node_id: payload.emission_node || 'FOG-NODE-PT-SM-001',
   });
   try {
     if (env.DAG && typeof env.DAG.fetch === 'function') {
@@ -105,7 +105,7 @@ async function dagSubmit(env, payload, content) {
  *  #0    — burn sink: only accepts STRATA when resources are consumed; never transfers out.
  *
  * Fog holon (not an entity, no user/SCA account):
- *  NODE_WALLET = FOG-NODE-PT-CM-001 — carteira / tesouraria do Nó.
+ *  NODE_WALLET = FOG-NODE-PT-SM-001 — carteira / tesouraria do Nó.
  *  What the Node produces (PdC) and spends (operation) goes through this wallet.
  *  LEGACY_TREASURY_ALIAS ("treasury") is an unclassified genesis stub (~1e6).
  *  It is NOT Fog PdC and MUST NOT be summed into the Nó wallet.
@@ -123,7 +123,7 @@ async function dagSubmit(env, payload, content) {
  */
 const STRATA_MINT_SOURCE = '#mint';
 const STRATA_BURN_SINK = '#0';
-const NODE_WALLET = 'FOG-NODE-PT-CM-001';
+const NODE_WALLET = 'FOG-NODE-PT-SM-001';
 const LEGACY_TREASURY_ALIAS = 'treasury';
 const TOKEN_VERSION = '3.5.5-fog-honest';
 const CIRCULATION_STATISTICS_NOTE =
@@ -187,7 +187,7 @@ async function fogWalletStats(db) {
       balance: 0,
       note: 'Unclassified genesis row. Not Fog PdC. Not L-STRATA. Never merge into Névoa STRATA.',
     },
-    note: 'Fog D1 row only (FOG-NODE-PT-CM-001). The ~1e6 on account "treasury" is leftover genesis — the Nó did not mint it.',
+    note: 'Fog D1 row only (FOG-NODE-PT-SM-001). The ~1e6 on account "treasury" is leftover genesis — the Nó did not mint it.',
   };
   if (!db) return empty;
   let d1 = 0, lab = 0, poc = 0, stub = 0;
@@ -704,7 +704,7 @@ async function mintStrataNft(db, env, {
     authors: authors || [],
     cgu_includes_sca: true,
     standard: 'strata-nft-3-static-dynamic',
-    node: 'FOG-NODE-PT-CM-001',
+    node: 'FOG-NODE-PT-SM-001',
     created_at: nowIso,
   };
   const content = JSON.stringify(metadata);
@@ -2025,7 +2025,7 @@ export default {
         return json({
           success: true,
           balance: 0,
-          note: 'pass ?account=… ; Fog treasury = FOG-NODE-PT-CM-001; user/SCA accounts are separate',
+          note: 'pass ?account=… ; Fog treasury = FOG-NODE-PT-SM-001; user/SCA accounts are separate',
         });
       }
       const account = resolveWalletAccount(rawAccount);
@@ -2061,7 +2061,7 @@ export default {
           out.holon = 'fog';
           out.fog_wallet = fog;
           out.note =
-            'Carteira do Nó Fog (FOG-NODE-PT-CM-001) only. Account "treasury" (~1e6 genesis) is NOT this wallet and is not PdC.';
+            'Carteira do Nó Fog (FOG-NODE-PT-SM-001) only. Account "treasury" (~1e6 genesis) is NOT this wallet and is not PdC.';
         } else {
           out.wallet_role = 'account_wallet';
           out.holon = account.startsWith('SCA-') ? 'sca' : 'user';
@@ -2256,7 +2256,7 @@ export default {
         financial_ref,
         standard: 'strata-nft-1',
         cgu_includes_sca: true,
-        node: 'FOG-NODE-PT-CM-001',
+        node: 'FOG-NODE-PT-SM-001',
         created_at: new Date().toISOString(),
       };
 
@@ -2541,7 +2541,7 @@ export default {
       try {
       const body = await request.json().catch(() => ({}));
       const world_id = body.world_id || body.id || ('world_' + crypto.randomUUID().slice(0, 10));
-      const owner = body.owner || body.operator || body.account || 'FOG-NODE-PT-CM-001';
+      const owner = body.owner || body.operator || body.account || 'FOG-NODE-PT-SM-001';
       const title = body.title || body.name || world_id;
       const realm_id = body.realm_id || null;
       const genesis = await mintStrataNft(db, env, {
@@ -2585,7 +2585,7 @@ export default {
       const body = await request.json().catch(() => ({}));
       const world_id = body.world_id;
       if (!world_id) return json({ error: 'world_id required' }, 400);
-      const owner = body.owner || body.account || 'FOG-NODE-PT-CM-001';
+      const owner = body.owner || body.account || 'FOG-NODE-PT-SM-001';
       const role = body.block_role || body.role || 'building_block';
       const name = body.name || body.title || (role + ' block');
       const nft = await mintStrataNft(db, env, {

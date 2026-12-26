@@ -1,6 +1,6 @@
 /**
  * StrataMesh Calhegas Morais Edge Node
- * Real Worker isolate = synthetic IoT edge substrate of FOG-NODE-PT-CM-001
+ * Real Worker isolate = synthetic IoT edge substrate of FOG-NODE-PT-SM-001
  *
  * Not a mock UI: each deploy is a separate Worker (separate process space on CF).
  * Capacity is contributed to the mesh pool via PoC service binding.
@@ -8,9 +8,9 @@
  * polling sensors — here the "sensors" are isolate uptime, scheduled ticks, and state).
  *
  * Bindings expected:
- *   NODE_ID (text)     e.g. EDGE-NODE-PT-CM-001
+ *   NODE_ID (text)     e.g. EDGE-NODE-PT-SM-001
  *   EDGE_ROLE (text)   e.g. env_gateway | storage_cache
- *   PARENT_FOG (text)  FOG-NODE-PT-CM-001
+ *   PARENT_FOG (text)  FOG-NODE-PT-SM-001
  *   POC (service)      stratamesh-poc
  *   DAG (service)      stratamesh-dag (optional)
  *   EDGE_KV (kv)       optional durable last_state
@@ -30,9 +30,9 @@ function json(data, status = 200) {
 }
 
 function cfg(env) {
-  const node_id = (env.NODE_ID || "EDGE-NODE-PT-CM-UNSET").trim();
+  const node_id = (env.NODE_ID || "EDGE-NODE-PT-SM-UNSET").trim();
   const role = (env.EDGE_ROLE || "generic_iot").trim();
-  const parent = (env.PARENT_FOG || "FOG-NODE-PT-CM-001").trim();
+  const parent = (env.PARENT_FOG || "FOG-NODE-PT-SM-001").trim();
   return { node_id, role, parent };
 }
 

@@ -62,7 +62,7 @@ def test_floor_blocks_resource():
 def test_treasury_not_citizen():
     p = PaygRuntime()
     try:
-        p.register("fog", "FOG-NODE-PT-CM-001", 10)
+        p.register("fog", "FOG-NODE-PT-SM-001", 10)
         raise AssertionError("treasury registered")
     except ValueError as e:
         assert "treasury" in str(e)

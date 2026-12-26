@@ -1124,7 +1124,7 @@ export default {
 
       if (path === '/mint' && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
-        const _measGate = await requireMeasurementForMint(db, body.node_id || 'FOG-NODE-PT-CM-001', body);
+        const _measGate = await requireMeasurementForMint(db, body.node_id || 'FOG-NODE-PT-SM-001', body);
         if (!_measGate.ok) {
           return j({ success: false, ..._measGate, version: '5.9.0-measurement-gate' }, 403);
         }

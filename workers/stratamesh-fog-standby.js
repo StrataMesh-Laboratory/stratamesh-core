@@ -6,7 +6,7 @@
  * metabol.remaining comes from live CF KV GraphQL (or HOLD) — never invent remaining=1000.
  */
 const MAC_TUNNEL = "https://fog-origin.spencer-morais.pt"; // A1 (Andre 14 Nov): tunel macbook-server via spencer-morais.pt
-const EDGE = "https://edge.calhegasmorais.pt";
+const EDGE = "https://edge.spencer-morais.pt";
 const AFTER = 1800;
 const KV_KEY = "fog:origin:lease";
 
@@ -343,7 +343,7 @@ export default {
         mesh_member: true,
         oracle_live: false,
         version: "0.3.1",
-        layer: "cf-worker→edge.calhegasmorais.pt",
+        layer: "cf-worker→edge.spencer-morais.pt",
         metabol: meta,
         lease: { down_sec: lease.down_sec, mac_down_since: lease.mac_down_since },
       }, { headers: cors() });
@@ -365,7 +365,7 @@ export default {
         version: "0.3.1",
         layer: "Internet→CF Worker standby",
         status: url.pathname.indexOf("status") >= 0 ? "degraded-standby" : undefined,
-        node_id: "FOG-NODE-PT-CM-001",
+        node_id: "FOG-NODE-PT-SM-001",
         note: "Mac down >=30min and Edge not up. CF holds /health /status /metabol only. Named tunnels untouched.",
         metabol: meta,
         lease: { down_sec: lease.down_sec, mac_down_since: lease.mac_down_since },

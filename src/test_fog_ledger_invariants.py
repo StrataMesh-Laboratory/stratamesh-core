@@ -1,7 +1,7 @@
 """Hypothesis property tests for StrataTokenLedger used by node_persistent.
 
 Honesty (lab-only, not multi-host):
-  FOG-NODE-PT-CM-001 and EDGE-GROK-CMN-001 share the STRATAGROK agent computer.
+  FOG-NODE-PT-SM-001 and EDGE-GROK-SMN-001 share the STRATAGROK agent computer.
   These tests exercise in-process StrataTokenLedger accounting only — the same
   class wired into PersistentFogNode.token. They do not claim mesh membership,
   Oracle VM, aBFT, mainnet, multi-host gossip, or live Worker deploy.
@@ -27,7 +27,7 @@ HONESTY = (
 )
 
 AGENTS = st.sampled_from(
-    ["FOG-NODE-PT-CM-001", "EDGE-GROK-CMN-001", "lab-a", "lab-b"]
+    ["FOG-NODE-PT-SM-001", "EDGE-GROK-SMN-001", "lab-a", "lab-b"]
 )
 # Cent-resolution amounts avoid float-dust while staying in ledger float domain.
 AMOUNTS = st.integers(min_value=1, max_value=10**8).map(lambda n: n / 100.0)
@@ -68,7 +68,7 @@ class TestStrataTokenLedgerProperties(unittest.TestCase):
     def test_non_positive_mint_rejected(self, credit: float) -> None:
         led = StrataTokenLedger()
         with self.assertRaises(ValueError):
-            led.mint_from_poc("FOG-NODE-PT-CM-001", credit)
+            led.mint_from_poc("FOG-NODE-PT-SM-001", credit)
 
     @given(frm=AGENTS, to=AGENTS, credit=AMOUNTS, send=AMOUNTS)
     @settings(max_examples=50, deadline=None)
@@ -104,7 +104,7 @@ class TestStrataTokenLedgerProperties(unittest.TestCase):
         self, a: float, b: float, t1: float, t2: float
     ) -> None:
         led = StrataTokenLedger()
-        fog, edge = "FOG-NODE-PT-CM-001", "EDGE-GROK-CMN-001"
+        fog, edge = "FOG-NODE-PT-SM-001", "EDGE-GROK-SMN-001"
         led.mint_from_poc(fog, a, rate=1.0)
         led.mint_from_poc(edge, b, rate=1.0)
         led.transfer(fog, edge, t1)
@@ -116,10 +116,10 @@ class TestStrataTokenLedgerProperties(unittest.TestCase):
 
     def test_transfer_exact_balance_zeros_sender(self) -> None:
         led = StrataTokenLedger()
-        led.mint_from_poc("FOG-NODE-PT-CM-001", 10.0, rate=1.0)
-        self.assertTrue(led.transfer("FOG-NODE-PT-CM-001", "EDGE-GROK-CMN-001", 10.0))
-        self.assertAlmostEqual(led.balance("FOG-NODE-PT-CM-001"), 0.0, places=9)
-        self.assertAlmostEqual(led.balance("EDGE-GROK-CMN-001"), 10.0, places=9)
+        led.mint_from_poc("FOG-NODE-PT-SM-001", 10.0, rate=1.0)
+        self.assertTrue(led.transfer("FOG-NODE-PT-SM-001", "EDGE-GROK-SMN-001", 10.0))
+        self.assertAlmostEqual(led.balance("FOG-NODE-PT-SM-001"), 0.0, places=9)
+        self.assertAlmostEqual(led.balance("EDGE-GROK-SMN-001"), 10.0, places=9)
         self.assertTrue(_conserved(led))
 
 

@@ -414,9 +414,9 @@ export function paceFailed({ prevCircuit, circuit, hourSpent, hourlyCap } = {}) 
 
 /** Named fail-open hops. Freeze is a temporary holding pattern until these exist. */
 export const DEFAULT_CONTINGENCY = {
-  auth: { url: "https://auth.calhegasmorais.pt", note: "python :8790 JSON hop" },
-  "cf-worker-req": { url: "https://calhegasmorais.pt/", note: "Pages apex, not Worker SPA" },
-  sandbox: { url: "https://sandbox.calhegasmorais.pt/", note: "gnu-atelier Pages" },
+  auth: { url: "https://auth.spencer-morais.pt", note: "python :8790 JSON hop" },
+  "cf-worker-req": { url: "https://spencer-morais.pt/", note: "Pages apex, not Worker SPA" },
+  sandbox: { url: "https://sandbox.spencer-morais.pt/", note: "gnu-atelier Pages" },
 };
 
 function retryAfterSec(pack) {
@@ -495,7 +495,7 @@ export function admit(decisionPack, opts = {}) {
 
 export function coalesceIntents(intents, cfg = {}) {
   const dens = cfg.density || {};
-  const zone = (dens.zone_suffix || "calhegasmorais.pt").toLowerCase();
+  const zone = (dens.zone_suffix || "spencer-morais.pt").toLowerCase();
   const seen = new Set();
   const kept = [];
   const worker = [];

@@ -27,7 +27,7 @@ class TestObjectLayers(unittest.TestCase):
     def test_c3_compose_multipart_dragon(self):
         r = ObjectRegistry(db_path=self.db)
         o = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             parts={
                 "mesh": "dragon-body-v1",
                 "texture": "scale-iridescent",
@@ -61,7 +61,7 @@ class TestObjectLayers(unittest.TestCase):
             "interior": "atrium",
         }
         o = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             parts=parts,
             kind="building",
             title="lab-building",
@@ -77,13 +77,13 @@ class TestObjectLayers(unittest.TestCase):
     def test_c6_new_bytes_new_cid_and_object_id(self):
         r = ObjectRegistry(db_path=self.db)
         a = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             parts={"mesh": "bytes-alpha"},
             kind="ugc",
             title="c6-a",
         )
         b = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             parts={"mesh": "bytes-beta"},
             kind="ugc",
             title="c6-b",
@@ -108,7 +108,7 @@ class TestObjectLayers(unittest.TestCase):
         self.assertEqual(rec["cid"], "bafyc1persist01")
         self.assertIsNotNone(r.get_cid("bafyc1persist01"))
         o = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             parts={"mesh": "c1-bytes"},
             cid_only=True,
             mint=False,
@@ -127,7 +127,7 @@ class TestObjectLayers(unittest.TestCase):
         r = ObjectRegistry(db_path=self.db)
         with self.assertRaises(StrataReservedError):
             r.compose(
-                owner="FOG-NODE-PT-CM-001",
+                owner="FOG-NODE-PT-SM-001",
                 parts={"mesh": "x"},
                 strata_units=1,
             )
@@ -136,11 +136,11 @@ class TestObjectLayers(unittest.TestCase):
     def test_illegal_compose_without_parts_or_cid(self):
         r = ObjectRegistry(db_path=self.db)
         with self.assertRaises(ValueError):
-            r.compose(owner="FOG-NODE-PT-CM-001", parts={}, manifest_cid="")
+            r.compose(owner="FOG-NODE-PT-SM-001", parts={}, manifest_cid="")
         with self.assertRaises(ValueError):
-            r.compose(owner="FOG-NODE-PT-CM-001")
+            r.compose(owner="FOG-NODE-PT-SM-001")
         with self.assertRaises(ValueError):
-            r.register(owner="FOG-NODE-PT-CM-001", parts={}, manifest_cid=None)
+            r.register(owner="FOG-NODE-PT-SM-001", parts={}, manifest_cid=None)
         self.assertEqual(len(r.list()), 0)
         r.close()
 

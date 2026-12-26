@@ -36,7 +36,7 @@ function bankingFromEnv(env) {
     bank_address: env.ENI_BANK_ADDRESS || "",
     postal_address: env.ENI_POSTAL_ADDRESS || "",
     phone: env.ENI_PHONE || "",
-    email: env.ENI_EMAIL || "geral@eni.calhegasmorais.pt",
+    email: env.ENI_EMAIL || "geral@eni.spencer-morais.pt",
   };
 }
 
@@ -51,7 +51,7 @@ const PURPOSES = {
   asset: { pt: "Pagamento por activos disponibilizados pela ENI", en: "Payment for assets provided by the ENI" },
   donation: {
     pt: "Donativo para o Projecto do Nó Calhegas Morais (StrataMesh)",
-    en: "Donation to the Calhegas Morais Node project (StrataMesh)",
+    en: "Donation to the Spencer-Morais Node project (StrataMesh)",
   },
 };
 
@@ -116,7 +116,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <main class="wrap">
-  <p class="top"><a href="https://eni.calhegasmorais.pt/">AMCM ENI</a><a href="https://calhegasmorais.pt/">Nó CMN</a></p>
+  <p class="top"><a href="https://eni.spencer-morais.pt/">AMCM ENI</a><a href="https://spencer-morais.pt/">Nó SMN</a></p>
   <p class="kicker">Portal de pagamentos · laboratório</p>
   <h1>Pagamentos AMCM ENI</h1>
   <p class="lead">Serviços e activos da ENI, ou donativos ao projecto do Nó Calhegas Morais na StrataMesh. Os dados bancários não são publicados nesta página — são aplicados automaticamente na instrução de pagamento após o pedido.</p>
@@ -163,7 +163,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <p>Use exactamente esta <strong>referência</strong> na transferência:</p>
     <p class="ref" id="outRef">—</p>
     <dl id="outDl"></dl>
-    <p class="note" style="margin-top:1rem">Após a transferência, a ENI reconcilia pelo montante e pela referência. Contacto: <a href="mailto:geral@eni.calhegasmorais.pt">geral@eni.calhegasmorais.pt</a></p>
+    <p class="note" style="margin-top:1rem">Após a transferência, a ENI reconcilia pelo montante e pela referência. Contacto: <a href="mailto:geral@eni.spencer-morais.pt">geral@eni.spencer-morais.pt</a></p>
   </div>
 </main>
 <script>

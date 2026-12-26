@@ -130,7 +130,7 @@ const MODULES = {
     description: 'Hedera-inspired lab virtual vote on event fame from gossip graph (NOT production aBFT)',
     parallel: 'Hedera hashgraph virtual voting (2/3 fame threshold, lab-simplified)',
     evaluate(tx, opts = {}) {
-      const voters = opts.voters || ['FOG-NODE-PT-CM-001', 'node-2', 'node-3', 'edge-cmn-01', 'edge-cmn-02'];
+      const voters = opts.voters || ['FOG-NODE-PT-SM-001', 'node-2', 'node-3', 'edge-cmn-01', 'edge-cmn-02'];
       const seen = opts.seen_by || voters.slice(0, Math.max(2, Math.ceil(voters.length * 0.7)));
       const yes = seen.length;
       const ratio = yes / voters.length;

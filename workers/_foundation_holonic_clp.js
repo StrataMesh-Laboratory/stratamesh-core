@@ -30,9 +30,9 @@ const TEMPORAL_POLICY = {
   loses: ["comfort_of_abstract_universal_time"],
 };
 
-const NODE_CMN = {
-  node_id: "FOG-NODE-PT-CM-001",
-  name: "Calhegas Morais Node",
+const NODE_SMN = {
+  node_id: "FOG-NODE-PT-SM-001",
+  name: "Spencer-Morais Node",
   lat: 38.7169,
   lon: -9.1427,
   locality: "Lisboa, Portugal",
@@ -164,9 +164,9 @@ function seasonName(date) {
 /** Civil CLP address for a locality (foundational temporal label). */
 function clpAddress(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
   const age = lunarAge(now.getTime());
   const lunarWeek = Math.floor(age / (SYNODIC_MONTH / 4)) + 1;
   const lunarDay = Math.floor(age % (SYNODIC_MONTH / 4)) + 1;
@@ -186,13 +186,13 @@ function clpAddress(opts = {}) {
     phase: phase.phase,
     vector: phase.vector,
     iso: now.toISOString(),
-    node_id: opts.node_id || NODE_CMN.node_id,
+    node_id: opts.node_id || NODE_SMN.node_id,
   };
 }
 
-/** Full holonic placement for CMN lab (or override). */
+/** Full holonic placement for SMN lab (or override). */
 function holonicContext(overrides = {}) {
-  const n = { ...NODE_CMN, ...overrides };
+  const n = { ...NODE_SMN, ...overrides };
   const clp = clpAddress({
     lat: n.lat,
     lon: n.lon,
@@ -262,10 +262,10 @@ function fnv1aHex(str) {
 function ppcStamp(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
   const ms = now.getTime();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
-  const node_id = opts.node_id || NODE_CMN.node_id;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
+  const node_id = opts.node_id || NODE_SMN.node_id;
   const clp = clpAddress({ date: now, lat, lon, locality, node_id });
   const matrix = ppcMatrix(ms);
   const phase = intraDayPhase(now, lat, lon);

@@ -90,7 +90,7 @@ export default {
       }
       function isPoleWallet(w) {
         const a = String(w || '');
-        return a === '#mint' || a === '#0' || a === 'FOG-NODE-PT-CM-001' || a === 'treasury';
+        return a === '#mint' || a === '#0' || a === 'FOG-NODE-PT-SM-001' || a === 'treasury';
       }
       async function ensureUserWallet(user) {
         if (!user) return null;
@@ -140,7 +140,7 @@ export default {
           static_only: paygMode(bal) === 'static',
           dashboard: true,
           poles: { mint: '#mint', burn: '#0' },
-          node_treasury: 'FOG-NODE-PT-CM-001',
+          node_treasury: 'FOG-NODE-PT-SM-001',
           citizen: true,
           events,
           note: 'Individuated #mint → wallet → #0. Hire is transfer. Fog treasury is not this account.',
@@ -161,7 +161,7 @@ export default {
         try {
           const o = String(request.headers.get('Origin') || '');
           const r = String(request.headers.get('Referer') || '');
-          if (/sandbox\.calhegasmorais\.pt/i.test(o + ' ' + r)) return true;
+          if (/sandbox\.(spencer-morais|calhegasmorais)\.pt/i.test(o + ' ' + r)) return true; // legado alias
           if (body && (body.sandbox === true || body.skip_2fa === true || body.channel === 'sandbox')) return true;
         } catch (_) {}
         return false;
@@ -516,7 +516,7 @@ export default {
         if (kind === 'fog_2fa') {
           return {
             subject: en
-              ? 'Calhegas Morais Node · Fog bootstrap 2FA'
+              ? 'Spencer-Morais Node · Fog bootstrap 2FA'
               : 'Nó Calhegas Morais · 2FA de instalação Fog',
             text: en
               ? ('Your Fog Node bootstrap code is: ' + code + '\n\nValid for 10 minutes. One use. Node install will not start without it.')
@@ -529,7 +529,7 @@ export default {
         if (kind === 'staff_2fa') {
           return {
             subject: en
-              ? 'Calhegas Morais Node · staff 2FA code'
+              ? 'Spencer-Morais Node · staff 2FA code'
               : 'Nó Calhegas Morais · código 2FA (pessoal)',
             text: en
               ? ('Your staff verification code is: ' + code + '\n\nValid for 10 minutes. One use.')
@@ -541,7 +541,7 @@ export default {
         if (kind === 'user_2fa') {
           return {
             subject: en
-              ? 'Calhegas Morais Node · verification code'
+              ? 'Spencer-Morais Node · verification code'
               : 'Nó Calhegas Morais · código de verificação',
             text: en
               ? ('Your verification code is: ' + code + '\n\nValid for 10 minutes. One use.')
@@ -553,7 +553,7 @@ export default {
         if (kind === 'invite') {
           return {
             subject: en
-              ? 'Calhegas Morais Node · set your password'
+              ? 'Spencer-Morais Node · set your password'
               : 'Nó Calhegas Morais · definir a sua palavra-passe',
             text: en
               ? ('Open this link within 1 hour to set your password:\n\n' + code)
@@ -565,7 +565,7 @@ export default {
         if (kind === 'reset') {
           return {
             subject: en
-              ? 'Calhegas Morais Node · password reset'
+              ? 'Spencer-Morais Node · password reset'
               : 'Nó Calhegas Morais · redefinição de palavra-passe',
             text: en
               ? ('Open this link within 1 hour to set a new password:\n\n' + code)
@@ -577,7 +577,7 @@ export default {
         if (kind === 'register') {
           return {
             subject: en
-              ? 'Calhegas Morais Node · registration received'
+              ? 'Spencer-Morais Node · registration received'
               : 'Nó Calhegas Morais · confirmação de registo',
             text: en
               ? ('Your registration has been received. KYC status: pending staff approval.\nEmail confirmation code: ' + code)
@@ -586,7 +586,7 @@ export default {
             code,
           };
         }
-        return { subject: en ? 'Calhegas Morais Node' : 'Nó Calhegas Morais', text: String(code || ''), kind: 'system' };
+        return { subject: en ? 'Spencer-Morais Node' : 'Nó Calhegas Morais', text: String(code || ''), kind: 'system' };
       }
 
       async function notifyOrchMail(env, subject, meta) {
@@ -615,7 +615,7 @@ export default {
       }
 
       async function sendSystemEmail(env, to, subject, text, lang, extra) {
-        const from = env.MAIL_FROM || 'noreply@eni.calhegasmorais.pt';
+        const from = env.MAIL_FROM || 'noreply@eni.spencer-morais.pt';
         const payload = {
           from, to, subject, text, formal: true, fingerprint: false, lang: lang || 'pt',
           kind: extra && extra.kind, code: extra && extra.code, cta: extra && extra.cta,
@@ -872,7 +872,7 @@ export default {
           if (staff && staff.email) {
             await env.AUTH_DB.prepare(
               'INSERT OR IGNORE INTO fog_nodes (node_id, operator_email, label) VALUES (?, ?, ?)'
-            ).bind('FOG-NODE-PT-CM-001', staff.email, 'Calhegas Morais Fog').run();
+            ).bind('FOG-NODE-PT-SM-001', staff.email, 'Calhegas Morais Fog').run();
           }
         }
       }
@@ -1023,7 +1023,7 @@ export default {
           crypto.getRandomValues(rnd);
           const secret = b32Encode(rnd);
           await env.AUTH_DB.prepare('UPDATE staff SET totp_secret = ? WHERE id = ?').bind(secret, staff.id).run();
-          const label = encodeURIComponent('CMN Staff:' + email);
+          const label = encodeURIComponent('SMN Staff:' + email);
           const issuer = encodeURIComponent('CalhegasMorais');
           const otpauth = 'otpauth://totp/' + label + '?secret=' + secret + '&issuer=' + issuer + '&digits=6&period=30';
           return new Response(JSON.stringify({
@@ -1379,7 +1379,7 @@ export default {
           const body = new URLSearchParams({
             To: phone,
             From: env.TWILIO_FROM,
-            Body: 'StrataMesh CMN code: ' + code + ' (valid 10 min)',
+            Body: 'StrataMesh SMN code: ' + code + ' (valid 10 min)',
           });
           const auth = btoa(env.TWILIO_ACCOUNT_SID + ':' + env.TWILIO_AUTH_TOKEN);
           const r = await fetch(url, {
@@ -1482,7 +1482,7 @@ export default {
           // Upsert user by phone
           let user = await env.AUTH_DB.prepare('SELECT * FROM users WHERE phone = ?').bind(phone).first();
           if (!user) {
-            const email = 'phone_' + phone.replace(/\D/g, '') + '@id.calhegasmorais.pt';
+            const email = 'phone_' + phone.replace(/\D/g, '') + '@id.spencer-morais.pt';
             const existing = await env.AUTH_DB.prepare('SELECT * FROM users WHERE lower(email) = lower(?)').bind(email).first();
             if (existing) {
               user = existing;
@@ -1563,7 +1563,7 @@ export default {
           }
           const email = String(body.email || '').trim().toLowerCase();
           const lang = resolveLang(body, request);
-          const portalBase = (env.PORTAL_BASE || 'https://calhegasmorais.pt').replace(/\/+$/, '');
+          const portalBase = (env.PORTAL_BASE || 'https://spencer-morais.pt').replace(/\/+$/, '');
           const pathSet = lang === 'en' ? '/en/dashboard' : '/dashboard';
           if (!email || !email.includes('@')) {
             return new Response(JSON.stringify({ success: false, error: lang === 'en' ? 'Valid email required' : 'E-mail válido obrigatório' }), { headers: corsHeaders, status: 400 });
@@ -1576,7 +1576,7 @@ export default {
                 ? 'You must accept the Node terms and conditions to register.'
                 : 'Tem de aceitar os termos e condições do Nó para se registar.',
               code: 'terms_required',
-              terms_url: 'https://calhegasmorais.pt/terms',
+              terms_url: 'https://spencer-morais.pt/terms',
             }), { headers: corsHeaders, status: 400 });
           }
           let username = null;
@@ -1634,7 +1634,7 @@ export default {
           await env.AUTH_DB.prepare(
             "INSERT INTO password_tokens (email, user_id, token, purpose, expires_at) VALUES (?, ?, ?, 'invite', datetime('now', '+1 hour'))"
           ).bind(email, user.id, token).run();
-          const link = ((env.PORTAL_BASE || 'https://calhegasmorais.pt').replace(/\/+$/, '')) + pathSet + '?setpw=' + encodeURIComponent(token) + '&lang=' + lang;
+          const link = ((env.PORTAL_BASE || 'https://spencer-morais.pt').replace(/\/+$/, '')) + pathSet + '?setpw=' + encodeURIComponent(token) + '&lang=' + lang;
           const mc = mailCopy(lang, 'invite', link);
           await sendSystemEmail(env, email, mc.subject, mc.text, lang, { kind: mc.kind, code: mc.code, cta: mc.cta });
           return new Response(JSON.stringify({
@@ -1691,7 +1691,7 @@ export default {
         const u = new URL(request.url);
         const token = u.searchParams.get('token') || u.searchParams.get('setpw') || '';
         const lang = (u.searchParams.get('lang') || 'pt').toLowerCase().startsWith('en') ? 'en' : 'pt';
-        const dest = ((env.PORTAL_BASE || 'https://calhegasmorais.pt').replace(/\/+$/, ''))
+        const dest = ((env.PORTAL_BASE || 'https://spencer-morais.pt').replace(/\/+$/, ''))
           + (lang === 'en' ? '/en/dashboard' : '/dashboard')
           + '?setpw=' + encodeURIComponent(token) + '&lang=' + lang;
         return Response.redirect(dest, 302);
@@ -1739,7 +1739,7 @@ export default {
           const body = await request.json().catch(() => ({}));
           const email = String(body.email || '').trim().toLowerCase();
           const lang = resolveLang(body, request);
-          const portalBase = (env.PORTAL_BASE || 'https://calhegasmorais.pt').replace(/\/+$/, '');
+          const portalBase = (env.PORTAL_BASE || 'https://spencer-morais.pt').replace(/\/+$/, '');
           const pathSet = lang === 'en' ? '/en/dashboard' : '/dashboard';
           if (!email || !email.includes('@')) {
             return new Response(JSON.stringify({ success: false, error: lang === 'en' ? 'Valid email required' : 'E-mail válido obrigatório' }), { headers: corsHeaders, status: 400 });
@@ -1751,7 +1751,7 @@ export default {
             await env.AUTH_DB.prepare(
               "INSERT INTO password_tokens (email, user_id, token, purpose, expires_at) VALUES (?, ?, ?, 'reset', datetime('now', '+1 hour'))"
             ).bind(email, user.id, token).run();
-            const link = ((env.PORTAL_BASE || 'https://calhegasmorais.pt').replace(/\/+$/, '')) + pathSet + '?setpw=' + encodeURIComponent(token) + '&lang=' + lang;
+            const link = ((env.PORTAL_BASE || 'https://spencer-morais.pt').replace(/\/+$/, '')) + pathSet + '?setpw=' + encodeURIComponent(token) + '&lang=' + lang;
             const mc = mailCopy(lang, 'reset', link);
             await sendSystemEmail(env, email, mc.subject, mc.text, lang, { kind: mc.kind, code: mc.code, cta: mc.cta });
           }
@@ -1884,10 +1884,10 @@ export default {
         const format = (u.searchParams.get('format') || '').toLowerCase();
         const version = 'node-1.0';
         const title = lang === 'en'
-          ? 'Calhegas Morais Node — Terms and Conditions'
+          ? 'Spencer-Morais Node — Terms and Conditions'
           : 'Nó Calhegas Morais — Termos e Condições';
         const sections_pt = [
-          ['1. Natureza do serviço', 'O domínio e os serviços associados operam o Nó Fog de referência Calhegas Morais (FOG-NODE-PT-CM-001), em versão de laboratório da StrataMesh (tecnologia de registo distribuído). O operador da infraestrutura de laboratório é a AMCM ENI (André Manuel Calhegas Morais, Empresário em Nome Individual). Nada aqui constitui aconselhamento financeiro, oferta de valores mobiliários ou serviço bancário.'],
+          ['1. Natureza do serviço', 'O domínio e os serviços associados operam o Nó Fog de referência Calhegas Morais (FOG-NODE-PT-SM-001), em versão de laboratório da StrataMesh (tecnologia de registo distribuído). O operador da infraestrutura de laboratório é a AMCM ENI (André Manuel Calhegas Morais, Empresário em Nome Individual). Nada aqui constitui aconselhamento financeiro, oferta de valores mobiliários ou serviço bancário.'],
           ['2. Registo e credenciais', 'O registo exige aceitação expressa destes termos. Após o registo, a conta fica associada a um endereço de correio electrónico e a uma palavra-passe definida pelo utilizador através de ligação de uso único. O acesso quotidiano pode exigir autenticação de dois factores por e-mail.'],
           ['3. Identidade e verificação (KYC)', 'Para desbloquear ferramentas do painel, o Nó exige verificação de identidade documental soberana (passaporte internacional ou documento nacional oficial). A verificação automática baseia-se em padrões abertos, nomeadamente a zona de leitura óptica (MRZ) segundo ICAO 9303 e, quando aplicável, algoritmos públicos de validação estrutural (por exemplo checksums nacionais). O número de documento (identificador soberano) passa a ser o identificador de registo na StrataMesh ligado a esta conta no Nó.'],
           ['4. Dados pessoais e privacidade', 'O nome legal completo e os números de documento são dados internos de verificação — não constituem perfil público. O nome de utilizador (username), escolhido dentro das regras do Nó, é a identidade pública no ambiente do Nó. O e-mail serve comunicações de sistema (2FA, segurança, avisos).'],
@@ -1895,10 +1895,10 @@ export default {
           ['6. STRATA e laboratório', 'STRATA e a Ágora, nesta fase, são mecanismos de protocolo em ensaio. Saldos ou emissões de laboratório que não resultem de Prova de Contributo efectiva do Nó não transitam automaticamente para uma eventual fase pós-laboratório, salvo regras expressas em contrário.'],
           ['7. Painel e clearance', 'As ferramentas do painel de utilizador comum desbloqueiam-se após verificação automática (ou elevação autorizada) bem-sucedida. O acesso de pessoal rege-se por clearance interna e autenticação própria, distinta do registo público.'],
           ['8. Alterações', 'A versão vigente destes termos é «' + version + '». Alterações relevantes podem ser comunicadas por e-mail de sistema ou aviso no portal. A continuação do uso após a entrada em vigor implica aceitação da versão actualizada, quando a lei aplicável o permitir.'],
-          ['9. Contacto', 'AMCM ENI · geral@eni.calhegasmorais.pt · +44 7404 796458 · https://eni.calhegasmorais.pt/ · https://calhegasmorais.pt/'],
+          ['9. Contacto', 'AMCM ENI · geral@eni.spencer-morais.pt · +44 7404 796458 · https://eni.spencer-morais.pt/ · https://spencer-morais.pt/'],
         ];
         const sections_en = [
-          ['1. Nature of the service', 'The domain and related services operate the Calhegas Morais reference Fog Node (FOG-NODE-PT-CM-001), a laboratory version of StrataMesh (distributed ledger technology). Laboratory infrastructure is operated under AMCM ENI (André Manuel Calhegas Morais, sole trader). Nothing herein is financial advice, an offer of securities, or a banking service.'],
+          ['1. Nature of the service', 'The domain and related services operate the Calhegas Morais reference Fog Node (FOG-NODE-PT-SM-001), a laboratory version of StrataMesh (distributed ledger technology). Laboratory infrastructure is operated under AMCM ENI (André Manuel Calhegas Morais, sole trader). Nothing herein is financial advice, an offer of securities, or a banking service.'],
           ['2. Registration and credentials', 'Registration requires explicit acceptance of these terms. After registration, the account is bound to an email address and a password set by the user via a one-time link. Day-to-day access may require email two-factor authentication.'],
           ['3. Identity and verification (KYC)', 'To unlock panel tools, the Node requires sovereign document identity verification (international passport or official national ID). Automated checks rely on open standards, including the machine-readable zone (MRZ) under ICAO 9303 and, where applicable, public structural validation algorithms. The document number (sovereign identifier) becomes the StrataMesh registration identifier linked to this Node account.'],
           ['4. Personal data and privacy', 'Legal full name and document numbers are internal verification data — not a public profile. The username, chosen within Node rules, is the public identity on the Node. Email is used for system communications (2FA, security, notices).'],
@@ -1906,7 +1906,7 @@ export default {
           ['6. STRATA and laboratory status', 'STRATA and the Agora are protocol mechanisms under trial in this phase. Laboratory balances or issuances that do not result from effective Node Proof of Contribution do not automatically carry into a post-laboratory phase unless expressly stated otherwise.'],
           ['7. Panel and clearance', 'Common-user panel tools unlock after successful automated verification (or authorised elevation). Staff access is governed by internal clearance and separate authentication.'],
           ['8. Changes', 'The current terms version is «' + version + '». Material changes may be notified by system email or portal notice. Continued use after the effective date may constitute acceptance where applicable law allows.'],
-          ['9. Contact', 'AMCM ENI · geral@eni.calhegasmorais.pt · +44 7404 796458 · https://eni.calhegasmorais.pt/ · https://calhegasmorais.pt/'],
+          ['9. Contact', 'AMCM ENI · geral@eni.spencer-morais.pt · +44 7404 796458 · https://eni.spencer-morais.pt/ · https://spencer-morais.pt/'],
         ];
         const sections = lang === 'en' ? sections_en : sections_pt;
         const bodyPlain = sections.map(function (s) { return s[0] + '. ' + s[1]; }).join(' ');
@@ -1918,7 +1918,7 @@ export default {
             title: title,
             body: bodyPlain,
             sections: sections.map(function (s) { return { heading: s[0], text: s[1] }; }),
-            terms_url: 'https://calhegasmorais.pt/terms',
+            terms_url: 'https://spencer-morais.pt/terms',
           }, null, 2), {
             headers: { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=300' },
           });
@@ -1931,7 +1931,7 @@ export default {
         }).join('');
         const back = lang === 'en' ? 'Back to portal' : 'Voltar ao portal';
         const kicker = lang === 'en' ? 'Legal · laboratory' : 'Jurídico · laboratório';
-        const html = '<!DOCTYPE html><html lang="' + (lang === 'en' ? 'en-GB' : 'pt-PT') + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>' + esc(title) + '</title><style>body{margin:0;background:#0a0a0c;color:#e8e8ea;font-family:system-ui,-apple-system,sans-serif}a{color:#8b9cf7;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}.kicker{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:#71717a;margin-bottom:.75rem}h1{font-size:1.65rem;font-weight:500;margin:0 0 .35rem;letter-spacing:-.02em}.meta{font-size:.8rem;color:#71717a;margin-bottom:2rem}.foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #27272a;font-size:.8rem;color:#71717a}</style></head><body><div class="wrap"><div class="kicker">' + esc(kicker) + '</div><h1>' + esc(title) + '</h1><p class="meta">Version ' + esc(version) + ' · AMCM ENI · FOG-NODE-PT-CM-001</p>' + articles + '<div class="foot"><a href="https://calhegasmorais.pt/dashboard">' + esc(back) + '</a> · <a href="https://eni.calhegasmorais.pt/">AMCM ENI</a></div></div></body></html>';
+        const html = '<!DOCTYPE html><html lang="' + (lang === 'en' ? 'en-GB' : 'pt-PT') + '"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>' + esc(title) + '</title><style>body{margin:0;background:#0a0a0c;color:#e8e8ea;font-family:system-ui,-apple-system,sans-serif}a{color:#8b9cf7;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}.kicker{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:#71717a;margin-bottom:.75rem}h1{font-size:1.65rem;font-weight:500;margin:0 0 .35rem;letter-spacing:-.02em}.meta{font-size:.8rem;color:#71717a;margin-bottom:2rem}.foot{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #27272a;font-size:.8rem;color:#71717a}</style></head><body><div class="wrap"><div class="kicker">' + esc(kicker) + '</div><h1>' + esc(title) + '</h1><p class="meta">Version ' + esc(version) + ' · AMCM ENI · FOG-NODE-PT-SM-001</p>' + articles + '<div class="foot"><a href="https://spencer-morais.pt/dashboard">' + esc(back) + '</a> · <a href="https://eni.spencer-morais.pt/">AMCM ENI</a></div></div></body></html>';
         return new Response(html, {
           headers: {
             'Content-Type': 'text/html; charset=utf-8',

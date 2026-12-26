@@ -21,7 +21,7 @@ const CORS = {
   'Access-Control-Allow-Headers': '*',
 };
 const VERSION = '1.0.0-sca-ml-deep';
-const NODE_ID = 'FOG-NODE-PT-CM-001';
+const NODE_ID = 'FOG-NODE-PT-SM-001';
 
 function j(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: CORS });
@@ -263,8 +263,8 @@ const ONTOLOGY_FACTS = [
   ['pds_required_for', 'memory_write', 'true'],
   ['mint_only_from', 'poc', 'true'],
   ['agent_labour_paid_in', 'strata', 'true'],
-  ['appointment', 'SCA-ORCH-CMN-001', 'ORCHESTRATOR'],
-  ['node', 'FOG-NODE-PT-CM-001', 'fog'],
+  ['appointment', 'SCA-ORCH-SMN-001', 'ORCHESTRATOR'],
+  ['node', 'FOG-NODE-PT-SM-001', 'fog'],
   ['lobe', 'probabilistic', 'qiga_fl'],
   ['lobe', 'symbolic', 'kanren'],
   ['lifecycle', 'ACTIVE', 'processing_allowed'],
@@ -301,7 +301,7 @@ function symbolicQuery(query, extraFacts = []) {
   if (/appointment|cargo|função|role|orquestrador/.test(q)) {
     return {
       lobe: 'symbolic',
-      results: [{ appointment: 'ORCHESTRATOR', sca_id: 'SCA-ORCH-CMN-001', node: NODE_ID }],
+      results: [{ appointment: 'ORCHESTRATOR', sca_id: 'SCA-ORCH-SMN-001', node: NODE_ID }],
       grounded: true,
       rule: 'identity_not_appointment',
     };
@@ -351,7 +351,7 @@ const PDS_COST = {
 };
 
 async function volitionTick(db, body) {
-  const sca_id = body.sca_id || 'SCA-ORCH-CMN-001';
+  const sca_id = body.sca_id || 'SCA-ORCH-SMN-001';
   const intent = String(body.intent || body.message || 'status').slice(0, 500);
   let pds = Number(body.pds ?? 1.0);
   const lifecycle = body.lifecycle_state || (pds > 0 ? 'ACTIVE' : 'DORMANT');
@@ -475,8 +475,8 @@ async function volitionTick(db, body) {
 function defaultBlueprint(sca_id) {
   return {
     sca_id,
-    identity_name: sca_id === 'SCA-ORCH-CMN-001' ? 'Orion-CMN' : sca_id,
-    appointment: sca_id === 'SCA-ORCH-CMN-001' ? 'ORCHESTRATOR' : null,
+    identity_name: sca_id === 'SCA-ORCH-SMN-001' ? 'Orion-SMN' : sca_id,
+    appointment: sca_id === 'SCA-ORCH-SMN-001' ? 'ORCHESTRATOR' : null,
     status: 'ACTIVE',
     pds: 1.0,
     genes: randomGenes(6),
@@ -514,7 +514,7 @@ const EDGE_CATALOG = [
     id: 'flower',
     repo: 'https://github.com/adap/flower',
     license: 'Apache-2.0',
-    runtime: 'Python clients; CMN mirrors FedAvg/Krum in-worker',
+    runtime: 'Python clients; SMN mirrors FedAvg/Krum in-worker',
     use: 'Federated gene/lobe aggregation across SCA',
     npm: null,
   },
@@ -530,7 +530,7 @@ const EDGE_CATALOG = [
     id: 'open-autonomy',
     repo: 'https://github.com/valory-xyz/open-autonomy',
     license: 'Apache-2.0',
-    runtime: 'Python MAS; CMN blueprints mirror patterns',
+    runtime: 'Python MAS; SMN blueprints mirror patterns',
     use: 'SCA service + identity ≠ role',
     npm: null,
   },
@@ -623,12 +623,12 @@ export default {
     /* —— Blueprints (Olas parallel) —— */
     if (path === '/blueprint/list') {
       if (!db) {
-        return j({ blueprints: [defaultBlueprint('SCA-ORCH-CMN-001')] });
+        return j({ blueprints: [defaultBlueprint('SCA-ORCH-SMN-001')] });
       }
       const r = await db.prepare(`SELECT * FROM sca_blueprints ORDER BY updated_at DESC LIMIT 50`).all();
       let rows = r.results || [];
       if (!rows.length) {
-        const bp = defaultBlueprint('SCA-ORCH-CMN-001');
+        const bp = defaultBlueprint('SCA-ORCH-SMN-001');
         await db
           .prepare(
             `INSERT OR REPLACE INTO sca_blueprints (sca_id, identity_name, appointment, status, pds, genes, skills, wallet_account, meta, created_at, updated_at)
@@ -661,7 +661,7 @@ export default {
     }
 
     if (path === '/blueprint/get') {
-      const id = url.searchParams.get('sca_id') || 'SCA-ORCH-CMN-001';
+      const id = url.searchParams.get('sca_id') || 'SCA-ORCH-SMN-001';
       if (db) {
         const row = await db.prepare(`SELECT * FROM sca_blueprints WHERE sca_id = ?`).bind(id).first();
         if (row) {
@@ -936,7 +936,7 @@ export default {
       }));
       const global = body.strategy === 'krum' ? krum(updates) : fedAvg(updates);
       const vol = await volitionTick(db, {
-        sca_id: 'SCA-ORCH-CMN-001',
+        sca_id: 'SCA-ORCH-SMN-001',
         intent: body.intent || 'status',
         pds: 1.0,
         genes: global,

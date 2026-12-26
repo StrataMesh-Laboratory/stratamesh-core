@@ -1,8 +1,8 @@
 /**
- * Independent validator node — tip weight contributor (not the CMN fog operator process).
- * node_id: NODE-VAL-PT-CM-002
+ * Independent validator node — tip weight contributor (not the SMN fog operator process).
+ * node_id: NODE-VAL-PT-SM-002
  */
-const NODE_ID = 'NODE-VAL-PT-CM-002';
+const NODE_ID = 'NODE-VAL-PT-SM-002';
 const VERSION = '2.0.0-independent-validator';
 const DAG = 'https://stratamesh-dag.stratamesh.workers.dev';
 

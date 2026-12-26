@@ -139,7 +139,7 @@ export default {
       const pid = body.id || id('prov');
       const row = {
         id: pid,
-        node_id: body.node_id || 'FOG-NODE-PT-CM-001',
+        node_id: body.node_id || 'FOG-NODE-PT-SM-001',
         capacity: JSON.stringify(body.capacity || { compute: 1, storage: 10, bandwidth: 1, render: 0 }),
         pricing: JSON.stringify(body.pricing || { compute: 0.01, storage: 0.001, bandwidth: 0.002, render: 0.05 }),
         attributes: JSON.stringify(body.attributes || { region: 'PT-Lisboa', tier: 'fog' }),

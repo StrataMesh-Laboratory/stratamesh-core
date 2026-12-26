@@ -86,7 +86,7 @@ async function dagAnchor(env, payload) {
         new Request('https://dag/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ payload, node_id: payload.node_id || payload.provider || 'FOG-NODE-PT-CM-001' }),
+          body: JSON.stringify({ payload, node_id: payload.node_id || payload.provider || 'FOG-NODE-PT-SM-001' }),
         })
       );
       return await r.json();
@@ -94,7 +94,7 @@ async function dagAnchor(env, payload) {
     const r = await fetch('https://stratamesh-dag.stratamesh.workers.dev/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ payload, node_id: payload.node_id || 'FOG-NODE-PT-CM-001' }),
+      body: JSON.stringify({ payload, node_id: payload.node_id || 'FOG-NODE-PT-SM-001' }),
     });
     return await r.json();
   } catch (e) {
@@ -221,7 +221,7 @@ export default {
         const actor = await resolveActor(request, env);
         if (!requireRank(actor, 'internal')) return j(deny(actor, 'internal'), 403);
         const data = await request.json().catch(() => ({}));
-        const node_id = data.node_id || data.provider || 'FOG-NODE-PT-CM-001';
+        const node_id = data.node_id || data.provider || 'FOG-NODE-PT-SM-001';
         const roles = data.roles || (data.service_type ? [data.service_type] : ['fog', 'pinner']);
         const rolesArr = Array.isArray(roles) ? roles : [roles];
         const spa_id = data.spa_id || data.id || 'SPA-' + crypto.randomUUID().slice(0, 10);
@@ -636,7 +636,7 @@ export default {
         const template = data.template || kind;
         const quorum = Number(data.quorum != null ? data.quorum : kind === 'associative' ? 0.51 : 0.67);
         const treasury_account = data.treasury_account || ('treasury:' + dao_id);
-        const founder = (actor.authenticated && actor.user_id) || data.founder || data.member_id || 'FOG-NODE-PT-CM-001';
+        const founder = (actor.authenticated && actor.user_id) || data.founder || data.member_id || 'FOG-NODE-PT-SM-001';
         await db
           .prepare(
             `INSERT OR REPLACE INTO daos (dao_id, kind, name, template, quorum, treasury_account, status, meta, created_at)
@@ -815,7 +815,7 @@ export default {
         if (dao.kind === 'corporate' && !requireRank(actor, action === 'payout' ? 'secret' : 'internal')) {
           return j(deny(actor, action === 'payout' ? 'secret' : 'internal'), 403);
         }
-        const from = data.from || data.account || (actor.authenticated && actor.user_id) || 'FOG-NODE-PT-CM-001';
+        const from = data.from || data.account || (actor.authenticated && actor.user_id) || 'FOG-NODE-PT-SM-001';
         const to = action === 'deposit' ? dao.treasury_account : data.to || from;
         const payer = action === 'deposit' ? from : dao.treasury_account;
         const payee = action === 'deposit' ? dao.treasury_account : to;
@@ -987,20 +987,20 @@ export default {
 
       if (path === '/dao/bootstrap' && request.method === 'POST') {
         const actor = await resolveActor(request, env);
-        // Create CMN associative (AIOps/community) + corporate (node ops) if missing
+        // Create SMN associative (AIOps/community) + corporate (node ops) if missing
         const created = [];
         for (const spec of [
           {
-            dao_id: 'DAO-CMN-ASSOCIATIVE',
+            dao_id: 'DAO-SMN-ASSOCIATIVE',
             kind: 'associative',
             name: 'Calhegas Morais Associative DAO',
             meta: { team: 'aiops-dev', realm: 'realm_1f20890b', commercial: false, quotas: 'equal', profit_distribution: false, composition: 'mixed_users_acbs' },
           },
           {
-            dao_id: 'DAO-CMN-CORPORATE',
+            dao_id: 'DAO-SMN-CORPORATE',
             kind: 'corporate',
             name: 'Calhegas Morais Corporate DAO',
-            meta: { host_node: 'FOG-NODE-PT-CM-001', clearance: true, commercial: true, structure: 'unipersonal', profit_distribution: true, capital_social: 'external_registry' },
+            meta: { host_node: 'FOG-NODE-PT-SM-001', clearance: true, commercial: true, structure: 'unipersonal', profit_distribution: true, capital_social: 'external_registry' },
           },
         ]) {
           const exists = await db.prepare('SELECT dao_id FROM daos WHERE dao_id = ?').bind(spec.dao_id).first();
@@ -1029,7 +1029,7 @@ export default {
               `INSERT OR REPLACE INTO dao_members (dao_id, member_id, role, weight, status, joined_at)
                VALUES (?,?,?,?, 'active', datetime('now'))`
             )
-            .bind(spec.dao_id, 'FOG-NODE-PT-CM-001', spec.kind === 'associative' ? 'member' : 'partner', 1)
+            .bind(spec.dao_id, 'FOG-NODE-PT-SM-001', spec.kind === 'associative' ? 'member' : 'partner', 1)
             .run();
 
           if (spec.kind === 'corporate') {
@@ -1038,14 +1038,14 @@ export default {
                 `INSERT OR REPLACE INTO dao_partners (dao_id, partner_id, capital_strata, share_pct, registry_ref, registry_jurisdiction, status, joined_at)
                  VALUES (?,?,?,?,?,?, 'active', datetime('now'))`
               )
-              .bind(spec.dao_id, 'FOG-NODE-PT-CM-001', 1, 100, 'PT-CMN-UNIPERSONAL-PENDING', 'PT')
+              .bind(spec.dao_id, 'FOG-NODE-PT-SM-001', 1, 100, 'PT-SMN-UNIPERSONAL-PENDING', 'PT')
               .run();
           }
 
           // seed associative with ACB team as members
           if (spec.kind === 'associative') {
             for (const m of [
-              'ACB-ORCH-CMN-001',
+              'ACB-ORCH-SMN-001',
               'ACB-AIOPS-devops',
               'ACB-AIOPS-security',
               'ACB-AIOPS-analysis',
@@ -1095,7 +1095,7 @@ export default {
             )
             .bind(
               proposalId,
-              (actor.authenticated && actor.user_id) || data.proposer_id || 'FOG-NODE-PT-CM-001',
+              (actor.authenticated && actor.user_id) || data.proposer_id || 'FOG-NODE-PT-SM-001',
               data.title || 'Untitled',
               (data.description || '') + (dao_template ? ` [template:${dao_template}]` : ''),
               proposal_type,
@@ -1109,7 +1109,7 @@ export default {
               .prepare(
                 'INSERT INTO dao_proposals (proposal_id, proposer_id, title, description, status, created_at) VALUES (?,?,?,?,?, datetime("now"))'
               )
-              .bind(proposalId, data.proposer_id || 'FOG-NODE-PT-CM-001', data.title || 'Untitled', data.description || '', 'active')
+              .bind(proposalId, data.proposer_id || 'FOG-NODE-PT-SM-001', data.title || 'Untitled', data.description || '', 'active')
               .run();
           } catch (e2) {
             return j({ error: 'proposal insert failed', detail: String(e2.message || e2) }, 500);

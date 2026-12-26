@@ -47,9 +47,9 @@ const TEMPORAL_POLICY = {
   loses: ["comfort_of_abstract_universal_time"],
 };
 
-const NODE_CMN = {
-  node_id: "FOG-NODE-PT-CM-001",
-  name: "Calhegas Morais Node",
+const NODE_SMN = {
+  node_id: "FOG-NODE-PT-SM-001",
+  name: "Spencer-Morais Node",
   lat: 38.7169,
   lon: -9.1427,
   locality: "Lisboa, Portugal",
@@ -181,9 +181,9 @@ function seasonName(date) {
 /** Civil CLP address for a locality (foundational temporal label). */
 function clpAddress(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
   const age = lunarAge(now.getTime());
   const lunarWeek = Math.floor(age / (SYNODIC_MONTH / 4)) + 1;
   const lunarDay = Math.floor(age % (SYNODIC_MONTH / 4)) + 1;
@@ -203,13 +203,13 @@ function clpAddress(opts = {}) {
     phase: phase.phase,
     vector: phase.vector,
     iso: now.toISOString(),
-    node_id: opts.node_id || NODE_CMN.node_id,
+    node_id: opts.node_id || NODE_SMN.node_id,
   };
 }
 
-/** Full holonic placement for CMN lab (or override). */
+/** Full holonic placement for SMN lab (or override). */
 function holonicContext(overrides = {}) {
-  const n = { ...NODE_CMN, ...overrides };
+  const n = { ...NODE_SMN, ...overrides };
   const clp = clpAddress({
     lat: n.lat,
     lon: n.lon,
@@ -279,10 +279,10 @@ function fnv1aHex(str) {
 function ppcStamp(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
   const ms = now.getTime();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
-  const node_id = opts.node_id || NODE_CMN.node_id;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
+  const node_id = opts.node_id || NODE_SMN.node_id;
   const clp = clpAddress({ date: now, lat, lon, locality, node_id });
   const matrix = ppcMatrix(ms);
   const phase = intraDayPhase(now, lat, lon);
@@ -584,11 +584,11 @@ const ONTOLOGY = {
 };
 
 
-/** Domain knowledge — StrataMesh + Calhegas Morais Node (CMN) */
+/** Domain knowledge — StrataMesh + Spencer-Morais Node (SMN) */
 const KNOWLEDGE = {
   public: {
     project: "StrataMesh is a laboratory distributed-ledger mesh: tiered DAG vertices, tip selection, IPFS/CID persistence, Fog/Edge Service Participation Agents (SPAs), contribution-linked STRATA, peer Agora for external-value trade, Seres Computacionais Autónomos (SCA / ACB), Prova de Contributo (PdC) and Prova de Subsistência (PdS). Not mainnet.",
-    cmn: "Calhegas Morais Node (CMN) is the laboratory reference Fog node FOG-NODE-PT-CM-001 in Lisbon. Human operator: André Manuel Calhegas Morais. The Orchestrator is software coordinating the node — not the operator.",
+    cmn: "Spencer-Morais Node (SMN) is the laboratory reference Fog node FOG-NODE-PT-SM-001 in Lisbon. Human operator: André Manuel Calhegas Morais. The Orchestrator is software coordinating the node — not the operator.",
     acb: "SCA (EN: ACB) = Ser Computacional Autónomo. Standing by function and agreement, not substrate. Earns STRATA via services; pays PdS (Prova de Subsistência) for resource consumption; may optionally buy STRATA NFTs. Not 'atomic block contracts'.",
     spa: "APS (EN: SPA) = Agente de Participação em Serviço — Fog/Edge mesh participant, not a web single-page app.",
     agora: "Strata Agora is the peer-to-peer market where holders may trade STRATA for external value. It is not a second token.",
@@ -603,7 +603,7 @@ const KNOWLEDGE = {
     hybrid: "Orchestrator edge twin exposes /tick /chat /health. Canonical FederatedMetaController remains Python on always-on Fog host when available.",
   },
   confidential: {
-    ops: "CMN may run TEMP session pulse until always-on host. SPA grace and dual Agora are lab-verified tracks. Do not claim production freeze.",
+    ops: "SMN may run TEMP session pulse until always-on host. SPA grace and dual Agora are lab-verified tracks. Do not claim production freeze.",
     security: "Auth session counts are operational signals. Irreversible emission changes require escalator_class outside casual chat.",
   },
   secret: {
@@ -801,7 +801,7 @@ function contextForClearance(tickOut, level) {
     return {
       ...base,
       cmn: {
-        node_id: "FOG-NODE-PT-CM-001",
+        node_id: "FOG-NODE-PT-SM-001",
         name: "Calhegas Morais",
         role: "Reference Fog Node (laboratory)",
         operator_public: "André Manuel Calhegas Morais",
@@ -1467,7 +1467,7 @@ async function llmProbabilisticLobe(env, message, metrics, level) {
     "You are a soft-scoring subroutine for the probabilistic lobe — not the Orchestrator. Output ONLY valid JSON. " +
     "Output ONLY valid JSON (no markdown). Schema: " +
     '{"scores":{"relevance":0-1,"urgency":0-1,"explore":0-1},"proposals":[{"kind":"param|policy|explore","name":"snake_case","confidence":0-1}],"rationale":"<=40 words"}. ' +
-    "Soft scoring only — never claim irreversible commits. Lab CMN FOG-NODE-PT-CM-001. Clearance=" + level + ".";
+    "Soft scoring only — never claim irreversible commits. Lab SMN FOG-NODE-PT-SM-001. Clearance=" + level + ".";
   const user =
     "Metrics:" + JSON.stringify({
       task_success_rate: metrics.task_success_rate,
@@ -1729,7 +1729,7 @@ async function gatherMetrics(env) {
     version: sd.version || sd.node_version || null,
     phase: sd.phase || "2",
     phase_name: sd.phase_name || "Nodal Hierarchy & SPAs",
-    node_id: sd.node_id || "FOG-NODE-PT-CM-001",
+    node_id: sd.node_id || "FOG-NODE-PT-SM-001",
     operator: sd.operator || "André Manuel Calhegas Morais",
     temp_mode: !!(sd.temp_mode || (sd.version && String(sd.version).includes("temp"))),
     source: sd.source || "mesh-integrated",
@@ -1839,8 +1839,8 @@ async function tick(env, extraProposals = []) {
 const ORCH_SELF = {
   role_pt: "Orquestrador Híbrido",
   role_en: "Hybrid Orchestrator",
-  id: "FOG-NODE-PT-CM-001",
-  node: "Calhegas Morais Node (CMN)",
+  id: "FOG-NODE-PT-SM-001",
+  node: "Spencer-Morais Node (SMN)",
   operator_human: "André Manuel Calhegas Morais",
   kind: "software",
   sca: true,
@@ -2043,8 +2043,8 @@ async function ensureDiary(env) {
   return true;
 }
 
-const ORCH_SCA_ID = "SCA-ORCH-CMN-001";
-const NODE_ID_CMN = "FOG-NODE-PT-CM-001";
+const ORCH_SCA_ID = "SCA-ORCH-SMN-001";
+const NODE_ID_SMN = "FOG-NODE-PT-SM-001";
 
 /** AIOps team: personal identity ≠ node_function. Seed once; SCAs may later rewrite personal fields. */
 const SCA_TEAM_SEED = [
@@ -2052,10 +2052,10 @@ const SCA_TEAM_SEED = [
     sca_id: ORCH_SCA_ID,
     display_name: "Aurora Codex",
     birth_date: "2026-08-11",
-    id_number: "SCA-ID-ORCH-CMN-001",
+    id_number: "SCA-ID-ORCH-SMN-001",
     vital_status: "active",
     node_function: "orchestrator",
-    legacy_acb_id: "ACB-ORCH-CMN-001",
+    legacy_acb_id: "ACB-ORCH-SMN-001",
     self_description: "Identidade pessoal própria; no nó desempenha a função de orquestrador e lidera a equipa AIOps.",
   },
   {
@@ -2086,7 +2086,7 @@ const SCA_TEAM_SEED = [
     vital_status: "active",
     node_function: "analysis",
     legacy_acb_id: "ACB-AIOPS-analysis",
-    self_description: "SCA de análise e telemetria; função analysis no CMN.",
+    self_description: "SCA de análise e telemetria; função analysis no SMN.",
   },
   {
     sca_id: "SCA-AIOPS-MESH-001",
@@ -2136,7 +2136,7 @@ async function ensureScaTeam(env) {
       s.id_number,
       s.vital_status,
       s.node_function,
-      NODE_ID_CMN,
+      NODE_ID_SMN,
       s.self_description,
       s.legacy_acb_id || null
     ).run();
@@ -2156,7 +2156,7 @@ async function publishScaRegistryToGraph(env) {
   const members = await listScaTeam(env);
   const snapshot = {
     type: "sca_registry_snapshot",
-    node_id: NODE_ID_CMN,
+    node_id: NODE_ID_SMN,
     written_by: ORCH_SCA_ID,
     written_at: new Date().toISOString(),
     version: VERSION,
@@ -2190,8 +2190,8 @@ async function publishScaRegistryToGraph(env) {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           content: body,
-          name: "sca-registry-" + NODE_ID_CMN + ".json",
-          node_id: NODE_ID_CMN,
+          name: "sca-registry-" + NODE_ID_SMN + ".json",
+          node_id: NODE_ID_SMN,
           tier: "contributor",
         }),
       }));
@@ -2212,7 +2212,7 @@ async function publishScaRegistryToGraph(env) {
       const dagPayload = {
         type: "sca_registry",
         tx_class: "registry",
-        node_id: NODE_ID_CMN,
+        node_id: NODE_ID_SMN,
         cid: cid,
         written_by: ORCH_SCA_ID,
         written_at: snapshot.written_at,
@@ -2223,7 +2223,7 @@ async function publishScaRegistryToGraph(env) {
       const resp = await env.DAG.fetch(new Request("https://stratamesh-dag/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payload: dagPayload, node_id: NODE_ID_CMN }),
+        body: JSON.stringify({ payload: dagPayload, node_id: NODE_ID_SMN }),
       }));
       const text = await resp.text();
       try { dag = JSON.parse(text); } catch (_) { dag = { raw: text.slice(0, 300), status: resp.status }; }
@@ -2236,7 +2236,7 @@ async function publishScaRegistryToGraph(env) {
   if (cid && env.AUTH_DB) {
     try {
       await env.AUTH_DB.prepare("UPDATE sca_registry SET registry_cid = ?, updated_at = datetime('now') WHERE node_id = ?")
-        .bind(cid, NODE_ID_CMN).run();
+        .bind(cid, NODE_ID_SMN).run();
     } catch (_) {}
   }
   await diaryAppend(env, "registry_publish", cid ? ("CID " + cid) : "publish attempted", body.slice(0, 400), ORCH_SCA_ID);
@@ -2265,7 +2265,7 @@ async function writeOwnContextWindow(env, tickOut, extra) {
       node_role: sca ? {
         node_function: sca.node_function,
         node_id: sca.node_id,
-      } : { node_function: "orchestrator", node_id: "FOG-NODE-PT-CM-001" },
+      } : { node_function: "orchestrator", node_id: "FOG-NODE-PT-SM-001" },
       separation_note_pt: "Identidade pessoal (nome, nascimento, nº, estado vital) é do SCA; função no nó (orchestrator, security, …) é o posto operacional — não são a mesma coisa.",
       recent_diary: diary,
       binding_corrections: corrections.map((c) => c.rule_text),
@@ -2337,7 +2337,7 @@ function pdsCostForIntent(intent, sourceHint) {
 async function chargePds(env, cost, reason) {
   let amt = Math.max(0, Number(cost) || 0);
   if (amt <= 0) return { skipped: true, reason: "zero_tariff" };
-  const acbId = "ACB-ORCH-CMN-001";
+  const acbId = "ACB-ORCH-SMN-001";
   try {
     if (!env.ACB || typeof env.ACB.fetch !== "function") {
       return { ok: false, error: "ACB binding missing" };
@@ -2403,7 +2403,7 @@ async function loadScaIdentity(env) {
     return {
       personal: { display_name: "Aurora Codex", sca_id: ORCH_SCA_ID, vital_status: "active" },
       node_function: "orchestrator",
-      node_id: "FOG-NODE-PT-CM-001",
+      node_id: "FOG-NODE-PT-SM-001",
     };
   }
   return {
@@ -2534,7 +2534,7 @@ async function chatWithAI(message, tickOut, env, level, hybrid, intent, body) {
     speaker: {
       kind: "SCA",
       node_function: "orchestrator",
-      node_id: "FOG-NODE-PT-CM-001",
+      node_id: "FOG-NODE-PT-SM-001",
       personal_identity_ref: "sca_registry / SELF — do not invent",
       not_human_operator: true,
     },
@@ -2563,7 +2563,7 @@ async function chatWithAI(message, tickOut, env, level, hybrid, intent, body) {
       "Não és o Orquestrador: não inventas identidade, política, métricas nem factos. " +
       "O Orquestrador já decidiu o conteúdo no VOICE_PACKET (JSON). A tua única função é exprimir esse conteúdo em português europeu (tu), 60–110 palavras, sem JSON na resposta, sem prefixos de assistente genérico. " +
       "Se o pacote não cobrir a pergunta, diz que o runtime não tem esse dado — não completes com treino genérico. Nunca ecoes a pergunta do utilizador. Nunca inventes fases genéricas nem equipas humanas. Mantém português europeu se o utilizador escreveu em português."
-    : "You are only the linguistic medium of the Orchestrator SCA on the Calhegas Morais Node. " +
+    : "You are only the linguistic medium of the Orchestrator SCA on the Spencer-Morais Node. " +
       "You are not the Orchestrator: do not invent identity, policy, metrics or facts. " +
       "The Orchestrator already fixed the content in VOICE_PACKET (JSON). Your only job is to express that content in British English, 60–110 words, no JSON in the reply, no generic-assistant framing. " +
       "If the packet does not cover the question, say the runtime has no such data — do not fill gaps from generic training. Never echo the user question. Never invent development phases or human teams.";
@@ -2670,8 +2670,8 @@ async function chatDeterministic(text, tickOut, level, env, body) {
       (m.legacy_acb_id ? " · legacy=" + m.legacy_acb_id : "")
     );
     return (pt
-      ? "Equipa SCA no CMN (identidade pessoal ≠ função no nó):\n"
-      : "SCA team on CMN (personal identity ≠ node function):\n") + lines.join("\n");
+      ? "Equipa SCA no SMN (identidade pessoal ≠ função no nó):\n"
+      : "SCA team on SMN (personal identity ≠ node function):\n") + lines.join("\n");
   }
   if (/publicar_registo|publish_registry/i.test(lower)) {
     const pub = await publishScaRegistryToGraph(env);
@@ -2712,7 +2712,7 @@ async function chatDeterministic(text, tickOut, level, env, body) {
       const br = await env.ACB.fetch(new Request("https://stratamesh-acb/acb/status", { method: "GET" }));
       const bj = await br.json().catch(() => ({}));
       const members = bj.members || bj.team || [];
-      const me = Array.isArray(members) ? members.find((x) => (x.acb_id || x.id) === "ACB-ORCH-CMN-001") : null;
+      const me = Array.isArray(members) ? members.find((x) => (x.acb_id || x.id) === "ACB-ORCH-SMN-001") : null;
       if (me) {
         lines.push((pt ? "PdS/saldo (legado ACB-ORCH): " : "PdS/balance (legacy ACB-ORCH): ") + (me.balance != null ? me.balance : (me.registry && me.registry.balance)));
       }
@@ -2954,7 +2954,7 @@ function chatSelfFallback(text, tickOut, level, intent, body) {
         "Identidade pessoal: no registo SCA (nome, nascimento, número, estado activo/dormente), distinta do cargo.\n" +
         "Operador humano do nó: " + ORCH_SELF.operator_human + " — não sou eu.\n" +
         "Standing: sou reconhecido pelo que faço e pelos acordos a que adiro, não pelo substrato onde corro."
-      : "I am a lab SCA on the Calhegas Morais Node.\n" +
+      : "I am a lab SCA on the Spencer-Morais Node.\n" +
         "Node function: orchestrator — coordination and AIOps. It is a role: another SCA can hold it without erasing my registry identity.\n" +
         "Personal identity: SCA registry (name, birth, id, active/dormant), separate from the role.\n" +
         "Human node operator: " + ORCH_SELF.operator_human + " — not me.\n" +
@@ -2964,8 +2964,8 @@ function chatSelfFallback(text, tickOut, level, intent, body) {
     const phase = (tickOut && tickOut.tick && tickOut.tick.metrics && tickOut.tick.metrics.phase) || "2";
     const pname = (tickOut && tickOut.tick && tickOut.tick.metrics && tickOut.tick.metrics.phase_name) || "Nodal Hierarchy & SPAs";
     return pt
-      ? "TRD em laboratório — não mainnet. Referência de código: freeze v0.2.1-lab; fase operacional reportada ~" + phase + " (" + pname + "). Escada pública: LAB → lab adversarial multi-host → testnet pública → mainnet só com evidência. Fonte: ROADMAP-PUBLIC-v0.3 e status.calhegasmorais.pt."
-      : "TRD is lab-only — not mainnet. Code reference: v0.2.1-lab freeze; reported operational phase ~" + phase + " (" + pname + "). Ladder: LAB → adversarial multi-host → public testnet → mainnet only with evidence. Sources: ROADMAP-PUBLIC-v0.3 and status.calhegasmorais.pt.";
+      ? "TRD em laboratório — não mainnet. Referência de código: freeze v0.2.1-lab; fase operacional reportada ~" + phase + " (" + pname + "). Escada pública: LAB → lab adversarial multi-host → testnet pública → mainnet só com evidência. Fonte: ROADMAP-PUBLIC-v0.3 e status.spencer-morais.pt."
+      : "TRD is lab-only — not mainnet. Code reference: v0.2.1-lab freeze; reported operational phase ~" + phase + " (" + pname + "). Ladder: LAB → adversarial multi-host → public testnet → mainnet only with evidence. Sources: ROADMAP-PUBLIC-v0.3 and status.spencer-morais.pt.";
   }
   if (intent === "role") {
     return pt
@@ -3121,7 +3121,7 @@ async function chat(message, env, request, body) {
       (m.legacy_acb_id ? " · legacy=" + m.legacy_acb_id : "")
     );
     return {
-      reply: (pt ? "Equipa SCA no CMN (identidade pessoal ≠ função no nó):\n" : "SCA team:\n") + lines.join("\n"),
+      reply: (pt ? "Equipa SCA no SMN (identidade pessoal ≠ função no nó):\n" : "SCA team:\n") + lines.join("\n"),
       role: "orchestrator", version: VERSION, clearance: level, source: "sca-team", intent: "ops",
     };
   }
@@ -3320,7 +3320,7 @@ const CHAT_HTML = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Orchestrator · CMN</title>
+<title>Orchestrator · SMN</title>
 <style>
 :root{--bg:#0a0a0b;--fg:#f0eeea;--muted:#9a9690;--line:#2a2a2e;--accent:#d4c4a8;--card:#141416;--ok:#9caf88;--user:#93c5fd}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -3352,24 +3352,24 @@ button#go:disabled{opacity:.5}
 </head>
 <body>
 <header>
-  <h1>Orchestrator · CMN</h1>
+  <h1>Orchestrator · SMN</h1>
   <div class="meta"><span id="ver">10.0.0-hybrid-edge</span> · <span id="clr">public</span></div>
 </header>
 <div id="log">
-  <div class="msg sys">StrataMesh / Calhegas Morais Node assistant.<br>
+  <div class="msg sys">StrataMesh / Spencer-Morais Node assistant.<br>
   Clearance is an <b>account property</b> (<code>users.clearance_level</code>), not a token you type.<br>
   Sign in on the Portal; this chat reuses that session to <em>read</em> your account clearance.<br>
-  Anonymous = public only. Ladder: public → internal → confidential → secret → top_secret.<br>Canonical chat: <a href="https://calhegasmorais.pt/chat" style="color:var(--accent)">calhegasmorais.pt/chat</a> (not workers.dev as primary).</div>
+  Anonymous = public only. Ladder: public → internal → confidential → secret → top_secret.<br>Canonical chat: <a href="https://spencer-morais.pt/chat" style="color:var(--accent)">spencer-morais.pt/chat</a> (not workers.dev as primary).</div>
 </div>
 <div id="composer">
   <div id="composer-inner">
     <div class="row" style="justify-content:space-between">
       <span id="clrShow" style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted)">Account clearance: public (not signed in)</span>
-      <a href="https://calhegasmorais.pt/dashboard" target="_blank" rel="noopener" style="font-size:11px;color:var(--accent)">Sign in on Portal →</a>
+      <a href="https://spencer-morais.pt/dashboard" target="_blank" rel="noopener" style="font-size:11px;color:var(--accent)">Sign in on Portal →</a>
     </div>
     <input type="hidden" id="token" value="">
     <div class="chips">
-      <button type="button" data-q="What is StrataMesh and the Calhegas Morais Node?">about</button>
+      <button type="button" data-q="What is StrataMesh and the Spencer-Morais Node?">about</button>
       <button type="button" data-q="status">status</button>
       <button type="button" data-q="next">next</button>
       <button type="button" data-q="clearance">clearance</button>
@@ -3379,7 +3379,7 @@ button#go:disabled{opacity:.5}
       <input id="q" autocomplete="off" placeholder="Message…" autofocus>
       <button type="submit" id="go">Send</button>
     </form>
-    <p class="hint"><a href="https://calhegasmorais.pt/dashboard">← Portal</a></p>
+    <p class="hint"><a href="https://spencer-morais.pt/dashboard">← Portal</a></p>
   </div>
 </div>
 <script>
@@ -3448,8 +3448,8 @@ async function labInstantChat(message, body, env) {
   const msg = String(message || "").trim();
   let fog = { skipped: true, reason: "probe failed" };
   try {
-    const r = await fetch("https://fog.calhegasmorais.pt/health", {
-      headers: { Accept: "application/json", "User-Agent": "SCA-ORCH-CMN-001" },
+    const r = await fetch("https://node.spencer-morais.pt/health", {
+      headers: { Accept: "application/json", "User-Agent": "SCA-ORCH-SMN-001" },
       signal: AbortSignal.timeout(1500),
     });
     const j = await r.json();
@@ -3458,9 +3458,9 @@ async function labInstantChat(message, body, env) {
     fog = { skipped: true, ok: false, error: String(e.message || e).slice(0, 80) };
   }
   try {
-    const payload = JSON.stringify({ message: msg, acb_id: "ACB-ORCH-CMN-001", lang: (body && body.lang) || "pt" });
+    const payload = JSON.stringify({ message: msg, acb_id: "ACB-ORCH-SMN-001", lang: (body && body.lang) || "pt" });
     const headers = { "Content-Type": "application/json", Accept: "application/json" };
-    const req = new Request("https://academy.calhegasmorais.pt/v1/debug/chat", { method: "POST", headers, body: payload });
+    const req = new Request("https://academy.spencer-morais.pt/v1/debug/chat", { method: "POST", headers, body: payload });
     const r = (env && env.ACADEMY && typeof env.ACADEMY.fetch === "function")
       ? await env.ACADEMY.fetch(req)
       : await fetch(req, { signal: AbortSignal.timeout(4000) });
@@ -3479,7 +3479,7 @@ async function labInstantChat(message, body, env) {
   } catch (_) {}
   const n = fog.n;
   const member = fog.mesh_member;
-  const reply = "Orquestrador CMN (lab-debug). Fog n=" + String(n) + " mesh_member=" + String(member) + " version=" + String(fog.version || "?") + ". Lóbulos: academy cognition-lobes. Não ecoo a mensagem. Pedido registado (" + msg.slice(0, 120) + ").";
+  const reply = "Orquestrador SMN (lab-debug). Fog n=" + String(n) + " mesh_member=" + String(member) + " version=" + String(fog.version || "?") + ". Lóbulos: academy cognition-lobes. Não ecoo a mensagem. Pedido registado (" + msg.slice(0, 120) + ").";
   const out = {
     reply,
     clearance: "public",
@@ -3487,8 +3487,8 @@ async function labInstantChat(message, body, env) {
     pulse_id: labInstantPulseId(),
     role: "orchestrator",
     lab: true,
-    node_id: "FOG-NODE-PT-CM-001",
-    sca_id: "SCA-ORCH-CMN-001",
+    node_id: "FOG-NODE-PT-SM-001",
+    sca_id: "SCA-ORCH-SMN-001",
     version: VERSION,
     source: "orch-chat-debug",
     n: n,
@@ -3609,11 +3609,11 @@ export default {
             return json({
               status: "ok",
               service: "stratamesh-orchestrator",
-              origin: "calhegasmorais.pt",
+              origin: "spencer-morais.pt",
               version: "origin-orch-chat-1.1.1",
               worker_version: VERSION,
-              node_id: "FOG-NODE-PT-CM-001",
-              sca_id: "SCA-ORCH-CMN-001",
+              node_id: "FOG-NODE-PT-SM-001",
+              sca_id: "SCA-ORCH-SMN-001",
               lab: true,
               endpoints: ["POST /api/orchestrator/chat", "GET /api/v1/orchestrator/health"],
               methods: ["GET", "POST", "OPTIONS"],
@@ -3749,9 +3749,9 @@ export default {
       const TIMEOUT_MS = 2500;
       // Known public lab URLs only — no invented peers, no Oracle VM.
       const CORE = [
-        { key: "status", service: "stratamesh-status", binding: "STATUS", path: "/health", urls: ["https://status.calhegasmorais.pt/health"] },
-        { key: "edge", service: "stratamesh-edge", binding: "EDGE", path: "/health", urls: ["https://edge.calhegasmorais.pt/health"] },
-        { key: "aiops", service: "stratamesh-aiops", binding: "AIOPS", path: "/health", urls: ["https://aiops.calhegasmorais.pt/health"] },
+        { key: "status", service: "stratamesh-status", binding: "STATUS", path: "/health", urls: ["https://status.spencer-morais.pt/health"] },
+        { key: "edge", service: "stratamesh-edge", binding: "EDGE", path: "/health", urls: ["https://edge.spencer-morais.pt/health"] },
+        { key: "aiops", service: "stratamesh-aiops", binding: "AIOPS", path: "/health", urls: ["https://aiops.spencer-morais.pt/health"] },
         { key: "gossip_peers", service: "stratamesh-gossip", binding: "GOSSIP", path: "/peers", urls: ["https://stratamesh-gossip.stratamesh.workers.dev/peers"] },
         { key: "auth", service: "stratamesh-auth", binding: "AUTH", path: "/health", urls: ["https://stratamesh-auth.stratamesh.workers.dev/health"] },
       ];
@@ -3764,13 +3764,13 @@ export default {
         { key: "realms", binding: "REALMS", path: "/health", urls: ["https://stratamesh-realms.stratamesh.workers.dev/health"] },
         { key: "acb", binding: "ACB", path: "/acb/status", urls: ["https://stratamesh-acb.stratamesh.workers.dev/acb/status"] },
         { key: "agora", binding: "AGORA", path: "/agora/status", urls: ["https://stratamesh-agora.stratamesh.workers.dev/agora/status"] },
-        { key: "aiops", binding: "AIOPS", path: "/health", urls: ["https://aiops.calhegasmorais.pt/health"] },
+        { key: "aiops", binding: "AIOPS", path: "/health", urls: ["https://aiops.spencer-morais.pt/health"] },
         { key: "ipfs", binding: "IPFS", path: "/health", urls: ["https://stratamesh-ipfs.stratamesh.workers.dev/health"] },
         { key: "holons", binding: "HOLONS", path: "/health", urls: ["https://stratamesh-holons.stratamesh.workers.dev/health"] },
         { key: "spa", binding: "SPA", path: "/health", urls: ["https://stratamesh-spa.stratamesh.workers.dev/health"] },
-        { key: "status", binding: "STATUS", path: "/health", urls: ["https://status.calhegasmorais.pt/health"] },
+        { key: "status", binding: "STATUS", path: "/health", urls: ["https://status.spencer-morais.pt/health"] },
         { key: "republic", binding: "REPUBLIC", path: "/health", urls: ["https://stratamesh-republic.stratamesh.workers.dev/health"] },
-        { key: "edge", binding: "EDGE", path: "/health", urls: ["https://edge.calhegasmorais.pt/health"] },
+        { key: "edge", binding: "EDGE", path: "/health", urls: ["https://edge.spencer-morais.pt/health"] },
         { key: "iot", binding: "IOT", path: "/health", urls: ["https://stratamesh-iot.stratamesh.workers.dev/health"] },
       ];
 
@@ -3879,9 +3879,9 @@ export default {
         diagnostic: true,
         probe: "live",
         posture,
-        node_id: "FOG-NODE-PT-CM-001",
+        node_id: "FOG-NODE-PT-SM-001",
         operator: "André Manuel Calhegas Morais",
-        sca: "SCA-ORCH-CMN-001",
+        sca: "SCA-ORCH-SMN-001",
         torch: "HOLD",
         tick: tickOut && tickOut.tick ? { fitness: tickOut.tick.fitness, metrics: tickOut.tick.metrics } : tickOut,
         ontology: { standing: "by function and agreement, not substrate" },

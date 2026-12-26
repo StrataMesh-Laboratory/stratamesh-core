@@ -200,7 +200,7 @@ export default {
         const rules = JSON.stringify(body.rules || { worlds_inside: true, max_public: true });
         const meta = JSON.stringify({
           source: body.source || "api",
-          node_id: body.node_id || "FOG-NODE-PT-CM-001",
+          node_id: body.node_id || "FOG-NODE-PT-SM-001",
         });
         await db
           .prepare(
@@ -215,7 +215,7 @@ export default {
             body.operator || "André Manuel Calhegas Morais",
             body.spa_id || null,
             body.status || "active",
-            body.node_id || "FOG-NODE-PT-CM-001",
+            body.node_id || "FOG-NODE-PT-SM-001",
             rules,
             body.world_capacity ?? 64,
             meta,
@@ -249,7 +249,7 @@ export default {
               "André Manuel Calhegas Morais",
               "spa-cmn-lab",
               "active",
-              "FOG-NODE-PT-CM-001",
+              "FOG-NODE-PT-SM-001",
               JSON.stringify({ worlds_inside: true, lab: true }),
               64,
               JSON.stringify({ lab: true }),
@@ -272,7 +272,7 @@ export default {
             await db.prepare(
               `INSERT INTO realms (id, name, sovereignty, operator, status, created_at) VALUES (?,?,?,?,?,?)`
             ).bind(realm_id, body.realm_name || realm_id, "operator",
-              body.owner || body.operator || "FOG-NODE-PT-CM-001", "active", new Date().toISOString()).run();
+              body.owner || body.operator || "FOG-NODE-PT-SM-001", "active", new Date().toISOString()).run();
             realm = { id: realm_id, auto_created: true };
           } catch (e) {
             return j({ error: "realm_create_failed", realm_id, detail: String(e.message || e) }, 500);
@@ -293,7 +293,7 @@ export default {
           )
           .run();
         const strata_structure = await ensureWorldStrataStructure(
-          env, world_id, body.owner || body.operator || "FOG-NODE-PT-CM-001", body.title || world_id, realm_id
+          env, world_id, body.owner || body.operator || "FOG-NODE-PT-SM-001", body.title || world_id, realm_id
         );
         let holon_event = null;
         try {

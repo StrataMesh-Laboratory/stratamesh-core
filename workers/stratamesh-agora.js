@@ -16,7 +16,7 @@ function j(data, status = 200) {
 }
 
 const LAB_EUR_PER_LSTRATA = 0.10;
-const LAB_SELLER = 'FOG-NODE-PT-CM-001';
+const LAB_SELLER = 'FOG-NODE-PT-SM-001';
 const LAB_SELLER_ENI = 'AMCM ENI';
 const AGORA_VERSION = '3.3.2-settlements-count';
 let _goldSpotCache = null;
@@ -516,7 +516,7 @@ export default {
           n: 2,
           f_max: 0,
           mesh_member: true,
-          authority: 'FOG-NODE-PT-CM-001',
+          authority: 'FOG-NODE-PT-SM-001',
           peg: lab.peg,
           lab: true,
           note: 'settlements is COUNT(agora_trades). n=2 mesh (Fog+Edge), f_max=0 until n>=3. Not seed. Not BFT.',

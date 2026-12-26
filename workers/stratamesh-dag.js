@@ -28,9 +28,9 @@ const TEMPORAL_POLICY = {
   loses: ["comfort_of_abstract_universal_time"],
 };
 
-const NODE_CMN = {
-  node_id: "FOG-NODE-PT-CM-001",
-  name: "Calhegas Morais Node",
+const NODE_SMN = {
+  node_id: "FOG-NODE-PT-SM-001",
+  name: "Spencer-Morais Node",
   lat: 38.7169,
   lon: -9.1427,
   locality: "Lisboa, Portugal",
@@ -164,9 +164,9 @@ function seasonName(date) {
 /** Civil CLP address for a locality (foundational temporal label). */
 function clpAddress(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
   const age = lunarAge(now.getTime());
   const lunarWeek = Math.floor(age / (SYNODIC_MONTH / 4)) + 1;
   const lunarDay = Math.floor(age % (SYNODIC_MONTH / 4)) + 1;
@@ -186,13 +186,13 @@ function clpAddress(opts = {}) {
     phase: phase.phase,
     vector: phase.vector,
     iso: now.toISOString(),
-    node_id: opts.node_id || NODE_CMN.node_id,
+    node_id: opts.node_id || NODE_SMN.node_id,
   };
 }
 
-/** Full holonic placement for CMN lab (or override). */
+/** Full holonic placement for SMN lab (or override). */
 function holonicContext(overrides = {}) {
-  const n = { ...NODE_CMN, ...overrides };
+  const n = { ...NODE_SMN, ...overrides };
   const clp = clpAddress({
     lat: n.lat,
     lon: n.lon,
@@ -261,10 +261,10 @@ function fnv1aHex(str) {
 function ppcStamp(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
   const ms = now.getTime();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
-  const node_id = opts.node_id || NODE_CMN.node_id;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
+  const node_id = opts.node_id || NODE_SMN.node_id;
   const clp = clpAddress({ date: now, lat, lon, locality, node_id });
   const matrix = ppcMatrix(ms);
   const phase = intraDayPhase(now, lat, lon);
@@ -448,7 +448,7 @@ async function ipfsAddPayload(env, payloadStr, node_id, meta = {}) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             content: payloadStr,
-            node_id: node_id || 'FOG-NODE-PT-CM-001',
+            node_id: node_id || 'FOG-NODE-PT-SM-001',
             tier: meta.tier || 'contributor',
             name: meta.name || 'dag-payload',
           }),
@@ -458,7 +458,7 @@ async function ipfsAddPayload(env, payloadStr, node_id, meta = {}) {
       if (j && j.cid) {
         return {
           cid: j.cid,
-          gateway_url: j.gateway_url || `https://calhegasmorais.pt/ipfs/${j.cid}`,
+          gateway_url: j.gateway_url || `https://spencer-morais.pt/ipfs/${j.cid}`,
           gateway_path: j.gateway_path || `/ipfs/${j.cid}`,
           stored: true,
           mode: 'service_binding',
@@ -479,7 +479,7 @@ async function ipfsAddPayload(env, payloadStr, node_id, meta = {}) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         content: payloadStr,
-        node_id: node_id || 'FOG-NODE-PT-CM-001',
+        node_id: node_id || 'FOG-NODE-PT-SM-001',
         tier: meta.tier || 'contributor',
         name: meta.name || 'dag-payload',
       }),
@@ -502,7 +502,7 @@ async function ipfsAddPayload(env, payloadStr, node_id, meta = {}) {
   // 3) Local CID only (ledger records address; content not yet on edge store)
   return {
     cid: localCid,
-    gateway_url: `https://calhegasmorais.pt/ipfs/${localCid}`,
+    gateway_url: `https://spencer-morais.pt/ipfs/${localCid}`,
     gateway_path: `/ipfs/${localCid}`,
     stored: false,
     mode: 'local_cid_only',
@@ -818,7 +818,7 @@ export default {
           content: hit?.found ? hit.content : null,
           via: hit?.via || null,
           vertex: vertex || null,
-          gateway_url: `https://calhegasmorais.pt/ipfs/${cid}`,
+          gateway_url: `https://spencer-morais.pt/ipfs/${cid}`,
         }, hit?.found ? 200 : 404);
       }
 
@@ -827,7 +827,7 @@ export default {
         const body = await request.json().catch(() => ({}));
         const payload = body.payload ?? body;
         const content = body.content || body.data || null;
-        const node_id = body.node_id || 'FOG-NODE-PT-CM-001';
+        const node_id = body.node_id || 'FOG-NODE-PT-SM-001';
         let payloadObj = typeof payload === 'string' ? (() => { try { return JSON.parse(payload); } catch { return {}; } })() : (payload || {});
         // Holonic DLT layer: PPC temporal authority sealed into payload before hash (immutable on-graph)
         if (typeof ppcCompact === 'function' && !(payloadObj && payloadObj.temporal)) {
@@ -1075,7 +1075,7 @@ export default {
 
         // Operational: each independent validator applies tip weight to this vertex
         const peer_weights = [];
-        for (const peer_id of ['NODE-VAL-PT-CM-002', 'NODE-VAL-PT-CM-003']) {
+        for (const peer_id of ['NODE-VAL-PT-SM-002', 'NODE-VAL-PT-SM-003']) {
           try {
             const wr = await peerWeightBump(db, peer_id, [vid], 1);
             peer_weights.push(wr);
@@ -1115,7 +1115,7 @@ export default {
           tips: tipIds,
           ipfs_cid: cid,
           pin,
-          ipfs_gateway: pin && pin.gateway_url ? pin.gateway_url : (cid ? `https://calhegasmorais.pt/ipfs/${cid}` : null),
+          ipfs_gateway: pin && pin.gateway_url ? pin.gateway_url : (cid ? `https://spencer-morais.pt/ipfs/${cid}` : null),
           ipfs_resolve: cid ? `/resolve?cid=${encodeURIComponent(cid)}` : null,
           gossip,
           peer_weights,

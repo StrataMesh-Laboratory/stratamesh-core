@@ -1,11 +1,11 @@
 /**
  * AMCM ENI — DeoMail (Cloudflare Worker)
- * From: noreply@eni.calhegasmorais.pt
+ * From: noreply@eni.spencer-morais.pt
  * Layout kinds: 2fa · briefing · update · invite · reset · register · system
  */
 const VERSION = "1.4.6-destyle";
 const API_BASE = "https://api.deomail.com/v1";
-const DEFAULT_FROM = "noreply@eni.calhegasmorais.pt";
+const DEFAULT_FROM = "noreply@eni.spencer-morais.pt";
 
 const T = {
   bg: "#0a0a0b",
@@ -36,21 +36,21 @@ function copy(lang) {
   const en = isEn(lang);
   return {
     en,
-    node: en ? "Calhegas Morais Node" : "Nó Calhegas Morais",
+    node: en ? "Spencer-Morais Node" : "Nó Calhegas Morais",
     brand: "AMCM ENI · StrataMesh",
-    fog: "FOG-NODE-PT-CM-001",
+    fog: "FOG-NODE-PT-SM-001",
     orch: en
       ? "Orchestrator · SCA appointment on this Fog"
       : "Orquestrador · cargo SCA neste Fog",
     footer: en
-      ? "Automated message from the Node. Human ENI contact: geral@eni.calhegasmorais.pt · +44 7404 796458."
-      : "Mensagem automática do Nó. Contacto humano da ENI: geral@eni.calhegasmorais.pt · +44 7404 796458.",
+      ? "Automated message from the Node. Human ENI contact: geral@eni.spencer-morais.pt · +44 7404 796458."
+      : "Mensagem automática do Nó. Contacto humano da ENI: geral@eni.spencer-morais.pt · +44 7404 796458.",
     ignore: en
       ? "If you did not request this, ignore the message. The code expires in 10 minutes."
       : "Se não solicitou isto, ignore a mensagem. O código caduca em 10 minutos.",
     valid: en ? "Valid 10 minutes · one use" : "Válido 10 minutos · uma utilização",
-    portal: "https://calhegasmorais.pt/dashboard",
-    site: "https://calhegasmorais.pt/",
+    portal: "https://spencer-morais.pt/dashboard",
+    site: "https://spencer-morais.pt/",
   };
 }
 
@@ -141,7 +141,7 @@ function eniMail(opts) {
   if (code && (kind === "2fa" || kind === "staff_2fa" || kind === "register")) {
     inner += `<tr><td style="padding:0 0 8px;color:${T.muted};font-size:15px;line-height:1.6;">${
       c.en
-        ? "Use this code to complete sign-in on the Calhegas Morais Node."
+        ? "Use this code to complete sign-in on the Spencer-Morais Node."
         : "Use este código para concluir a sessão no Nó Calhegas Morais."
     }</td></tr>`;
     inner += codeBlock(code);
@@ -180,8 +180,8 @@ function eniMail(opts) {
         </td></tr>
         <tr><td style="padding:18px 28px 22px;border-top:1px solid ${T.line};font-size:12px;line-height:1.55;color:${T.muted};">
           <div style="color:${T.fg};margin-bottom:6px;">${c.orch}</div>
-          <a href="${c.site}" style="color:${T.accent};text-decoration:none;">calhegasmorais.pt</a>
-          · <a href="https://eni.calhegasmorais.pt/" style="color:${T.accent};text-decoration:none;">eni.calhegasmorais.pt</a><br/>
+          <a href="${c.site}" style="color:${T.accent};text-decoration:none;">spencer-morais.pt</a>
+          · <a href="https://eni.spencer-morais.pt/" style="color:${T.accent};text-decoration:none;">eni.spencer-morais.pt</a><br/>
           <span style="color:${T.muted};">${DEFAULT_FROM}</span>
           <div style="margin-top:10px;font-size:11px;color:${T.muted};">${c.footer}</div>
         </td></tr>
@@ -427,9 +427,9 @@ function sampleLayout(kind, lang) {
         { kicker: en ? "00 · Owner attention" : "00 · Atenção do proprietário", title: en ? "OWNER ATTENTION: none." : "ATENÇÃO DO PROPRIETÁRIO: nenhuma.", kind: "attention", flag: "STABLE", items: [en ? "No interruption this cycle." : "Nenhuma interrupção neste ciclo."] },
         { kicker: en ? "01 · Executive" : "01 · Estado executivo", title: en ? "Node STABLE · World WATCH" : "Nó STABLE · Mundo WATCH", items: [en ? "NODE STATUS: STABLE" : "NODE STATUS: STABLE", en ? "EXTERNAL ENVIRONMENT: WATCH — the world can be elevated without the Node being at risk." : "EXTERNAL ENVIRONMENT: WATCH — o mundo pode estar elevado sem o Nó estar em risco."] },
         { kicker: en ? "08 · Today's plan" : "08 · Plano de acção — hoje", title: "P0 · T-026A", items: [en ? "ACTIVE — internal Meta checklist. Completion: validated checklist." : "ACTIVE — checklist interna Meta. Critério: checklist validada."] },
-        { kicker: "11 · Node health", title: "FOG-NODE-PT-CM-001", kind: "health", items: ["Fog operational · Ágora active · PdC active"] },
+        { kicker: "11 · Node health", title: "FOG-NODE-PT-SM-001", kind: "health", items: ["Fog operational · Ágora active · PdC active"] },
       ],
-      cta: { label: en ? "Open portal" : "Abrir portal", href: "https://calhegasmorais.pt/dashboard" },
+      cta: { label: en ? "Open portal" : "Abrir portal", href: "https://spencer-morais.pt/dashboard" },
     });
   }
   return eniMail({
@@ -445,6 +445,6 @@ function sampleLayout(kind, lang) {
           : "A sua conta confirmada permanece na clearance interna. O Painel é a sandbox desta conta.",
       },
     ],
-    cta: { label: en ? "Open panel" : "Abrir painel", href: "https://calhegasmorais.pt/painel" },
+    cta: { label: en ? "Open panel" : "Abrir painel", href: "https://spencer-morais.pt/painel" },
   });
 }

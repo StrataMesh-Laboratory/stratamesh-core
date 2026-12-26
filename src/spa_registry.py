@@ -241,7 +241,7 @@ def demo():
     dag = DAG()
     dag.bootstrap()
     reg = SPARegistry(dag)
-    r1 = reg.register("FOG-NODE-PT-CM-001", ["fog", "pinner"], cid="bafy-spa-template")
+    r1 = reg.register("FOG-NODE-PT-SM-001", ["fog", "pinner"], cid="bafy-spa-template")
     r2 = reg.register("EDGE-SIM-01", ["edge"])
     print("SPA registry demo")
     print(" registered:", r1.spa_id, r1.tx_id)

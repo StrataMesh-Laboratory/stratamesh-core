@@ -21,15 +21,15 @@
  *   // never 503 on first STASIS
  */
 export const AUTH_CONTINGENCY = {
-  url: "https://auth.calhegasmorais.pt",
+  url: "https://auth.spencer-morais.pt",
   note: "python :8790 JSON hop",
 };
 export const PAGES_CONTINGENCY = {
-  url: "https://calhegasmorais.pt/",
+  url: "https://spencer-morais.pt/",
   note: "Pages apex, not Worker SPA",
 };
 export const SANDBOX_CONTINGENCY = {
-  url: "https://sandbox.calhegasmorais.pt/",
+  url: "https://sandbox.spencer-morais.pt/",
   note: "gnu-atelier Pages",
 };
 
