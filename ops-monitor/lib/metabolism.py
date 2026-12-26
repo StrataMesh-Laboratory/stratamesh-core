@@ -251,9 +251,9 @@ def pace_failed(
 
 
 DEFAULT_CONTINGENCY = {
-    "auth": {"url": "https://auth.calhegasmorais.pt", "note": "python :8790 JSON hop"},
-    "cf-worker-req": {"url": "https://calhegasmorais.pt/", "note": "Pages apex, not Worker SPA"},
-    "sandbox": {"url": "https://sandbox.calhegasmorais.pt/", "note": "gnu-atelier Pages"},
+    "auth": {"url": "https://auth.spencer-morais.pt", "note": "python :8790 JSON hop"},
+    "cf-worker-req": {"url": "https://spencer-morais.pt/", "note": "Pages apex, not Worker SPA"},
+    "sandbox": {"url": "https://sandbox.spencer-morais.pt/", "note": "gnu-atelier Pages"},
 }
 
 
@@ -339,7 +339,7 @@ def coalesce_intents(intents: list[dict], cfg: Optional[dict] = None) -> list[di
     """
     cfg = cfg or {}
     dens = cfg.get("density") or {}
-    zone = (dens.get("zone_suffix") or "calhegasmorais.pt").lower()
+    zone = (dens.get("zone_suffix") or "spencer-morais.pt").lower()
     seen = set()
     kept: list[dict] = []
     worker_health: list[dict] = []

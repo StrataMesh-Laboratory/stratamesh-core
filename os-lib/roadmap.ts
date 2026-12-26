@@ -17,14 +17,14 @@ export const PHASES: Phase[] = [
     pt: {
       kicker: "Fundação",
       title: "Nó de laboratório",
-      body: "FOG-NODE-PT-CM-001 sob AMCM ENI. Identidade visual, sítio institucional, portal de leitura. Sem oferta pública MiCA.",
-      items: ["Domínio calhegasmorais.pt", "Clearance pública / interna / staff", "Orquestrador grounded (não chatbot)"],
+      body: "FOG-NODE-PT-SM-001 sob AMCM ENI. Identidade visual, sítio institucional, portal de leitura. Sem oferta pública MiCA.",
+      items: ["Domínio spencer-morais.pt", "Clearance pública / interna / staff", "Orquestrador grounded (não chatbot)"],
     },
     en: {
       kicker: "Foundation",
       title: "Laboratory node",
-      body: "FOG-NODE-PT-CM-001 under AMCM ENI. Visual identity, institutional site, reading portal. No MiCA public offer.",
-      items: ["Domain calhegasmorais.pt", "Public / internal / staff clearance", "Grounded Orchestrator (not a chatbot)"],
+      body: "FOG-NODE-PT-SM-001 under AMCM ENI. Visual identity, institutional site, reading portal. No MiCA public offer.",
+      items: ["Domain spencer-morais.pt", "Public / internal / staff clearance", "Grounded Orchestrator (not a chatbot)"],
     },
   },
   {
@@ -57,7 +57,7 @@ export const PHASES: Phase[] = [
     en: {
       kicker: "Time and stack",
       title: "CLP in the kernel + holons",
-      body: "CLP embedded in the DLT. Holons: DLT → Calhegas Morais Node (operator AMCM ENI) → Metaverse OS → Virtual Realm → Open World → UGC sandbox. The Node is a holon. The Node is not the OS. CLP is not a holon.",
+      body: "CLP embedded in the DLT. Holons: DLT → Spencer-Morais Node (operator AMCM ENI) → Metaverse OS → Virtual Realm → Open World → UGC sandbox. The Node is a holon. The Node is not the OS. CLP is not a holon.",
       items: ["PPC Lisbon / Atlantic anchors", "Panel = Node holon interface in the sandbox", "One Node in this laboratory, with an operator"],
     },
   },

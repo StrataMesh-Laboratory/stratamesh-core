@@ -6,7 +6,7 @@ import { clpStamp } from "@/lib/clp";
 
 export const MINT = "#mint";
 export const SINK = "#0";
-export const NODE_ACCT = "FOG-NODE-PT-CM-001";
+export const NODE_ACCT = "FOG-NODE-PT-SM-001";
 
 export type Vertex = {
   id: string;
