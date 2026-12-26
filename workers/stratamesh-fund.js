@@ -1,5 +1,5 @@
 /**
- * stratamesh-fund — fund.calhegasmorais.pt
+ * stratamesh-fund — node.spencer-morais.pt/fund
  * v0.4.9-lab-progress — + desk lab progress from status/desk-lab-progress.json (no EUR).
  * HTML chrome matches Fog/EDGE/Gossip destyle family (system-ui, --accent:#c4a574).
  * Roster/health stay JSON. No webfonts.
@@ -22,11 +22,11 @@ const OPERATOR = {
   display_name: "André M. Calhegas Morais",
   method: "eni_pagamentos",
   status: "active",
-  widget_url: "https://calhegasmorais.pt/pagamentos",
+  widget_url: "https://spencer-morais.pt/pagamentos",
   widget_note:
-    "AMCM ENI payment portal — unique bank-transfer instruction (IBAN not published). Purpose: donation to the Calhegas Morais Node / StrataMesh project.",
+    "AMCM ENI payment portal — unique bank-transfer instruction (IBAN not published). Purpose: donation to the Spencer-Morais Node / StrataMesh project.",
   payment_intent_purpose: "donation",
-  contact: "geral@eni.calhegasmorais.pt",
+  contact: "geral@eni.spencer-morais.pt",
 };
 
 
@@ -195,7 +195,7 @@ function shell({ lang, path, title, active, body }) {
       <span class="sep">·</span>
       <a href="${pt ? "/en" : "/"}">${pt ? "EN" : "PT"}</a>
       <span class="sep">·</span>
-      <a href="https://calhegasmorais.pt/">Nó</a>
+      <a href="https://spencer-morais.pt/">Nó</a>
       <span class="sep">·</span>
       <a href="https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund">GitHub</a>
     </nav>`;
@@ -206,7 +206,7 @@ function shell({ lang, path, title, active, body }) {
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>${esc(title)}</title>
   <meta name="description" content="${pt ? "Fundo StrataMesh — evidência GitHub, GitHub Sponsors e grants por recipiente." : "StrataMesh fund — GitHub evidence, GitHub Sponsors, and per-recipient grants."}"/>
-  <link rel="canonical" href="https://fund.calhegasmorais.pt${path.split("?")[0]}"/>
+  <link rel="canonical" href="https://node.spencer-morais.pt/fund${path.split("?")[0]}"/>
   <style>${css()}</style>
 </head>
 <body>
@@ -1460,7 +1460,7 @@ function sponsorsEmbedHtml(sp) {
     '" rel="noopener">Sponsor @' +
     esc(u.login || SPONSORS_LOGIN) +
     "</a>" +
-    '<a class="sp-btn ghost" href="https://calhegasmorais.pt/pagamentos" rel="noopener">ENI /pagamentos</a>' +
+    '<a class="sp-btn ghost" href="https://spencer-morais.pt/pagamentos" rel="noopener">ENI /pagamentos</a>' +
     (o && o.active
       ? '<a class="sp-btn ghost" href="' +
         esc(o.url || SPONSORS_ORG_URL) +
@@ -1613,7 +1613,7 @@ function homePage(lang, agg, sp, progress) {
         : "For now the Impact Fund follows GitHub Sponsors and each recipient individually. The pooled fund will be released later. Public GitHub evidence."
     }</p>
     <div class="actions">
-      <a class="btn primary" href="https://calhegasmorais.pt/pagamentos" rel="noopener">${pt ? "Donativo (operador)" : "Donate (operator)"}</a>
+      <a class="btn primary" href="https://spencer-morais.pt/pagamentos" rel="noopener">${pt ? "Donativo (operador)" : "Donate (operator)"}</a>
       <a class="btn" href="/contributors${enQ}">${pt ? "Contribuidores" : "Contributors"}</a>
       <a class="btn" href="/claim${enQ}">${pt ? "Reclamar perfil" : "Claim profile"}</a>
     </div>
@@ -1651,7 +1651,7 @@ function homePage(lang, agg, sp, progress) {
       <h2>${pt ? "Rails de financiamento" : "Funding rails"}</h2>
       <div class="actions">
         <a class="btn primary" href="${esc((sp && sp.preferred_url) || SPONSORS_URL)}" rel="noopener">GitHub Sponsors</a>
-        <a class="btn" href="https://calhegasmorais.pt/pagamentos" rel="noopener">ENI /pagamentos (EUR)</a>
+        <a class="btn" href="https://spencer-morais.pt/pagamentos" rel="noopener">ENI /pagamentos (EUR)</a>
         <a class="btn" href="/challenges${enQ}">${pt ? "Problemas abertos" : "Open problems"}</a>
       </div>
       ${sponsorsEmbedHtml(sp)}
@@ -1827,7 +1827,7 @@ function challengesPage(lang, data, sponsors, ranking) {
     </div>
     <div class="actions">
       <a class="btn primary" href="${esc((sp && sp.preferred_url) || SPONSORS_URL)}" rel="noopener">GitHub Sponsors</a>
-      <a class="btn" href="https://calhegasmorais.pt/pagamentos" rel="noopener">/pagamentos</a>
+      <a class="btn" href="https://spencer-morais.pt/pagamentos" rel="noopener">/pagamentos</a>
       <a class="btn" href="https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund/issues/new?template=funded-problem.yml" rel="noopener">${pt ? "Abrir desafio" : "Open challenge"}</a>
     </div>
     ${sponsorsEmbedHtml(sp)}

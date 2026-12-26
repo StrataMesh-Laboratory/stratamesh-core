@@ -572,7 +572,7 @@
       "status": "act",
       "intent": "LOCAL Ollama on executing host (:11434) for api-edge smart wizard: account setup, join-mesh, register dependency edges. Worker=contract only. TUI ? stays PLAN.",
       "specialty": "edge",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "source": "andre:2026-09-05"
     }
   ],

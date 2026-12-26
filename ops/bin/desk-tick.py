@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ZONE = "calhegasmorais.pt"
+ZONE = "spencer-morais.pt"
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "ops/lib"))
 from gha_observe import TRANSIENT_HTTP, is_hold_http  # noqa: E402
@@ -75,7 +75,7 @@ def fetch(url: str, timeout: int = 15, accept: str = "*/*") -> dict[str, Any]:
     low = url.lower()
     if "workers.dev" in low:
         return {"url": url, "ok": False, "error": "STASIS workers.dev forbidden", "http": 0}
-    if low.rstrip("/").endswith("status.calhegasmorais.pt/status"):
+    if low.rstrip("/").endswith("status.spencer-morais.pt/status"):
         return {"url": url, "ok": False, "error": "never status-worker /status", "http": 0}
     if accept == "*/*" and low.rstrip("/").endswith("/health"):
         accept = "application/json"

@@ -9,11 +9,11 @@ Copy **Prompt A** first. Use **Prompt B** only if local DNS/HTTP fails.
 | # | Why | URL |
 |---|-----|-----|
 | 1 | Full SDK | https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/AGENT-EDGE-SDK.md |
-| 2 | Edge desk UI | https://edge.calhegasmorais.pt/ |
-| 3 | Edge health JSON | https://edge.calhegasmorais.pt/health |
-| 4 | Edge status JSON | https://edge.calhegasmorais.pt/status |
-| 5 | Fog status JSON | https://status.calhegasmorais.pt/ |
-| 6 | Gossip peers JSON | https://calhegasmorais.pt/api/v1/gossip/peers |
+| 2 | Edge desk UI | https://edge.spencer-morais.pt/ |
+| 3 | Edge health JSON | https://edge.spencer-morais.pt/health |
+| 4 | Edge status JSON | https://edge.spencer-morais.pt/status |
+| 5 | Fog status JSON | https://status.spencer-morais.pt/ |
+| 6 | Gossip peers JSON | https://spencer-morais.pt/api/v1/gossip/peers |
 | 7 | Observer log | https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/CONTRIBUTOR-OBSERVERS.md |
 | 8 | DNS/sandbox rules | SDK §11 in link 1 |
 
@@ -27,7 +27,7 @@ https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/AGENT-ED
 
 Identity:
 - node_id = EDGE-CONTRIB-<YOUR_PRODUCT>-<SHORT>  (example: EDGE-CONTRIB-CHATGPT-C1)
-- role = edge, lab = true, linked_fog = FOG-NODE-PT-CM-001
+- role = edge, lab = true, linked_fog = FOG-NODE-PT-SM-001
 - mode starts as local_observer; mesh_member = false unless a public /health URL exists
 
 Policy (mandatory):
@@ -47,9 +47,9 @@ On any network error set probes.*.ok=false and probes.*.error to the real error 
 NEVER invent successful probes, peer_count, or gossip membership.
 
 Public endpoints to probe when network works:
-  https://edge.calhegasmorais.pt/health
-  https://status.calhegasmorais.pt/
-  https://calhegasmorais.pt/api/v1/gossip/peers
+  https://edge.spencer-morais.pt/health
+  https://status.spencer-morais.pt/
+  https://spencer-morais.pt/api/v1/gossip/peers
 
 Success criteria (split):
   PASS process = pid running, nice/ionice correct, last_heartbeat.json exists
@@ -70,9 +70,9 @@ My contributor-edge process is running with correct idle policy but local DNS/HT
 Do NOT kill the process. Do NOT invent probe success.
 
 1) Use your web/HTTP tools (not the broken local DNS namespace) to fetch:
-   - https://edge.calhegasmorais.pt/health
-   - https://status.calhegasmorais.pt/
-   - https://calhegasmorais.pt/api/v1/gossip/peers
+   - https://edge.spencer-morais.pt/health
+   - https://status.spencer-morais.pt/
+   - https://spencer-morais.pt/api/v1/gossip/peers
 
 2) Merge into state/last_heartbeat.json:
    "probes_via": "agent_web_tool"
@@ -81,7 +81,7 @@ Do NOT kill the process. Do NOT invent probe success.
    keep probes from local process as ok:false with error DNS/connection
    add "probes_tool": { edge_health, fog_status, gossip } with real tool results
 
-3) Confirm EDGE-GROK-CMN-001 and FOG-NODE-PT-CM-001 appear live from tool results.
+3) Confirm EDGE-GROK-SMN-001 and FOG-NODE-PT-SM-001 appear live from tool results.
 4) Report a short table: process policy | local probes | tool probes | mesh_member=false
 
 Canonical rules: AGENT-EDGE-SDK.md §11 Degraded network / DNS failure

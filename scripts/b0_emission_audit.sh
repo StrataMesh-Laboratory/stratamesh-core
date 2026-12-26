@@ -4,7 +4,7 @@ set -euo pipefail
 POC="${POC_URL:-https://stratamesh-poc.stratamesh.workers.dev}"
 TOKEN="${TOKEN_URL:-https://stratamesh-token.stratamesh.workers.dev}"
 AGORA="${AGORA_URL:-https://stratamesh-agora.stratamesh.workers.dev}"
-NODE="${NODE_ID:-FOG-NODE-PT-CM-001}"
+NODE="${NODE_ID:-FOG-NODE-PT-SM-001}"
 
 echo "== B0 Emission Audit =="
 echo "node=$NODE"

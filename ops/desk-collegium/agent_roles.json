@@ -7,7 +7,7 @@
     {
       "id": "stratagrok",
       "label": "STRATAGROK",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "role": "external_assistant",
       "specialty": "lead",
       "lane": "lane-bot",
@@ -75,7 +75,7 @@
         "consult_close"
       ],
       "verbs_one_liner": "Bus verbs: propose act audit amend revise vote(call|cast) refer dispute constrain commit escalate done (propose is not the only move); ask_help commend (camaraderie); consult consult_close (private peer chat).",
-      "collegium_mail": "automation.desk@calhegasmorais.pt",
+      "collegium_mail": "automation.desk@spencer-morais.pt",
       "escalate_to_andre": [
         "fog_g",
         "2fa",
@@ -122,7 +122,7 @@
     },
     {
       "id": "fog-assistant",
-      "label": "CMN FOG ASSISTANT",
+      "label": "SMN FOG ASSISTANT",
       "owner": "cmn-fog-assistant",
       "role": "external_assistant",
       "specialty": "fog",
@@ -137,7 +137,7 @@
         "ops/desk-collegium/DESK-MAIL-AUTOMATION.md"
       ],
       "receive_work": "Fog thread one-prompt; self-queue from projected/bus when idle; Bot feeds only if empty AND no self-queue | MUST read desk-outbox/TODO.md before acting",
-      "self_audit": "origin health: fog.calhegasmorais.pt/health + hops",
+      "self_audit": "origin health: node.spencer-morais.pt/health + hops",
       "must": [
         "Fog/core git+live (origin Pages, fog hops, auth/mw)",
         "Land in-scope git+live without waiting for Bot",
@@ -188,7 +188,7 @@
         "consult_close"
       ],
       "verbs_one_liner": "Bus verbs: propose act audit amend revise vote(call|cast) refer dispute constrain commit escalate done (propose is not the only move); ask_help commend (camaraderie); consult consult_close (private peer chat).",
-      "collegium_mail": "automation.desk@calhegasmorais.pt",
+      "collegium_mail": "automation.desk@spencer-morais.pt",
       "skills": [
         "craft:fog",
         "craft:origin-put",
@@ -208,7 +208,7 @@
     },
     {
       "id": "edge-assistant",
-      "label": "CMN EDGE ASSISTANT",
+      "label": "SMN EDGE ASSISTANT",
       "owner": "cmn-edge-assistant",
       "role": "external_assistant",
       "specialty": "edge",
@@ -218,7 +218,7 @@
       "runtime": "grok.com N\u00f3 Calhegas Morais EDGE thread (same Archive Instructions)",
       "soul": null,
       "docs": [
-        "docs/CMN-EDGE-ASSISTANT-PROMPT.md",
+        "docs/SMN-EDGE-ASSISTANT-PROMPT.md",
         "docs/NO-CALHEGAS-MORAIS-INSTRUCTIONS.md",
         "ops/EDGE-GROK-DESK-CONTRACT.md",
         "ops/desk-collegium/DESK-MAIL-AUTOMATION.md"
@@ -275,7 +275,7 @@
         "consult_close"
       ],
       "verbs_one_liner": "Bus verbs: propose act audit amend revise vote(call|cast) refer dispute constrain commit escalate done (propose is not the only move); ask_help commend (camaraderie); consult consult_close (private peer chat).",
-      "collegium_mail": "automation.desk@calhegasmorais.pt",
+      "collegium_mail": "automation.desk@spencer-morais.pt",
       "skills": [
         "craft:edge",
         "craft:consume-origin"
@@ -294,13 +294,13 @@
     {
       "id": "hermes",
       "label": "Hermes",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "role": "external_agent",
       "specialty": "coord",
       "lane": "lane-hermes",
       "metabol_pace_lane": "lane-hermes",
       "eisenhower": "Act via bus; human_gates escalate to STRATAGROK",
-      "runtime": "Hermes Agent CLI + Ollama (native Mac FOG-CMN-DESK)",
+      "runtime": "Hermes Agent CLI + Ollama (native Mac FOG-SMN-DESK)",
       "soul": "deploy/mac-fog/hermes/desktop/SOUL.md",
       "desk": "deploy/mac-fog/hermes/desktop/DESK.md",
       "docs": [
@@ -360,7 +360,7 @@
         "consult_close"
       ],
       "verbs_one_liner": "Bus verbs: propose act audit amend revise vote(call|cast) refer dispute constrain commit escalate done (propose is not the only move); ask_help commend (camaraderie); consult consult_close (private peer chat).",
-      "collegium_mail": "automation.desk@calhegasmorais.pt",
+      "collegium_mail": "automation.desk@spencer-morais.pt",
       "mail_config": "deploy/mac-fog/hermes/desktop/config.yaml",
       "capabilities": [
         "shared_desk_ssh_hermes"
@@ -388,7 +388,7 @@
     {
       "id": "openclaw",
       "label": "OpenClaw",
-      "owner": "openclaw@fog.calhegasmorais.pt",
+      "owner": "openclaw@node.spencer-morais.pt",
       "role": "external_agent",
       "specialty": "claw",
       "lane": "lane-openclaw",
@@ -451,7 +451,7 @@
         "consult_close"
       ],
       "verbs_one_liner": "Bus verbs: propose act audit amend revise vote(call|cast) refer dispute constrain commit escalate done (propose is not the only move); ask_help commend (camaraderie); consult consult_close (private peer chat).",
-      "collegium_mail": "automation.desk@calhegasmorais.pt",
+      "collegium_mail": "automation.desk@spencer-morais.pt",
       "mail_config": "deploy/mac-fog/openclaw/config.example.yaml",
       "capabilities": [
         "shared_desk_ssh_hermes"
@@ -477,7 +477,7 @@
     {
       "id": "opencode",
       "label": "OpenCode",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "role": "external_agent",
       "specialty": "code",
       "lane": "lane-opencode",
@@ -541,7 +541,7 @@
         "consult_close"
       ],
       "verbs_one_liner": "Bus verbs: propose act audit amend revise vote(call|cast) refer dispute constrain commit escalate done (propose is not the only move); ask_help commend (camaraderie); consult consult_close (private peer chat).",
-      "collegium_mail": "automation.desk@calhegasmorais.pt",
+      "collegium_mail": "automation.desk@spencer-morais.pt",
       "mail_config": "deploy/mac-fog/opencode/config.example.yaml",
       "capabilities": [
         "shared_desk_ssh_hermes"
@@ -661,7 +661,7 @@
     "drop"
   ],
   "collegium_mail": {
-    "address": "automation.desk@calhegasmorais.pt",
+    "address": "automation.desk@spencer-morais.pt",
     "standing": "external_assistant",
     "cmn": true,
     "access": [
@@ -689,7 +689,7 @@
     ],
     "sync": "deploy/mac-fog/desk-mail-sync.sh",
     "contract": "ops/desk-collegium/DESK-MAIL-AUTOMATION.md",
-    "split_from": "grok@calhegasmorais.pt",
+    "split_from": "grok@spencer-morais.pt",
     "agents": [
       "stratagrok",
       "hermes",
@@ -704,8 +704,8 @@
       "eni_geral_mix",
       "secrets_in_git"
     ],
-    "general_desk_cloud_auth": "automation.desk@calhegasmorais.pt",
-    "private_gateway": "grok@calhegasmorais.pt",
+    "general_desk_cloud_auth": "automation.desk@spencer-morais.pt",
+    "private_gateway": "grok@spencer-morais.pt",
     "auth_migration_doc": "docs/DESK-AUTH-MIGRATION.md"
   },
   "shared_desk_machine": {
@@ -715,7 +715,7 @@
     "install": "deploy/mac-fog/hermes/desktop/install-desk-ssh.sh",
     "note": "Intel Mac: Tailscale SSH / Remote Login only \u2014 no Grok Bot app"
   },
-  "desk_cloud_auth": "automation.desk@calhegasmorais.pt",
+  "desk_cloud_auth": "automation.desk@spencer-morais.pt",
   "org": {
     "desk": "Automation Desk",
     "count": 6,

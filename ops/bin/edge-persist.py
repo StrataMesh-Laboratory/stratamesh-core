@@ -27,7 +27,7 @@ PIDFILE = DATA / "edge-persist.pid"
 LOG = DATA / "edge-persist.log"
 POLL = int(os.environ.get("EDGE_POLL_SEC") or "15")
 MISS_REBOOT = int(os.environ.get("EDGE_MISS_REBOOT") or "3")
-PUBLIC = os.environ.get("EDGE_PUBLIC_URL") or "https://edge.calhegasmorais.pt/health"
+PUBLIC = os.environ.get("EDGE_PUBLIC_URL") or "https://edge.spencer-morais.pt/health"
 LOCAL = f"http://127.0.0.1:{WPORT}/health"
 NODE = f"http://127.0.0.1:{PORT}/health"
 CONFIG = Path(os.environ.get("WORKERD_CONFIG") or str(ROOT / "ops" / "workerd" / "config-edge.capnp"))
@@ -76,7 +76,7 @@ def get_json(url: str, timeout: float = 4.0) -> dict:
 
 def start_edge() -> None:
     h = get_json(NODE, 2)
-    if h.get("ok") and h.get("node_id") == "EDGE-GROK-CMN-001":
+    if h.get("ok") and h.get("node_id") == "EDGE-GROK-SMN-001":
         return
     env = os.environ.copy()
     env["FOG_ORIGIN"] = "edge"

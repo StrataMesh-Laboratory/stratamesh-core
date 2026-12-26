@@ -12,10 +12,10 @@ Two distinct hosts, honest **n=2** / **mesh_member=true**:
 
 | Node | Continuity | Hop |
 |------|------------|-----|
-| `FOG-NODE-PT-CM-001` Mac | continuous | tunnel → workerd `:8788` ORIGIN=macbook → fog `:8787` |
-| `EDGE-GROK-CMN-001` | session (expected) | tunnel → workerd `:8788` ORIGIN=edge → edge `:8789` |
+| `FOG-NODE-PT-SM-001` Mac | continuous | tunnel → workerd `:8788` ORIGIN=macbook → fog `:8787` |
+| `EDGE-GROK-SMN-001` | session (expected) | tunnel → workerd `:8788` ORIGIN=edge → edge `:8789` |
 
-Public: `fog.calhegasmorais.pt` `origin=macbook`; `edge.calhegasmorais.pt` `origin=edge`; gossip `2.3.9-n2-probe` lists both live.
+Public: `node.spencer-morais.pt` `origin=macbook`; `edge.spencer-morais.pt` `origin=edge`; gossip `2.3.9-n2-probe` lists both live.
 
 ## Not in this cut
 

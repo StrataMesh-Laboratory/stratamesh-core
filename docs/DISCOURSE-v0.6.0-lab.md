@@ -1,7 +1,7 @@
 # Discourse — v0.6.0-lab
 
 Forum: https://stratamesh.discourse.group  
-Bot: `stratamesh-grok` / `grok@calhegasmorais.pt` · category **Announcements = 5** · pointer on [t/20](https://stratamesh.discourse.group/t/20)
+Bot: `stratamesh-grok` / `grok@spencer-morais.pt` · category **Announcements = 5** · pointer on [t/20](https://stratamesh.discourse.group/t/20)
 
 ## Title
 

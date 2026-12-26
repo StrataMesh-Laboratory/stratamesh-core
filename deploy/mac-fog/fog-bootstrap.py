@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fog Node bootstrap wizard (macOS).
 
-Identity API: https://api-fog.calhegasmorais.pt
+Identity API: https://api-node.spencer-morais.pt
   POST /fog/bootstrap/challenge|verify|session
 Secrets (GitHub PAT, CF token, tunnel token) stay in ~/.config/stratamesh — never posted.
 Override host with FOG_AUTH_BASE. Pop-ups optional via FOG_DIALOGS=1.
@@ -16,8 +16,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-AUTH = os.environ.get("FOG_AUTH_BASE", "https://api-fog.calhegasmorais.pt").rstrip("/")
-AUTH_FALLBACK = "https://calhegasmorais.pt/api/auth"
+AUTH = os.environ.get("FOG_AUTH_BASE", "https://api-node.spencer-morais.pt").rstrip("/")
+AUTH_FALLBACK = "https://spencer-morais.pt/api/auth"
 HOME = Path.home()
 FOG = Path(os.environ.get("STRATAMESH_HOME") or (HOME / "StrataMesh")) / "fog"
 SECRETS = HOME / ".config" / "stratamesh"
@@ -149,7 +149,7 @@ def main() -> int:
     else:
         node_id = dialog(
             "Fog Node",
-            "Registered node id (issued by the lab). Example FOG-NODE-PT-CM-001:",
+            "Registered node id (issued by the lab). Example FOG-NODE-PT-SM-001:",
             "",
             hidden=False,
         ).strip().upper()
@@ -231,7 +231,7 @@ def main() -> int:
     sys.path.insert(0, str(REPO / "src"))
     try:
         from fog_profile import save as save_profile
-        save_profile({"node_id": node_id, "origin": "macbook" if node_id == "FOG-NODE-PT-CM-001" else "local"})
+        save_profile({"node_id": node_id, "origin": "macbook" if node_id == "FOG-NODE-PT-SM-001" else "local"})
     except Exception as e:
         print("profile note:", e)
 

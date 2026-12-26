@@ -382,7 +382,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
         </p>
       </Macro>
 
-      <Macro id="no" n="03" kicker={pt ? "Este sítio" : "This site"} title={pt ? "O que é o Nó Calhegas Morais?" : "What is the Calhegas Morais Node?"} defaultOpen={false}>
+      <Macro id="no" n="03" kicker={pt ? "Este sítio" : "This site"} title={pt ? "O que é o Nó Calhegas Morais?" : "What is the Spencer-Morais Node?"} defaultOpen={false}>
         <p>
           {pt ? (
             <>
@@ -399,7 +399,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
           )}
         </p>
         <p>
-          {pt ? "Identificador" : "Identifier"}: <strong className="text-fg">FOG-NODE-PT-CM-001</strong> ·{" "}
+          {pt ? "Identificador" : "Identifier"}: <strong className="text-fg">FOG-NODE-PT-SM-001</strong> ·{" "}
           {pt ? "operador" : "operator"}: André Manuel Calhegas Morais.
         </p>
         <h3>{pt ? "Dois motores, dois critérios" : "Two engines, two criteria"}</h3>
@@ -498,7 +498,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
         <p>
           {pt
             ? "Holons aninhados e distintos: TRD → Nó Calhegas Morais (Fog, com operador; corre e instancia SO — o nativo StrataMesh e outros desenvolvidos ou importados na TRD) → SO Metaverso Web3 (nativo da StrataMesh, partilhado; cada Fog instancia-o localmente, sessão local do SO partilhado) → Domínio Virtual (VM hipervisor: servidores dos mundos abertos) → Mundo Aberto → Bancada CGU (espaço privado de cada conta). O Nó fornece as contas de utilizadores e SCA; cada conta recebe o seu Painel e a sua Bancada. O Nó não é entidade: não tem conta. Tem carteira de Fog — o que produz e o que gasta passa por ela. Operador actual: AMCM ENI (humano). Limiar indexado a este Fog. CLP é kernel temporal da TRD. Locus civil: Lisboa. TanStack é o kit de interface do Painel."
-            : "Nested distinct holons: DLT → Calhegas Morais Node (Fog, with operator; runs and instantiates OS — the native StrataMesh OS and others developed or imported on the DLT) → Web3 Metaverse OS (StrataMesh native, shared; each Fog instantiates it locally, a local session of the shared OS) → Virtual Realm (VM hypervisor: servers of the open worlds) → Open World → UGC sandbox (private space of each account). The Node provides user and SCA accounts; each account is assigned its Panel and sandbox. The Node is not an entity: it has no account. It has a Fog wallet — what it produces and what it spends goes through that wallet. Current operator: AMCM ENI (human). Edge is indexed to this Fog. CLP is the DLT temporal kernel. Civil locus: Lisbon. TanStack is the Panel’s UI kit."}
+            : "Nested distinct holons: DLT → Spencer-Morais Node (Fog, with operator; runs and instantiates OS — the native StrataMesh OS and others developed or imported on the DLT) → Web3 Metaverse OS (StrataMesh native, shared; each Fog instantiates it locally, a local session of the shared OS) → Virtual Realm (VM hypervisor: servers of the open worlds) → Open World → UGC sandbox (private space of each account). The Node provides user and SCA accounts; each account is assigned its Panel and sandbox. The Node is not an entity: it has no account. It has a Fog wallet — what it produces and what it spends goes through that wallet. Current operator: AMCM ENI (human). Edge is indexed to this Fog. CLP is the DLT temporal kernel. Civil locus: Lisbon. TanStack is the Panel’s UI kit."}
         </p>
         <HolonSvg lang={lang} />
         <div className="inner-grid two">

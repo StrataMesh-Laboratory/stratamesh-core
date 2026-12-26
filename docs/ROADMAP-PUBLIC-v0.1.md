@@ -1,7 +1,7 @@
 > **Superseded by [ROADMAP-PUBLIC-v0.2.md](ROADMAP-PUBLIC-v0.2.md)** for post–v0.2.0-lab planning.
 
 # StrataMesh DLT — Public Roadmap v0.1
-**Fog Node:** Calhegas Morais (FOG-NODE-PT-CM-001)  
+**Fog Node:** Calhegas Morais (FOG-NODE-PT-SM-001)  
 **Location:** 38.7169° N, 9.1427° W — Lisbon, Portugal  
 **Status:** Phase 1 complete (scaffold) · v0.2.0-lab — phases 0–7 lab complete (2026-08-10) · 10 August 2026  
 **Motto:** Intelligentia · Vigilantia · Veritas
@@ -14,7 +14,7 @@ StrataMesh is a next-generation Distributed Ledger Technology that combines a hi
 ## Current State
 - Whitepaper published and frozen as specification baseline
 - Calhegas Morais Fog Node operational
-- Portal (aiops.calhegasmorais.pt) in sandbox / initializing mode
+- Portal (aiops.spencer-morais.pt) in sandbox / initializing mode
 - IPFS DNSLink active
 - Zero public network activity metrics (expected at this stage)
 
@@ -59,5 +59,5 @@ StrataMesh is a next-generation Distributed Ledger Technology that combines a hi
 *This document is maintained by the Orchestrator under the Calhegas Morais Fog Node.  
 Next revision will be issued at the close of Phase 0.*
 
-**UNCLASSIFIED // FOG-NODE-PT-CM-001**  
+**UNCLASSIFIED // FOG-NODE-PT-SM-001**  
 © 2026 Calhegas Morais · StrataMesh DLT

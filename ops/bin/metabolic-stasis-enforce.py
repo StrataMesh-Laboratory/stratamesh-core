@@ -29,9 +29,9 @@ STATE_PATH = Path(os.environ.get("STASIS_STATE", "stasis-state.json"))
 
 # Named fail-open hops (not Worker SPA / not workers.dev).
 CONTINGENCY = {
-    "auth": "https://auth.calhegasmorais.pt",
-    "apex_html": "https://calhegasmorais.pt/",
-    "sandbox": "https://sandbox.calhegasmorais.pt/",
+    "auth": "https://auth.spencer-morais.pt",
+    "apex_html": "https://spencer-morais.pt/",
+    "sandbox": "https://sandbox.spencer-morais.pt/",
 }
 
 

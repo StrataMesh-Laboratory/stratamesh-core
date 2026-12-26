@@ -1,6 +1,6 @@
 # Community channels — Discourse · GitHub · Node · Hub
 
-**Operator:** AMCM ENI · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-CM-001  
+**Operator:** AMCM ENI · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-SM-001  
 **Tone:** open-source protocol lab, not crypto hype.  
 **Status:** Discourse **live** · GitHub org **live** · Hugging Face Hub **live (catalog)** · Reddit discontinued (ban) · Discord not primary
 
@@ -14,11 +14,11 @@
 | **GitHub org** | Code, issues, PRs, releases | https://github.com/StrataMesh-Laboratory | **Live** |
 | **GitHub Discussions** | Optional async (code-adjacent) | https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions | Live |
 | **Hugging Face Hub** | Catalog of means (not a subject) | https://huggingface.co/stratamesh | **Live (catalog)** |
-| **Reference node** | Public FOG node surface | https://calhegasmorais.pt | **Live** |
-| **Status** | Pulse / health JSON | https://status.calhegasmorais.pt | **Live** |
-| **Impact Fund** | Contributor grants (GitHub evidence) | https://fund.calhegasmorais.pt | Lab V0 |
-| **ENI** | Legal entity | https://eni.calhegasmorais.pt | Live |
-| Contact | Professional | `geral@eni.calhegasmorais.pt` | Live |
+| **Reference node** | Public FOG node surface | https://spencer-morais.pt | **Live** |
+| **Status** | Pulse / health JSON | https://status.spencer-morais.pt | **Live** |
+| **Impact Fund** | Contributor grants (GitHub evidence) | https://node.spencer-morais.pt/fund | Lab V0 |
+| **ENI** | Legal entity | https://eni.spencer-morais.pt | Live |
+| Contact | Professional | `geral@eni.spencer-morais.pt` | Live |
 
 ### Division of labour
 | Surface | Owns |
@@ -26,7 +26,7 @@
 | **GitHub** | Source of truth for code, CI, issues, PRs, roadmaps |
 | **Discourse** | Human discussion, design critique, onboarding narrative |
 | **Hugging Face Hub** | Objects / means: dataset card, private desk model card, static org Space, Xet bucket catalog |
-| **calhegasmorais.pt** | Public node, portal, status, fund UI |
+| **spencer-morais.pt** | Public node, portal, status, fund UI |
 | **DeoMail ENI** | Operational mail (`geral@` / `noreply@eni…`) |
 
 Hub inference is a **separate prepaid meter** (HOLD). See [HUB.md](./HUB.md) and [ops/METABOLISM.md](../ops/METABOLISM.md).
@@ -38,7 +38,7 @@ Hub inference is a **separate prepaid meter** (HOLD). See [HUB.md](./HUB.md) and
 - **URL:** https://stratamesh.discourse.group  
 - **Auth:** Discourse ID (email / social)  
 - **Staff:** `@stratamesh` (owner) · `@stratamesh-grok` (ops / automation)  
-- **Contact setting:** `geral@eni.calhegasmorais.pt`
+- **Contact setting:** `geral@eni.spencer-morais.pt`
 
 ### Categories
 | Category | Purpose |
@@ -66,7 +66,7 @@ Setup runbook: [DISCOURSE-SETUP.md](./DISCOURSE-SETUP.md)
 | Repo | Role |
 |------|------|
 | [stratamesh-core](https://github.com/StrataMesh-Laboratory/stratamesh-core) | Protocol / node reference |
-| [calhegas-morais-node](https://github.com/StrataMesh-Laboratory/calhegas-morais-node) | FOG-NODE-PT-CM-001 surface |
+| [calhegas-morais-node](https://github.com/StrataMesh-Laboratory/calhegas-morais-node) | FOG-NODE-PT-SM-001 surface |
 | [stratamesh-laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory) | Lab meta |
 | [stratamesh-impact-fund](https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund) | Fund app |
 | [.github](https://github.com/StrataMesh-Laboratory/.github) | Org profile / templates |
@@ -95,10 +95,10 @@ Full map: [HUB.md](./HUB.md).
 
 | Host | Role |
 |------|------|
-| https://calhegasmorais.pt | SPA / portal |
-| https://status.calhegasmorais.pt | Operational pulse |
-| https://fund.calhegasmorais.pt | Impact Fund V0 |
-| https://eni.calhegasmorais.pt | AMCM ENI |
+| https://spencer-morais.pt | SPA / portal |
+| https://status.spencer-morais.pt | Operational pulse |
+| https://node.spencer-morais.pt/fund | Impact Fund V0 |
+| https://eni.spencer-morais.pt | AMCM ENI |
 
 ---
 

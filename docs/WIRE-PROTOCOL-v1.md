@@ -5,7 +5,7 @@
 **Scope:** consensus-critical and settlement-critical message shapes  
 **Not in scope:** UI, Bancada chrome, marketing ontology, PQ marketing claims
 
-Reference Fog node: `FOG-NODE-PT-CM-001` · site: https://calhegasmorais.pt/  
+Reference Fog node: `FOG-NODE-PT-SM-001` · site: https://spencer-morais.pt/  
 Live workers implement subsets of this protocol; gaps are marked **LAB**.
 
 ---
@@ -69,7 +69,7 @@ Unknown major `protocol_version` → reject. Minor extensions MUST be ignorable 
 
 ```
 NodeIdentity {
-  node_id:          string          // e.g. FOG-NODE-PT-CM-001
+  node_id:          string          // e.g. FOG-NODE-PT-SM-001
   operator_id:      string | null   // human operator binding (off-ledger or attestation)
   public_key:       bytes           // verification key for this node
   capabilities:     string[]        // fog | edge | storage | compute | ...
@@ -230,7 +230,7 @@ Implementations MUST label confirmation as **probabilistic lab confidence**.
 |---------|------|-------|
 | `#mint` | Emission source | Creates STRATA only via verified PoC path; never holds spendable balance; never receives ordinary transfers |
 | `#0` | Burn sink | Receives on resource consumption; **never** transfers out |
-| `NODE_WALLET` / `FOG-NODE-PT-CM-001` | Fog treasury | Circulates; not a user/SCA account |
+| `NODE_WALLET` / `FOG-NODE-PT-SM-001` | Fog treasury | Circulates; not a user/SCA account |
 | User / SCA wallets | Agent accounts | Circulates under account rules |
 
 ### 8.2 Invariants (must become ledger-enforced)
@@ -460,4 +460,4 @@ Experimental or versioned duplicates (`tip_selection_v0.1.py`, skeletons) are no
 3. Lab resets MUST be announced; testnet/mainnet forbid silent history rewrites.
 
 **Document version:** WIRE-PROTOCOL-v1 · 2026-08-23 · LAB  
-**Node:** FOG-NODE-PT-CM-001
+**Node:** FOG-NODE-PT-SM-001

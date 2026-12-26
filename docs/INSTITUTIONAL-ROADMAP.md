@@ -40,8 +40,8 @@ Registration/identification and commencement of taxable business activity are **
 | Name | Role |
 |------|------|
 | AMCM ENI | owns/controls initial StrataMesh infrastructure, including the Fog Node |
-| FOG-NODE-PT-CM-001 | StrataMesh Fog Node — infrastructure of AMCM ENI |
-| EDGE-GROK-CMN-001 | lab automation edge (external assistant `grok@calhegasmorais.pt`) — not the Fog Node |
+| FOG-NODE-PT-SM-001 | StrataMesh Fog Node — infrastructure of AMCM ENI |
+| EDGE-GROK-SMN-001 | lab automation edge (external assistant `grok@spencer-morais.pt`) — not the Fog Node |
 
 ---
 
@@ -157,12 +157,12 @@ National cooperatives → continental federations → **STRATAMESH GLOBAL NETWOR
 
 | Surface | Identity |
 |---------|----------|
-| https://calhegasmorais.pt | Fog Node site (AMCM ENI infrastructure) |
-| https://edge.calhegasmorais.pt | **EDGE-GROK** automation desk (lab edge, not Fog mirror) |
-| https://api-edge.calhegasmorais.pt | Integration registry (zero-auth lab registration) |
-| https://status.calhegasmorais.pt | Fog status pulse |
+| https://spencer-morais.pt | Fog Node site (AMCM ENI infrastructure) |
+| https://edge.spencer-morais.pt | **EDGE-GROK** automation desk (lab edge, not Fog mirror) |
+| https://api-edge.spencer-morais.pt | Integration registry (zero-auth lab registration) |
+| https://status.spencer-morais.pt | Fog status pulse |
 | GitHub `StrataMesh-Laboratory` | Research org name (project identity; not yet PT association) |
 
-**Note:** `https://stratamesh.grok.me/` has historically mirrored the Fog landing page. Canonical EDGE-GROK UI is **edge.calhegasmorais.pt**, not a Fog mirror.
+**Note:** `https://stratamesh.grok.me/` has historically mirrored the Fog landing page. Canonical EDGE-GROK UI is **edge.spencer-morais.pt**, not a Fog mirror.
 
 Lab honesty · Subjects ≠ objects · pre-testnet · no mainnet/yield claims.

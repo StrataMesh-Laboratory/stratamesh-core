@@ -1,7 +1,7 @@
 # B0 — STRATA Emission Policy
 
 **Status:** Active in laboratory; production freeze pending formal audit  
-**Node:** FOG-NODE-PT-CM-001 (Calhegas Morais Node)  
+**Node:** FOG-NODE-PT-SM-001 (Spencer-Morais Node)  
 **Related:** `POC-RESOURCE-VS-FUNCTION.md`, `TOKENOMICS-WHITEPAPER.md`
 
 ---
@@ -66,4 +66,4 @@ Reproducible checks: `scripts/b0_emission_audit.sh` against public Worker endpoi
 
 ---
 
-**UNCLASSIFIED // FOG-NODE-PT-CM-001**
+**UNCLASSIFIED // FOG-NODE-PT-SM-001**

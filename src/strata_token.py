@@ -73,11 +73,11 @@ class StrataTokenLedger:
 def demo():
     from contribution import ContributionLedger
     poc = ContributionLedger()
-    poc.record("FOG-NODE-PT-CM-001", "validation", 10)
-    poc.record("FOG-NODE-PT-CM-001", "pin", 5, weight=1.2)
+    poc.record("FOG-NODE-PT-SM-001", "validation", 10)
+    poc.record("FOG-NODE-PT-SM-001", "pin", 5, weight=1.2)
     tok = StrataTokenLedger()
-    credit = poc.balance("FOG-NODE-PT-CM-001")
-    ev = tok.mint_from_poc("FOG-NODE-PT-CM-001", credit, rate=1.0)
+    credit = poc.balance("FOG-NODE-PT-SM-001")
+    ev = tok.mint_from_poc("FOG-NODE-PT-SM-001", credit, rate=1.0)
     print(ev)
     print(tok.summary())
     print("token demo OK")

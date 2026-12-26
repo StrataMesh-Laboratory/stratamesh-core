@@ -3,13 +3,13 @@
  */
 const CHILDREN = [
   {
-    node_id: "EDGE-NODE-PT-CM-001",
+    node_id: "EDGE-NODE-PT-SM-001",
     role: "env_gateway",
     url: "https://stratamesh-edge-cmn-01.stratamesh.workers.dev",
     device_class: "synthetic_iot_environmental_gateway",
   },
   {
-    node_id: "EDGE-NODE-PT-CM-002",
+    node_id: "EDGE-NODE-PT-SM-002",
     role: "storage_cache",
     url: "https://stratamesh-edge-cmn-02.stratamesh.workers.dev",
     device_class: "synthetic_iot_storage_cache",
@@ -41,7 +41,7 @@ export default {
         status: "ok",
         service: "stratamesh-edge",
         node_type: "edge_hub",
-        parent_fog: "FOG-NODE-PT-CM-001",
+        parent_fog: "FOG-NODE-PT-SM-001",
         version: "2.1.0-cmn-children",
         children: CHILDREN,
         child_count: CHILDREN.length,
@@ -59,7 +59,7 @@ export default {
           detailed.push({ ...c, online: false, error: String(e.message || e) });
         }
       }
-      return j({ parent_fog: "FOG-NODE-PT-CM-001", edges: detailed });
+      return j({ parent_fog: "FOG-NODE-PT-SM-001", edges: detailed });
     }
 
     if (path === "/pulse-all" && (request.method === "POST" || request.method === "GET")) {
@@ -78,11 +78,11 @@ export default {
           results.push({ node_id: c.node_id, ok: false, error: String(e.message || e) });
         }
       }
-      return j({ parent_fog: "FOG-NODE-PT-CM-001", pulsed: results });
+      return j({ parent_fog: "FOG-NODE-PT-SM-001", pulsed: results });
     }
 
     // proxy to child by id
-    const m = path.match(/^\/edge\/(EDGE-NODE-PT-CM-00[12])(\/.*)?$/);
+    const m = path.match(/^\/edge\/(EDGE-NODE-PT-SM-00[12])(\/.*)?$/);
     if (m) {
       const child = CHILDREN.find((c) => c.node_id === m[1]);
       if (!child) return j({ error: "unknown_edge" }, 404);

@@ -16,7 +16,7 @@ A digital object is **protocol-native**. GNU Atelier is **one optional renderer*
 - Deno `:8792` `POST /object/compose` — hashes parts, then `POST` register to python `FOG_MW` (`http://127.0.0.1:8790/object/register`). Fail-open: if python is down, composed CIDs still return and a local jsonl is appended at `$HOME/.config/stratamesh/objects.jsonl`.
 - Python `:8790` — `POST /object/compose` (`cid_only=true` / `mint=false` skips NFT), `POST /object/register`, `PUT`/`POST /object/cid` (`put_cid`), `GET /object/:id`, `GET /object/cid/:cid` (`get_cid`; 200 hit / 404 miss), `GET /object/list`. JSON + CORS. No KV. No workers.dev.
 
-Default creator/owner: `body.creator \|\| body.owner \|\| FOG-NODE-PT-CM-001` — **not** `atelier`.
+Default creator/owner: `body.creator \|\| body.owner \|\| FOG-NODE-PT-SM-001` — **not** `atelier`.
 
 Renderer is optional: `atelier | xui | none`. Objects exist with `renderer=none`.
 

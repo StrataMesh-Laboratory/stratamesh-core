@@ -14,9 +14,9 @@ All six are **external_agent|assistant**. Never academy students.
 
 | Bot label | Id | Domain |
 |-----------|-----|--------|
-| Hermes | hermes@fog.calhegasmorais.pt | coord — equal specialist |
-| OpenClaw | openclaw@fog.calhegasmorais.pt | claw/hops — equal specialist |
-| OpenCode | opencode@fog.calhegasmorais.pt | code/tests — equal specialist |
+| Hermes | hermes@node.spencer-morais.pt | coord — equal specialist |
+| OpenClaw | openclaw@node.spencer-morais.pt | claw/hops — equal specialist |
+| OpenCode | opencode@node.spencer-morais.pt | code/tests — equal specialist |
 
 Collegial deliberation among Ollama specialists by domain; desk-proper decisions need **peer consensus + STRATAGROK Agent agreement**.
 

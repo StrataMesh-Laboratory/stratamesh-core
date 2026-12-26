@@ -1,12 +1,12 @@
 # Desk auth migration — grok@ → automation.desk@ (general desk)
 
 **Date:** 2026-09-05  
-**Policy:** André HALTED `grok@` for **general desk cloud auth**. Use `automation.desk@calhegasmorais.pt` instead.  
+**Policy:** André HALTED `grok@` for **general desk cloud auth**. Use `automation.desk@spencer-morais.pt` instead.  
 **Scope:** GENERAL DESK only — not Bot/Fog/EDGE private gateway-specific auth.
 
 ## Split table
 
-### KEEP on `grok@calhegasmorais.pt` (do not migrate)
+### KEEP on `grok@spencer-morais.pt` (do not migrate)
 
 | Surface | Reason |
 |---------|--------|
@@ -15,7 +15,7 @@
 | x.ai reset paths for `grok@` | Account recovery bound to mailbox |
 | Anything explicitly **staff grok gateway** | Private Bot lane |
 
-### MIGRATE / REDIRECT to `automation.desk@calhegasmorais.pt`
+### MIGRATE / REDIRECT to `automation.desk@spencer-morais.pt`
 
 | Surface | Action |
 |---------|--------|
@@ -28,7 +28,7 @@
 ## Redirect SOP
 
 1. **Classify** the account: general desk / hyperscaler / collegium SaaS → migrate; Bot/Fog/EDGE gateway / SuperGrok / x.ai reset / staff grok → keep.
-2. **New signups:** always use `automation.desk@calhegasmorais.pt` (never `grok@` for general desk cloud).
+2. **New signups:** always use `automation.desk@spencer-morais.pt` (never `grok@` for general desk cloud).
 3. **Existing general-desk accounts:** where the provider allows email change, redirect login + recovery to `automation.desk@`; update vault pointers (names only in git).
 4. **2FA/captcha:** André only — desk agents prepare the flow; do not invent secrets.
 5. **Vault:** materialize under `automation.desk.*` paths (see below); never commit values or `state.json` secrets.
@@ -58,7 +58,7 @@ Private gateway (KEEP — do not redirect to automation.desk):
 
 ## GCP
 
-- **Operator identity for GCP Always Free / project signup = `automation.desk@calhegasmorais.pt`.**
+- **Operator identity for GCP Always Free / project signup = `automation.desk@spencer-morais.pt`.**
 - See `deploy/gcp-free/README.md`.
 - André: 2FA/captcha only; desk prepares gcloud flags + bootstrap.
 

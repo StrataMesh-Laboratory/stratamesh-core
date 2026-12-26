@@ -39,7 +39,7 @@ GRADES_CSS = (
 
 def render() -> str:
     return f"""/**
- * academy.calhegasmorais.pt — ACB Academy (always-on)
+ * academy.spencer-morais.pt — ACB Academy (always-on)
  * Orchestrator + AIOps formations. Ollama←HF GGUF on Fog. No secrets. No workers.dev.
  * Catalog GET is free. HF Inference Providers HOLD. STRATA cost lab-waived.
  */
@@ -354,8 +354,8 @@ Always-on catalog + fail-closed grader. Lab / not mainnet / n=2 / f_max=0.
 HF Inference Providers: HOLD (canPay=false until 2026-09-01). Worker HF_TOKEN: none.
 Ollama on Fog: ollama pull hf.co/{{user}}/{{repo}}:{{quant}} then POST /api/generate :11434
 STRATA: catalog GET = 0. Formation compute lab_waived; later subsistence debit, never mint.
-Students: Orchestrator ACB-ORCH-CMN-001 + AIOps devops/security/analysis/mesh/economy.
-Not a student: grok@calhegasmorais.pt
+Students: Orchestrator ACB-ORCH-SMN-001 + AIOps devops/security/analysis/mesh/economy.
+Not a student: grok@spencer-morais.pt
 ================================================================================
 GET  /health /v1/catalog /v1/formations /v1/formations/:id /v1/syllabus?role=&mode=
 GET  /v1/roster /v1/models /v1/cost /v1/progress?acb_id=

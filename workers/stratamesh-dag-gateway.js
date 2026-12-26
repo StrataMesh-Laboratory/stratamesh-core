@@ -62,7 +62,7 @@ export default {
       // GET /api/v1/status - Node status
       if (path === '/api/v1/status' && request.method === 'GET') {
         return json({
-          node: 'calhegasmorais.pt',
+          node: 'spencer-morais.pt',
           type: 'FOG_GENESIS',
           status: 'active',
           version: '2.0.0',
@@ -110,7 +110,7 @@ export default {
             JSON.stringify(body.parent_vertices || []),
             body.ipfs_cid || null,
             JSON.stringify(body.payload || {}),
-            body.emission_node || 'calhegasmorais.pt',
+            body.emission_node || 'spencer-morais.pt',
             body.cumulative_weight || 0,
             0
           ).run();
@@ -160,14 +160,14 @@ export default {
           await env.DB.prepare(
             'INSERT INTO minting_ledger (mint_id, mint_type, node_id, work_proof, work_units, coefficient, tokens_minted, burn_fraction, net_tokens, timestamp, verification_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime("now"), ?)'
           ).bind(
-            mintId, body.mint_type || 'TIP_VALIDATION', body.node_id || 'calhegasmorais_fog_genesis_001',
+            mintId, body.mint_type || 'TIP_VALIDATION', body.node_id || 'spencer_morais_fog_genesis_001',
             body.work_proof || 'pending', body.work_units || 0, body.coefficient || 1,
             tokensMinted, burnFraction, netTokens, 'pending'
           ).run();
           
           await env.DB.prepare(
             'UPDATE token_balances SET balance = balance + ?, total_minted = total_minted + ?, last_mint = datetime("now") WHERE node_id = ?'
-          ).bind(netTokens, netTokens, body.node_id || 'calhegasmorais_fog_genesis_001').run();
+          ).bind(netTokens, netTokens, body.node_id || 'spencer_morais_fog_genesis_001').run();
           
           return json({ mint_id: mintId, tokens_minted: tokensMinted, burn_fraction: burnFraction, net_tokens: netTokens }, 201);
         } catch (e) {
@@ -180,12 +180,12 @@ export default {
         try {
           const body = await request.json();
           const amount = body.amount || 0;
-          const current = await env.DB.prepare('SELECT balance FROM token_balances WHERE node_id = ?').bind(body.node_id || 'calhegasmorais_fog_genesis_001').first();
+          const current = await env.DB.prepare('SELECT balance FROM token_balances WHERE node_id = ?').bind(body.node_id || 'spencer_morais_fog_genesis_001').first();
           if (!current || current.balance < amount) return json({ error: 'Insufficient balance' }, 402);
           
           await env.DB.prepare(
             'UPDATE token_balances SET balance = balance - ?, total_burned = total_burned + ?, last_burn = datetime("now") WHERE node_id = ?'
-          ).bind(amount, amount, body.node_id || 'calhegasmorais_fog_genesis_001').run();
+          ).bind(amount, amount, body.node_id || 'spencer_morais_fog_genesis_001').run();
           
           return json({ burned: amount, new_balance: current.balance - amount });
         } catch (e) {
@@ -235,9 +235,9 @@ export default {
         return json({
           status: 'ok',
           service: 'stratamesh-orchestrator',
-          origin: 'calhegasmorais.pt',
+          origin: 'spencer-morais.pt',
           version: '1.1.1-aliases+orch-health',
-          node_id: 'FOG-NODE-PT-CM-001',
+          node_id: 'FOG-NODE-PT-SM-001',
           pulse_id,
           endpoints: ['POST /api/orchestrator/chat', 'GET /api/v1/orchestrator/health'],
           lab: true,
@@ -262,7 +262,7 @@ export default {
         let msg = 'lab pulse';
         try { const b = await request.json(); msg = b.message || b.text || msg; } catch (_) {}
         return json({
-          reply: 'Orquestrador CMN (lab). Recebi: «' + String(msg).slice(0, 280) + '». FOG-NODE-PT-CM-001 · n=1.',
+          reply: 'Orquestrador SMN (lab). Recebi: «' + String(msg).slice(0, 280) + '». FOG-NODE-PT-SM-001 · n=1.',
           clearance: 'public',
           pulse_id,
           source: 'dag-gateway-orch-alias',

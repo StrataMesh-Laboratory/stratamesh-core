@@ -1,6 +1,6 @@
 # EDGE-GROK operator desk (live)
 
-Live Worker: `stratamesh-edge-grok` on https://edge.calhegasmorais.pt
+Live Worker: `stratamesh-edge-grok` on https://edge.spencer-morais.pt
 Version: `1.5.0-operator-desk`
 Lab only. grok@ is a Fog **user** / `external_assistant`, not SCA.
 
@@ -24,11 +24,11 @@ Allow `secret` or `top_secret`, including admin, SECRET staff, `external_assista
 - `GET /internal/v1/automations` desk catalog
 - `GET /internal/v1/torch` gates + capability
 
-CORS for `/ops` and `/internal/*`: `https://calhegasmorais.pt` and `https://edge.calhegasmorais.pt`.
+CORS for `/ops` and `/internal/*`: `https://spencer-morais.pt` and `https://edge.spencer-morais.pt`.
 
 ## Automations (desk_owned)
 
-Runner: STRATAGROK desk. **No Worker crons**. Not internalized until Orchestrator `SCA-ORCH-CMN-001` + AIOps team are shown able to fulfill (handler + replay). grok@ is not an SCA.
+Runner: STRATAGROK desk. **No Worker crons**. Not internalized until Orchestrator `SCA-ORCH-SMN-001` + AIOps team are shown able to fulfill (handler + replay). grok@ is not an SCA.
 
 | Routine | Cron (Europe/Lisbon) |
 |---|---|
@@ -42,4 +42,4 @@ Public ops pulse: https://stratamesh.discourse.group/t/20 (stratamesh-grok). Do 
 
 ## Nested SSL
 
-`api.edge.calhegasmorais.pt` handshake fails (Universal SSL one-level wildcard). Internal API stays on the desk host. Do not buy certs. Public integration API: `api-edge.calhegasmorais.pt`.
+`api.edge.spencer-morais.pt` handshake fails (Universal SSL one-level wildcard). Internal API stays on the desk host. Do not buy certs. Public integration API: `api-edge.spencer-morais.pt`.

@@ -1,11 +1,11 @@
 # Academy daily general exams (v0)
 
 **Status:** v0 landed · **2026-09-05**  
-**Host grades:** https://academy.calhegasmorais.pt/grades  
+**Host grades:** https://academy.spencer-morais.pt/grades  
 **Git scores:** `academy_scores/YYYY-MM-DD/` (+ `latest.json`)
 
 Teachers: automation-desk `external_agent` / `external_assistant` (Hermes, OpenClaw, OpenCode, Fog/EDGE assistants, STRATAGROK lead).  
-Students: Orchestrator (`ACB-ORCH-CMN-001` / SCA-ORCH), each AIOps member (Kael, Nyx, Solace, Reed, Mira), any other registered ACB students from the academy catalog.  
+Students: Orchestrator (`ACB-ORCH-SMN-001` / SCA-ORCH), each AIOps member (Kael, Nyx, Solace, Reed, Mira), any other registered ACB students from the academy catalog.  
 **Desk agents are never enrolled as students.**
 
 SCA (PT) = ACB (EN) — same subject.
@@ -18,7 +18,7 @@ SCA (PT) = ACB (EN) — same subject.
 
 1. Mac Fog `desk_ops` cycle → `academy_teach_tick` → `handler_teach` on Fog TUI `r` / auto-r (≈60s)
 2. Local desk agents as teachers (Hermes · OpenClaw · OpenCode · Fog/EDGE)
-3. Optional Mac LaunchAgent `pt.calhegasmorais.academy-daily-exams` (weekday 09:00 local) → `ops/bin/academy-exams-tick.sh`
+3. Optional Mac LaunchAgent `pt.spencer-morais.academy-daily-exams` (weekday 09:00 local) → `ops/bin/academy-exams-tick.sh`
 
 **Not required:** Grok Bot routines, grok.com Assistants/automations, metabol Bot lane ALLOW.
 
@@ -39,7 +39,7 @@ Projected: `proj-academy-daily-exams` → bus id `dt-proj-academy-daily-exams`.
    - v0 writes structured **stubs** (`pending_teacher`) so the rail advances without Bot
 4. **Publish**
    - git: `academy_scores/YYYY-MM-DD/{exam,scores,teachers}.json` + `roster.json` + `latest.json`
-   - live: `academy.calhegasmorais.pt/grades` (HTML JSON-backed SPA in academy worker; reads `/v1/daily-scores` embed + public `latest.json`)
+   - live: `academy.spencer-morais.pt/grades` (HTML JSON-backed SPA in academy worker; reads `/v1/daily-scores` embed + public `latest.json`)
    - best-effort origin PUT via existing `desk_origin_put` / `ops/bin/d1-put-html.py` / cf-put patterns — **no workers.dev**
 
 Each day **builds on previous** (cumulative curriculum progression). Individual teacher→student detailing.

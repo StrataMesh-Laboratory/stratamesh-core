@@ -25,7 +25,7 @@ class TestObjectRegistry(unittest.TestCase):
     def test_compose_persist_reload(self):
         r = ObjectRegistry(db_path=self.db)
         o = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             manifest_cid="bafytestpersist01",
             parts={"mesh": "hello"},
             kind="ugc",
@@ -33,7 +33,7 @@ class TestObjectRegistry(unittest.TestCase):
             renderer=None,
         )
         self.assertTrue(o.object_id.startswith("obj_"))
-        self.assertEqual(o.object_id, object_id_for("bafytestpersist01", "FOG-NODE-PT-CM-001"))
+        self.assertEqual(o.object_id, object_id_for("bafytestpersist01", "FOG-NODE-PT-SM-001"))
         self.assertEqual(len(o.object_id), 4 + 16)
         r.close()
         r2 = ObjectRegistry(db_path=self.db)
@@ -48,7 +48,7 @@ class TestObjectRegistry(unittest.TestCase):
     def test_by_cid_and_owner(self):
         r = ObjectRegistry(db_path=self.db)
         o = r.compose(
-            owner="EDGE-GROK-CMN-001",
+            owner="EDGE-GROK-SMN-001",
             manifest_cid="bafycidowner01",
             parts={"a": 1},
             kind="dataset",
@@ -57,33 +57,33 @@ class TestObjectRegistry(unittest.TestCase):
         hits = r.by_cid("bafycidowner01")
         self.assertEqual(len(hits), 1)
         self.assertEqual(hits[0].object_id, o.object_id)
-        owned = r.by_owner("EDGE-GROK-CMN-001")
+        owned = r.by_owner("EDGE-GROK-SMN-001")
         self.assertEqual(len(owned), 1)
         r.close()
 
     def test_same_cid_owner_is_fetch_not_remint(self):
         r = ObjectRegistry(db_path=self.db)
-        a = r.compose(owner="FOG-NODE-PT-CM-001", manifest_cid="bafysame01", parts={"x": 1})
-        b = r.compose(owner="FOG-NODE-PT-CM-001", manifest_cid="bafysame01", parts={"x": 1})
+        a = r.compose(owner="FOG-NODE-PT-SM-001", manifest_cid="bafysame01", parts={"x": 1})
+        b = r.compose(owner="FOG-NODE-PT-SM-001", manifest_cid="bafysame01", parts={"x": 1})
         self.assertEqual(a.object_id, b.object_id)
         self.assertEqual(len(r.list()), 1)
         r.close()
 
     def test_cid_change_new_object_id(self):
         r = ObjectRegistry(db_path=self.db)
-        a = r.compose(owner="FOG-NODE-PT-CM-001", manifest_cid="bafyold01", parts={"x": 1})
-        b = r.compose(owner="FOG-NODE-PT-CM-001", manifest_cid="bafynew02", parts={"x": 2})
+        a = r.compose(owner="FOG-NODE-PT-SM-001", manifest_cid="bafyold01", parts={"x": 1})
+        b = r.compose(owner="FOG-NODE-PT-SM-001", manifest_cid="bafynew02", parts={"x": 2})
         self.assertNotEqual(a.object_id, b.object_id)
         self.assertEqual(len(r.list()), 2)
         r.close()
 
     def test_strata_units_stays_zero(self):
         r = ObjectRegistry(db_path=self.db)
-        o = r.compose(owner="FOG-NODE-PT-CM-001", manifest_cid="bafystrata0", parts={"k": "v"})
+        o = r.compose(owner="FOG-NODE-PT-SM-001", manifest_cid="bafystrata0", parts={"k": "v"})
         self.assertEqual(o.strata_units, 0)
         with self.assertRaises(StrataReservedError):
             r.compose(
-                owner="FOG-NODE-PT-CM-001",
+                owner="FOG-NODE-PT-SM-001",
                 manifest_cid="bafystrata1",
                 parts={"k": "v"},
                 strata_units=1.0,
@@ -93,7 +93,7 @@ class TestObjectRegistry(unittest.TestCase):
     def test_atelier_not_required_renderer_none(self):
         r = ObjectRegistry(db_path=self.db)
         o = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             manifest_cid="bafynorender",
             parts={"mesh": "ok"},
             kind="ugc",
@@ -105,10 +105,10 @@ class TestObjectRegistry(unittest.TestCase):
 
     def test_transfer_writes_dag_tx(self):
         r = ObjectRegistry(db_path=self.db)
-        o = r.compose(owner="FOG-NODE-PT-CM-001", manifest_cid="bafyxf01", parts={"p": 1})
+        o = r.compose(owner="FOG-NODE-PT-SM-001", manifest_cid="bafyxf01", parts={"p": 1})
         self.assertTrue(o.dag_tx)
-        moved = r.transfer(o.object_id, "EDGE-GROK-CMN-001")
-        self.assertEqual(moved.owner, "EDGE-GROK-CMN-001")
+        moved = r.transfer(o.object_id, "EDGE-GROK-SMN-001")
+        self.assertEqual(moved.owner, "EDGE-GROK-SMN-001")
         self.assertTrue(moved.dag_tx)
         r.close()
 

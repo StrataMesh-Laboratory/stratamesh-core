@@ -34,7 +34,7 @@ from finality import tip_confidence, deep_confidence
 
 MINT = "#mint"
 BURN = "#0"
-NODE_WALLET = "FOG-NODE-PT-CM-001"
+NODE_WALLET = "FOG-NODE-PT-SM-001"
 
 
 @dataclass

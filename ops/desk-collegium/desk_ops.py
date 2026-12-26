@@ -635,14 +635,14 @@ def honest_result(*, ok: bool, done: bool, verb: str, result: str, evidence: boo
 
 def handler_claw(task: dict, *, dry: bool) -> dict:
     """Real openclaw agent exec. Hop curls may update meters; feed openclaw only on agent output."""
-    fog_ok, _ = _http_ok("https://fog.calhegasmorais.pt/health")
+    fog_ok, _ = _http_ok("https://node.spencer-morais.pt/health")
     if not fog_ok:
         time.sleep(0.3)
-        fog_ok, _ = _http_ok("https://fog.calhegasmorais.pt/health")
-    edge_ok, _ = _http_ok("https://api-edge.calhegasmorais.pt/health")
+        fog_ok, _ = _http_ok("https://node.spencer-morais.pt/health")
+    edge_ok, _ = _http_ok("https://api-edge.spencer-morais.pt/health")
     if not edge_ok:
         time.sleep(0.3)
-        edge_ok, _ = _http_ok("https://api-edge.calhegasmorais.pt/health")
+        edge_ok, _ = _http_ok("https://api-edge.spencer-morais.pt/health")
     local8787, _ = _http_ok("http://127.0.0.1:8787/health", timeout=2.0)
     hop = f"hops fog={int(fog_ok)} edge={int(edge_ok)} :8787={int(local8787)}"
     if dry:
@@ -1329,8 +1329,8 @@ def handler_lead(task: dict, *, dry: bool) -> dict:
 
 def handler_edge(task: dict, *, dry: bool) -> dict:
     """Queue EDGE Assistant Act — NEVER done on Mac HTTP health alone."""
-    ok, detail = _http_ok("https://api-edge.calhegasmorais.pt/health", retries=2)
-    edge_ok, site_detail = _http_ok("https://edge.calhegasmorais.pt/", retries=2)
+    ok, detail = _http_ok("https://api-edge.spencer-morais.pt/health", retries=2)
+    edge_ok, site_detail = _http_ok("https://edge.spencer-morais.pt/", retries=2)
     rate = _is_rate_limited(detail) or _is_rate_limited(site_detail)
     result = f"edge api={int(ok)} site={int(edge_ok)}"
     if rate and not (ok or edge_ok):
@@ -1414,7 +1414,7 @@ def handler_edge(task: dict, *, dry: bool) -> dict:
 
 def handler_fog(task: dict, *, dry: bool) -> dict:
     """Queue Fog Assistant Act — NEVER done on Mac HTTP health alone."""
-    ok, detail = _http_ok("https://fog.calhegasmorais.pt/health")
+    ok, detail = _http_ok("https://node.spencer-morais.pt/health")
     result = f"fog origin health={'ok' if ok else 'DOWN'}"
     if not ok and detail:
         result += f" | {detail[:50]}"
@@ -1490,9 +1490,9 @@ def handler_teach(task: dict, *, dry: bool) -> dict:
     not mere academy HTTP health. force_exam never overwrites teacher-scored
     trees unless task explicitly sets force_overwrite_teacher_scored.
     """
-    http_ok, detail = _http_ok("https://academy.calhegasmorais.pt/health")
+    http_ok, detail = _http_ok("https://academy.spencer-morais.pt/health")
     if not http_ok:
-        http_ok, detail = _http_ok("https://academy.calhegasmorais.pt/")
+        http_ok, detail = _http_ok("https://academy.spencer-morais.pt/")
     exam_bit = ""
     intent = (task.get("intent") or "").lower()
     force_exam = (
@@ -1674,7 +1674,7 @@ def write_agent_outbox(agent: str, task: dict, out: dict) -> None:
                 f"**Specialty:** code\n\n"
                 f"You are FOG external_agent OpenCode (not SCA). "
                 f"Wake: CONTEXT pack → protocol → TODO.md → reports → specialty.\n"
-                f"Mail: automation.desk@calhegasmorais.pt (shared) — "
+                f"Mail: automation.desk@spencer-morais.pt (shared) — "
                 f"IMAP/SMTP paths `~/.config/stratagrok/automation.desk.imap|.smtp` (no passwords in git).\n"
                 f"Self-queue; Bot=escalate only. Cite task id in diary.\n"
                 f"Do the intent; report via desk_bus commit/done.\n"
@@ -1684,7 +1684,7 @@ def write_agent_outbox(agent: str, task: dict, out: dict) -> None:
             (box / "hermes-next.md").write_text(
                 f"# Collegium / teach\n\n{task.get('intent')}\n\n"
                 f"Duty: academy_teach for SCA/ACB; you are teacher not student.\n"
-                f"Mail: automation.desk@calhegasmorais.pt shared Maildir — "
+                f"Mail: automation.desk@spencer-morais.pt shared Maildir — "
                 f"config paths ~/.config/stratagrok/automation.desk.imap|.smtp\n"
             )
         if agent == "openclaw":
@@ -1723,8 +1723,8 @@ def write_apprenticeship_trail(task: dict, out: dict, *, agent: str) -> None:
             "intent": task.get("intent"),
             "deliverable": out.get("result"),
             "surfaces": {
-                "academy": "https://academy.calhegasmorais.pt",
-                "stratamesh_proper": "https://calhegasmorais.pt",
+                "academy": "https://academy.spencer-morais.pt",
+                "stratamesh_proper": "https://spencer-morais.pt",
                 "repo": "StrataMesh-Laboratory/stratamesh-core",
             },
             "mode": "apprenticeship_by_doing",
@@ -1741,8 +1741,8 @@ def write_apprenticeship_trail(task: dict, out: dict, *, agent: str) -> None:
             f"**What we just did (learn by doing):**\n\n"
             f"{task.get('intent')}\n\n"
             f"**Deliverable:** {out.get('result')}\n\n"
-            f"**Link to StrataMesh proper:** https://calhegasmorais.pt · "
-            f"academy: https://academy.calhegasmorais.pt · "
+            f"**Link to StrataMesh proper:** https://spencer-morais.pt · "
+            f"academy: https://academy.spencer-morais.pt · "
             f"repo: stratamesh-core\n\n"
             f"Reflect: which specialty (claw/code/coord) owned this, which metabol lane, "
             f"and how propose→constrain→done applied.\n"

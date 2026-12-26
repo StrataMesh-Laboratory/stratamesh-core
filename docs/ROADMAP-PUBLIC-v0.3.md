@@ -1,12 +1,12 @@
 # StrataMesh DLT — Public Roadmap v0.3
 
-**Fog Node:** Calhegas Morais (`FOG-NODE-PT-CM-001`)  
+**Fog Node:** Calhegas Morais (`FOG-NODE-PT-SM-001`)  
 **Location:** Lisboa, Portugal  
-**Domain:** [calhegasmorais.pt](https://calhegasmorais.pt/)  
+**Domain:** [spencer-morais.pt](https://spencer-morais.pt/)  
 **Core:** [StrataMesh-Laboratory/stratamesh-core](https://github.com/StrataMesh-Laboratory/stratamesh-core)  
 **Laboratory:** [StrataMesh-Laboratory/stratamesh-laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory)  
 **Node registry:** [calhegas-morais-node](https://github.com/StrataMesh-Laboratory/calhegas-morais-node)  
-**Lab release baseline:** [v0.6.0-lab](https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab) · **Adversarial LAB phase P1** · mesh **n=2** (`FOG-NODE-PT-CM-001` + `EDGE-GROK-CMN-001`)  
+**Lab release baseline:** [v0.6.0-lab](https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab) · **Adversarial LAB phase P1** · mesh **n=2** (`FOG-NODE-PT-SM-001` + `EDGE-GROK-SMN-001`)  
 **Motto:** *Intelligentia · Vigilantia · Veritas*
 
 **Supersedes:** Public roadmap v0.2 parallel Track A ∥ Track B as the *promotion* control law.  
@@ -19,7 +19,7 @@ Track A/B remain useful as *workstream labels inside a stage*.
 **Evidence before promotion. Protocol centre before application surface. In-process “done” is not multi-host done.**
 
 ```
-LAB (exited for CMN reference pair)
+LAB (exited for SMN reference pair)
   → ADVERSARIAL LAB (current · P1)
     → PUBLIC TESTNET
       → MAINNET (explicit decision — not scheduled here)
@@ -66,8 +66,8 @@ SPA/APS = one **smart-contract STRATA NFT kind**, not a separate protocol layer.
 | Area | Lab reality | Not yet |
 |------|-------------|---------|
 | Release / phase | **v0.6.0-lab** · **Adversarial P1** | Public testnet / mainnet |
-| Mesh | **n=2** Mac Fog `FOG-NODE-PT-CM-001` + EDGE-GROK local `EDGE-GROK-CMN-001` | grok90 two-host INV/TX evidence pack (later bar) |
-| Reference node | `FOG-NODE-PT-CM-001` live (lab hop + status pulse) | Multi-operator production mesh |
+| Mesh | **n=2** Mac Fog `FOG-NODE-PT-SM-001` + EDGE-GROK local `EDGE-GROK-SMN-001` | grok90 two-host INV/TX evidence pack (later bar) |
+| Reference node | `FOG-NODE-PT-SM-001` live (lab hop + status pulse) | Multi-operator production mesh |
 | DAG / tips / gossip | Runnable in-process + two-host lab pair | Sustained multi-host under chaos; grok90 INV/TX pack |
 | Wire + threat drafts | Published v1 | Frozen external join subset + published adversarial report |
 | Benchmark | `src/protocol_benchmark.py` (single-process) | Multi-host harness + CI invariants |
@@ -82,7 +82,7 @@ Legacy tables that marked A1–A3 / B0–B3 “done” mean **in-process / draft
 
 ## 3. Stages and gates
 
-### Stage 0 — LAB (exited for the CMN pair)
+### Stage 0 — LAB (exited for the SMN pair)
 
 **Purpose:** Single reference Fog node; normative docs; honest non-claims; single-process regression.
 
@@ -185,7 +185,7 @@ Portal/Bancada/OS copy may improve in parallel only if they do not invent readin
 
 | Metric | LAB now | Adversarial lab | Public testnet |
 |--------|---------|-----------------|----------------|
-| Logical reference nodes | 1 (`FOG-NODE-PT-CM-001`) | ≥2–3 hosts under chaos | External node count > 0 |
+| Logical reference nodes | 1 (`FOG-NODE-PT-SM-001`) | ≥2–3 hosts under chaos | External node count > 0 |
 | Gossip | In-process / single ref | Sustained multi-host INV/TX | Open join observed |
 | Economic invariants | Harness checks | CI on every path | Monitored on live testnet |
 | Resource proofs | In-process compute hash-work MVP (not mint path) | MVP accepts/rejects claims | Mint path uses proofs |

@@ -9,10 +9,10 @@ Capacity contributions are **real writes** to `stratamesh-poc` mesh pool (`/pool
 ## Nodes
 | node_id | Worker | Role | Device class |
 |---------|--------|------|----------------|
-| EDGE-NODE-PT-CM-001 | stratamesh-edge-cmn-01 | env_gateway | environmental gateway |
-| EDGE-NODE-PT-CM-002 | stratamesh-edge-cmn-02 | storage_cache | storage/cache edge |
+| EDGE-NODE-PT-SM-001 | stratamesh-edge-cmn-01 | env_gateway | environmental gateway |
+| EDGE-NODE-PT-SM-002 | stratamesh-edge-cmn-02 | storage_cache | storage/cache edge |
 
-Parent fog: **FOG-NODE-PT-CM-001** (Calhegas Morais)
+Parent fog: **FOG-NODE-PT-SM-001** (Calhegas Morais)
 
 ## Endpoints (per edge)
 - `GET /health` — identity

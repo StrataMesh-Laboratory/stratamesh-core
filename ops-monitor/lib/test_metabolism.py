@@ -229,15 +229,15 @@ class Density(unittest.TestCase):
 
     def test_coalesce_drops_workers_dev_and_dupes(self):
         plan = coalesce_intents([
-            {"rail": "cf-worker-req", "url": "https://status.calhegasmorais.pt/health", "signal": 1},
-            {"rail": "cf-worker-req", "url": "https://aiops.calhegasmorais.pt/health", "signal": 1},
-            {"rail": "cf-worker-req", "url": "https://edge.calhegasmorais.pt/health", "signal": 1},
-            {"rail": "cf-worker-req", "url": "https://status.calhegasmorais.pt/health", "signal": 1},
+            {"rail": "cf-worker-req", "url": "https://status.spencer-morais.pt/health", "signal": 1},
+            {"rail": "cf-worker-req", "url": "https://aiops.spencer-morais.pt/health", "signal": 1},
+            {"rail": "cf-worker-req", "url": "https://edge.spencer-morais.pt/health", "signal": 1},
+            {"rail": "cf-worker-req", "url": "https://status.spencer-morais.pt/health", "signal": 1},
             {"rail": "cf-worker-req", "url": "https://x.stratamesh.workers.dev/health", "signal": 1},
-            {"rail": "cf-pages", "url": "https://calhegasmorais.pt/", "pages": True, "signal": 1},
+            {"rail": "cf-pages", "url": "https://spencer-morais.pt/", "pages": True, "signal": 1},
         ], CFG)
         urls = [p.get("url") for p in plan]
-        self.assertTrue(any("calhegasmorais.pt/" == u.rstrip("/")[-20:] or "calhegasmorais.pt" in (u or "") and "/health" not in (u or "") for u in urls) or any(p.get("pages") for p in plan))
+        self.assertTrue(any("spencer-morais.pt/" == u.rstrip("/")[-20:] or "spencer-morais.pt" in (u or "") and "/health" not in (u or "") for u in urls) or any(p.get("pages") for p in plan))
         self.assertFalse(any("workers.dev" in (u or "") for u in urls))
         worker = [p for p in plan if p.get("coalesced")]
         self.assertEqual(len(worker), 1)
@@ -523,7 +523,7 @@ class PaceVsFreeze(unittest.TestCase):
             "decision": STASIS, "circuit": STASIS, "deflator": 0.5,
             "hourly_cap": 1000, "remaining": 50000, "hour_spent": 9000,
             "prev_circuit": STASIS,
-            "contingency_url": "https://auth.calhegasmorais.pt",
+            "contingency_url": "https://auth.spencer-morais.pt",
             "contingency_ok": True,
         }
         self.assertTrue(pace_failed(prev_circuit=STASIS, circuit=STASIS, hour_spent=9000, hourly_cap=1000))
@@ -531,7 +531,7 @@ class PaceVsFreeze(unittest.TestCase):
         self.assertTrue(a["admit"])
         self.assertFalse(a["freeze"])
         self.assertEqual(a["via"], "contingency")
-        self.assertEqual(a["contingency_url"], "https://auth.calhegasmorais.pt")
+        self.assertEqual(a["contingency_url"], "https://auth.spencer-morais.pt")
 
     def test_pace_failed_no_contingency_freezes_non_p0(self):
         pack = {
@@ -551,7 +551,7 @@ class PaceVsFreeze(unittest.TestCase):
         self.assertEqual(v.decision, STASIS)
         self.assertTrue(v.freeze)
         a = admit({**v.as_dict(), "url": "https://x.workers.dev/health",
-                   "contingency_url": "https://auth.calhegasmorais.pt", "contingency_ok": True})
+                   "contingency_url": "https://auth.spencer-morais.pt", "contingency_ok": True})
         self.assertTrue(a["freeze"])
         self.assertFalse(a["admit"])
 

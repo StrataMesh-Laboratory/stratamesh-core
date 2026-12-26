@@ -2,7 +2,7 @@
 
 - **Priority class:** Adversarial **P1** — do **not** say the lab is on P0
 - **Cut:** v0.6.0-lab (debug precursor v0.5.2-dev)
-- **Fog:** FOG-NODE-PT-CM-001 — **n=2** when LIVE; GIT track origin/main
+- **Fog:** FOG-NODE-PT-SM-001 — **n=2** when LIVE; GIT track origin/main
 - **Metabol:** ALLOW / HOLD / STASIS = burn-rate **pace**, not freeze, not hops-down RCA
 - **HOST 60% HOLD:** metabol circuit only — not CPU load-shed
 - **Outage escalate (rare):** Fog process/tunnel actually down — still not a reason to call the lab “P0”

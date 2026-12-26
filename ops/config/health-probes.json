@@ -1,25 +1,25 @@
 {
   "ua": "StrataMesh-DeskTick/1.1 (+https://github.com/StrataMesh-Laboratory/stratamesh-core)",
-  "never": ["workers.dev", "status.calhegasmorais.pt/status"],
+  "never": ["workers.dev", "status.spencer-morais.pt/status"],
   "core": [
-    "https://status.calhegasmorais.pt/health",
-    "https://fog.calhegasmorais.pt/health",
-    "https://gossip.calhegasmorais.pt/health",
-    "https://edge.calhegasmorais.pt/health"
+    "https://status.spencer-morais.pt/health",
+    "https://node.spencer-morais.pt/health",
+    "https://gossip.spencer-morais.pt/health",
+    "https://edge.spencer-morais.pt/health"
   ],
   "health": [
-    "https://calhegasmorais.pt/",
-    "https://status.calhegasmorais.pt/health",
-    "https://fog.calhegasmorais.pt/health",
-    "https://gossip.calhegasmorais.pt/health",
-    "https://gossip.calhegasmorais.pt/have",
-    "https://origin.calhegasmorais.pt/",
-    "https://edge.calhegasmorais.pt/health",
-    "https://fund.calhegasmorais.pt/health",
-    "https://calhegasmorais.pt/api/v1/holons/health"
+    "https://spencer-morais.pt/",
+    "https://status.spencer-morais.pt/health",
+    "https://node.spencer-morais.pt/health",
+    "https://gossip.spencer-morais.pt/health",
+    "https://gossip.spencer-morais.pt/have",
+    "https://origin.spencer-morais.pt/",
+    "https://edge.spencer-morais.pt/health",
+    "https://node.spencer-morais.pt/fund/health",
+    "https://spencer-morais.pt/api/v1/holons/health"
   ],
-  "fog_status": "https://fog.calhegasmorais.pt/status",
+  "fog_status": "https://node.spencer-morais.pt/status",
   "session_expected_http": {
-    "https://edge.calhegasmorais.pt/health": [429, 530]
+    "https://edge.spencer-morais.pt/health": [429, 530]
   }
 }

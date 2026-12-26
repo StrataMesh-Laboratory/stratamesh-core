@@ -1,7 +1,7 @@
 # Hop + metabolic stasis — 2026-09-01 RCA
 
 ## What went DOWN
-Cloudflare **error 1027** on `calhegasmorais.pt/*` (Workers daily request quota).
+Cloudflare **error 1027** on `spencer-morais.pt/*` (Workers daily request quota).
 GraphQL 2026-09-01 00:00Z→12:30Z:
 
 | script | requests |
@@ -12,7 +12,7 @@ GraphQL 2026-09-01 00:00Z→12:30Z:
 | **account** | **~1.95M** |
 
 ## Root causes
-1. **HTML hop = Worker.** Catch-all `calhegasmorais.pt/* → stratamesh-spa` billed every home/dashboard/iframe GET.
+1. **HTML hop = Worker.** Catch-all `spencer-morais.pt/* → stratamesh-spa` billed every home/dashboard/iframe GET.
 2. **sandbox-host `Cache-Control: no-store`.** Every atelier refresh + bot + iframe = a Worker invocation.
 3. **bootSession → `/api/auth/me`** on every atelier load (auth 736k).
 4. **`metabolism.yml` only unit-tests the formula.** It never read live GraphQL spend. Stasis existed on paper (`ops/config/rails.json` v1.3) and was not a circuit on the hop.
@@ -27,14 +27,14 @@ GraphQL 2026-09-01 00:00Z→12:30Z:
 | L3 R2 | `cmn-origin-archive` | storage |
 | L4 hold page | static 503 card on Pages if L0 missing | Pages |
 
-**Never** put `calhegasmorais.pt/*` back on `stratamesh-spa`.
+**Never** put `spencer-morais.pt/*` back on `stratamesh-spa`.
 
 **STASIS is pace, not freeze.** Freeze is temporary holding until contingency routes (auth python hop, Pages, sandbox host).
 
 ## Contingency sequence (DOWN)
 1. Detect 1027 / GraphQL hour_spent ≥ 2× hourly_cap → **STASIS**.
-2. Serve apex from **Pages** `calhegasmorais-pt` (already bound to the zone).
-3. Atelier: `sandbox.calhegasmorais.pt` only if under cap; else dashboard iframe → Pages copy / Node.
+2. Serve apex from **Pages** `spencer-morais-pt` (already bound to the zone).
+3. Atelier: `sandbox.spencer-morais.pt` only if under cap; else dashboard iframe → Pages copy / Node.
 4. Auth `/me`: cache 60s in the browser; no poll.
 5. Intensive probes → Node `:8791`, never KV `RATE_LIMIT`.
 6. Human channel: daily Actions (`metabolic-stasis.yml`), not #52.
@@ -54,12 +54,12 @@ Static Pages assets do not consume the Workers 100k/plan bucket.
 
 ## Mutual mw channels (2026-09-02)
 
-Python `:8790`, Node `:8791`, and Deno `:8792` are fallbacks of each other and of CF (Workers 100k/day reset 00:00 UTC / 01:00 PT, KV 1000 writes/day, Pages HTML). Prefer first healthy: Deno (object/mail/resolve) · python (auth/wb) · node (compose) · CF paced API. Freeze last. Never workers.dev, never spa catch-all, never a 6th cron. workerd `:8788` metabol is local meter (`HOPMESH`); do not poll `status.calhegasmorais.pt` on the TUI tick. Inbound MX stays CF Email Routing.
+Python `:8790`, Node `:8791`, and Deno `:8792` are fallbacks of each other and of CF (Workers 100k/day reset 00:00 UTC / 01:00 PT, KV 1000 writes/day, Pages HTML). Prefer first healthy: Deno (object/mail/resolve) · python (auth/wb) · node (compose) · CF paced API. Freeze last. Never workers.dev, never spa catch-all, never a 6th cron. workerd `:8788` metabol is local meter (`HOPMESH`); do not poll `status.spencer-morais.pt` on the TUI tick. Inbound MX stays CF Email Routing.
 
 
 ## Hold HTML vs live hops (2026-09-02)
 
-`frontend/maintenance-1xxx.html` is **layer 5** (not CF, not workers.dev). Live `academy.` Live `academy.` `aiops.` `fund.` `edge.` HTML (and `/health` on academy/edge) still serve that card. Apex `calhegasmorais.pt` and `sandbox.calhegasmorais.pt` are live. Freeze-HTML leftover, not metabol pace. Restore from git Workers/Pages when ALLOW. No spa catch-all, no extra cron.
+`frontend/maintenance-1xxx.html` is **layer 5** (not CF, not workers.dev). Live `academy.` Live `academy.` `aiops.` `fund.` `edge.` HTML (and `/health` on academy/edge) still serve that card. Apex `spencer-morais.pt` and `sandbox.spencer-morais.pt` are live. Freeze-HTML leftover, not metabol pace. Restore from git Workers/Pages when ALLOW. No spa catch-all, no extra cron.
 
 
 ## /health outdated alias (2026-09-02)
@@ -71,7 +71,7 @@ Fix: `FOG_MESH_N=2` (lab P1). `/health` n/member follow mesh n, not ORIGIN. ORIG
 
 ## Auto-g + hop skip (2026-09-02)
 
-LaunchAgent `pt.calhegasmorais.fog-auto-update` (StartInterval 1800, RunAtLoad false) pulls `origin/main` only while workerd `:8788` is healthy and TUI **g** has not stamped `last-manual-g` in the last 1800s. Kickstart fog+workerd labels only — never tunnel/cloudflared, never brew upgrade, never a 6th CF cron. Hop chain skips a dead mw for 8s (400ms abort); metabol talk is local HOPMESH (STASIS paces, freeze last).
+LaunchAgent `pt.spencer-morais.fog-auto-update` (StartInterval 1800, RunAtLoad false) pulls `origin/main` only while workerd `:8788` is healthy and TUI **g** has not stamped `last-manual-g` in the last 1800s. Kickstart fog+workerd labels only — never tunnel/cloudflared, never brew upgrade, never a 6th CF cron. Hop chain skips a dead mw for 8s (400ms abort); metabol talk is local HOPMESH (STASIS paces, freeze last).
 
 
 ## 5-slot module chain (2026-09-03)

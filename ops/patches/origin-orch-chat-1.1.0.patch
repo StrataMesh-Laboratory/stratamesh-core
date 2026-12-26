@@ -6,7 +6,7 @@ index 6ed44cc..1f204be 100644
  /**
 - * Cloudflare Pages Function — origin POST /api/orchestrator/chat
 + * Cloudflare Pages Function — origin POST /api/orchestrator/chat (fail-open).
-  * Custom domain calhegasmorais.pt (never workers.dev).
+  * Custom domain spencer-morais.pt (never workers.dev).
 - * Returns 200 JSON { reply nonempty, clearance, pulse_id }.
 + * GET/HEAD always 200 JSON. POST always 200 JSON in <2s (AbortSignal 1500ms).
   */
@@ -15,7 +15,7 @@ index 6ed44cc..1f204be 100644
 @@ -34,42 +34,94 @@ function localReply(message, extra) {
      source: 'pages-function-originOrchChat',
      lab: true,
-     node_id: 'FOG-NODE-PT-CM-001',
+     node_id: 'FOG-NODE-PT-SM-001',
 +    version: 'origin-orch-chat-1.1.0',
    }, extra || {});
  }
@@ -45,7 +45,7 @@ index 6ed44cc..1f204be 100644
 +async function probeFogHealth1500() {
 +  const a = abortAfter(1500);
 +  try {
-+    const r = await withTimeout(fetch('https://fog.calhegasmorais.pt/health', {
++    const r = await withTimeout(fetch('https://node.spencer-morais.pt/health', {
 +      method: 'GET',
 +      headers: { Accept: 'application/json' },
 +      signal: a.signal,
@@ -80,7 +80,7 @@ index 6ed44cc..1f204be 100644
 -        service: 'stratamesh-orchestrator',
 -        methods: ['POST'],
 -        pulse_id: pulseId(),
--        origin: 'calhegasmorais.pt',
+-        origin: 'spencer-morais.pt',
 -      });
 -    }
 +  if (request.method === 'GET' || request.method === 'HEAD') {
@@ -89,10 +89,10 @@ index 6ed44cc..1f204be 100644
 +      service: 'stratamesh-orchestrator',
 +      methods: ['GET', 'POST', 'OPTIONS'],
 +      pulse_id: pulseId(),
-+      origin: 'calhegasmorais.pt',
++      origin: 'spencer-morais.pt',
 +      version: 'origin-orch-chat-1.1.0',
 +      lab: true,
-+      node_id: 'FOG-NODE-PT-CM-001',
++      node_id: 'FOG-NODE-PT-SM-001',
 +    };
 +    if (request.method === 'HEAD') return new Response(null, { status: 200, headers: cors(new Headers()) });
 +    return json(body, 200);
@@ -147,7 +147,7 @@ index 6ed44cc..1f204be 100644
  /**
 - * Cloudflare Pages Function — origin POST /api/orchestrator/chat
 + * Cloudflare Pages Function — origin POST /api/orchestrator/chat (fail-open).
-  * Custom domain calhegasmorais.pt (never workers.dev).
+  * Custom domain spencer-morais.pt (never workers.dev).
 - * Returns 200 JSON { reply nonempty, clearance, pulse_id }.
 + * GET/HEAD always 200 JSON. POST always 200 JSON in <2s (AbortSignal 1500ms).
   */
@@ -156,7 +156,7 @@ index 6ed44cc..1f204be 100644
 @@ -34,42 +34,94 @@ function localReply(message, extra) {
      source: 'pages-function-originOrchChat',
      lab: true,
-     node_id: 'FOG-NODE-PT-CM-001',
+     node_id: 'FOG-NODE-PT-SM-001',
 +    version: 'origin-orch-chat-1.1.0',
    }, extra || {});
  }
@@ -186,7 +186,7 @@ index 6ed44cc..1f204be 100644
 +async function probeFogHealth1500() {
 +  const a = abortAfter(1500);
 +  try {
-+    const r = await withTimeout(fetch('https://fog.calhegasmorais.pt/health', {
++    const r = await withTimeout(fetch('https://node.spencer-morais.pt/health', {
 +      method: 'GET',
 +      headers: { Accept: 'application/json' },
 +      signal: a.signal,
@@ -221,7 +221,7 @@ index 6ed44cc..1f204be 100644
 -        service: 'stratamesh-orchestrator',
 -        methods: ['POST'],
 -        pulse_id: pulseId(),
--        origin: 'calhegasmorais.pt',
+-        origin: 'spencer-morais.pt',
 -      });
 -    }
 +  if (request.method === 'GET' || request.method === 'HEAD') {
@@ -230,10 +230,10 @@ index 6ed44cc..1f204be 100644
 +      service: 'stratamesh-orchestrator',
 +      methods: ['GET', 'POST', 'OPTIONS'],
 +      pulse_id: pulseId(),
-+      origin: 'calhegasmorais.pt',
++      origin: 'spencer-morais.pt',
 +      version: 'origin-orch-chat-1.1.0',
 +      lab: true,
-+      node_id: 'FOG-NODE-PT-CM-001',
++      node_id: 'FOG-NODE-PT-SM-001',
 +    };
 +    if (request.method === 'HEAD') return new Response(null, { status: 200, headers: cors(new Headers()) });
 +    return json(body, 200);
@@ -299,11 +299,11 @@ index ed39bc4..d21cf73 100644
 @@ -143,7 +143,7 @@ function originOrchHealth() {
      status: 'ok',
      service: 'stratamesh-orchestrator',
-     origin: 'calhegasmorais.pt',
+     origin: 'spencer-morais.pt',
 -    version: 'origin-orch-chat-1.0.0',
 +    version: 'origin-orch-chat-1.1.0',
-     node_id: 'FOG-NODE-PT-CM-001',
-     sca_id: 'SCA-ORCH-CMN-001',
+     node_id: 'FOG-NODE-PT-SM-001',
+     sca_id: 'SCA-ORCH-SMN-001',
      lab: true,
 @@ -180,7 +180,94 @@ function enrichOrchPayload(obj, fallbackMsg) {
    return out;
@@ -335,7 +335,7 @@ index ed39bc4..d21cf73 100644
 +async function probeFogHealth1500() {
 +  const a = abortAfter(1500);
 +  try {
-+    const r = await withTimeout(fetch('https://fog.calhegasmorais.pt/health', {
++    const r = await withTimeout(fetch('https://node.spencer-morais.pt/health', {
 +      method: 'GET',
 +      headers: { Accept: 'application/json' },
 +      signal: a.signal,
@@ -350,7 +350,7 @@ index ed39bc4..d21cf73 100644
 +      mesh_member: !!(obj && obj.mesh_member),
 +      oracle_live: !!(obj && obj.oracle_live),
 +      tx_count: obj && obj.tx_count,
-+      node_id: (obj && obj.node_id) || 'FOG-NODE-PT-CM-001',
++      node_id: (obj && obj.node_id) || 'FOG-NODE-PT-SM-001',
 +    };
 +  } catch (e) {
 +    return {

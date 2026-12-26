@@ -30,7 +30,7 @@ DIAGRAMS = r'''
       ]
     : [
         "StrataMesh DLT · CLP/PPC kernel",
-        "Calhegas Morais Node · Fog · instantiates native and imported OS",
+        "Spencer-Morais Node · Fog · instantiates native and imported OS",
         "Web3 Metaverse OS · StrataMesh native · on Fogs",
         "Virtual Realm · VM hypervisor · servers of the worlds",
         "Open World · STRATA NFT objects",

@@ -3,7 +3,7 @@
 > **Superseded as current** by **v0.6.0-lab**; historical debug cut unchanged.
 
 
-**Debug cut (2026-09-05 PT).** Debugged Fog automation-desk / collegium stack on green HEAD. Adversarial LAB **P1**. Mesh **n=2** (`FOG-NODE-PT-CM-001` + `EDGE-GROK-CMN-001`). Not a packaged lab milestone — that is **v0.6.0-lab**.
+**Debug cut (2026-09-05 PT).** Debugged Fog automation-desk / collegium stack on green HEAD. Adversarial LAB **P1**. Mesh **n=2** (`FOG-NODE-PT-SM-001` + `EDGE-GROK-SMN-001`). Not a packaged lab milestone — that is **v0.6.0-lab**.
 
 **Tag:** `v0.5.2-dev` · **Baseline:** [v0.5.1-lab](./RELEASE-v0.5.1-lab.md)  
 Lab only. **Not mainnet.** No aBFT claims. `oracle_live=false`. M-II **HOLD** (distinct second host; Oracle optional). No workers.dev. No secrets in git.

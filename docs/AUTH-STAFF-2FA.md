@@ -24,6 +24,6 @@ App 2FA remains for defense in depth when Access is not used.
 
 ## Accounts
 
-`staff` table: `amcmorais@icloud.com` (root_admin / TOP_SECRET), `geral@calhegasmorais.pt` (admin / SECRET).
+`staff` table: `amcmorais@icloud.com` (root_admin / TOP_SECRET), `geral@spencer-morais.pt` (admin / SECRET).
 
 Clearance from staff session maps into Orchestrator account clearance.

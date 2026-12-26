@@ -18,9 +18,9 @@ if [[ -z "$NODE_ID" && -f "$SECRETS/node.id" ]]; then
   NODE_ID="$(tr -d '[:space:]' < "$SECRETS/node.id")"
 fi
 NODE_ID="${NODE_ID:-UNREGISTERED}"
-if [[ "$NODE_ID" == "FOG-NODE-PT-CM-001" ]]; then
+if [[ "$NODE_ID" == "FOG-NODE-PT-SM-001" ]]; then
   ORIGIN="${FOG_ORIGIN:-macbook}"
-  AGENT="pt.calhegasmorais.fog"
+  AGENT="pt.spencer-morais.fog"
   MESH_N="${FOG_MESH_N:-2}"
 else
   ORIGIN="${FOG_ORIGIN:-local}"
@@ -169,11 +169,11 @@ EOF
 
 # Optional belt: workerd LaunchAgent. Not loaded — fog plugin owns :8788 so reboot
 # (POST /workerd/reboot, local-only) does not fight launchd KeepAlive.
-cat > "$LAUNCH/pt.calhegasmorais.workerd.plist" <<EOF
+cat > "$LAUNCH/pt.spencer-morais.workerd.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>Label</key><string>pt.calhegasmorais.workerd</string>
+  <key>Label</key><string>pt.spencer-morais.workerd</string>
   <key>WorkingDirectory</key><string>$FOG/workerd-config</string>
   <key>ProgramArguments</key>
   <array>
@@ -199,11 +199,11 @@ export TUNNEL_TOKEN="$(cat "$HOME/.config/stratamesh/tunnel.token")"
 exec "$(dirname "$0")/cloudflared" tunnel --no-autoupdate run
 EOS
 chmod 700 "$FOG/bin/run-tunnel.sh"
-cat > "$LAUNCH/pt.calhegasmorais.tunnel.plist" <<EOF
+cat > "$LAUNCH/pt.spencer-morais.tunnel.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>Label</key><string>pt.calhegasmorais.tunnel</string>
+  <key>Label</key><string>pt.spencer-morais.tunnel</string>
   <key>ProgramArguments</key>
   <array>
     <string>$FOG/bin/run-tunnel.sh</string>
@@ -218,7 +218,7 @@ EOF
 # Auto-update every 1800s. RunAtLoad true (first fire then every 1800s). Never tunnel/cloudflared.
 cp -f "$FOG/repo/deploy/mac-fog/fog-auto-update.sh" "$FOG/bin/fog-auto-update.sh"
 chmod 755 "$FOG/bin/fog-auto-update.sh"
-AU="pt.calhegasmorais.fog-auto-update"
+AU="pt.spencer-morais.fog-auto-update"
 cat > "$LAUNCH/${AU}.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -247,8 +247,8 @@ launchctl bootstrap "gui/$(id -u)" "$LAUNCH/${AU}.plist" 2>/dev/null \
   || launchctl load "$LAUNCH/${AU}.plist"
 
 launchctl unload "$LAUNCH/${AGENT}.plist" 2>/dev/null || true
-launchctl unload "$LAUNCH/pt.calhegasmorais.workerd.plist" 2>/dev/null || true
-launchctl unload "$LAUNCH/pt.calhegasmorais.tunnel.plist" 2>/dev/null || true
+launchctl unload "$LAUNCH/pt.spencer-morais.workerd.plist" 2>/dev/null || true
+launchctl unload "$LAUNCH/pt.spencer-morais.tunnel.plist" 2>/dev/null || true
 launchctl load "$LAUNCH/${AGENT}.plist"
 cp -f "$FOG/repo/deploy/mac-fog/fog-tui.py" "$FOG/bin/fog-tui.py"
 cp -f "$FOG/repo/deploy/mac-fog/fog-awake.sh" "$FOG/bin/fog-awake.sh"
@@ -284,7 +284,7 @@ launchctl bootstrap "gui/$(id -u)" "$LAUNCH/${AWAKE}.plist" 2>/dev/null \
   || launchctl load "$LAUNCH/${AWAKE}.plist"
 echo
 echo "This Mac’s loopback: workerd :8788 → fog :8787 (FOG_ORIGIN=macbook)."
-echo "Public fog.calhegasmorais.pt rides macbook-server. HOLD fog-lab tunnel plist."
+echo "Public node.spencer-morais.pt rides macbook-server. HOLD fog-lab tunnel plist."
 echo "Runtime UI: $FOG/bin/fog-tui.py  (q quit · s stop · b reboot · g pull+reboot · 15s)"
 echo "Stay-awake:  FogStayAwake.command  (caffeinate -ims + 2min wake kick)"
 bash "$FOG/repo/deploy/mac-fog/build-apps.sh" || echo "build-apps skipped (run on Mac)"

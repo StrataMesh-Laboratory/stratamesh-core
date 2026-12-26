@@ -7,7 +7,7 @@ import { clpStamp } from "@/lib/clp";
 export const MINT = "#mint";
 export const SINK = "#0";
 /** Fog holon id. The Node is not an entity and has no user/SCA account. */
-export const NODE_ACCT = "FOG-NODE-PT-CM-001";
+export const NODE_ACCT = "FOG-NODE-PT-SM-001";
 /** Fog wallet — what the Node produces (PoC) and spends (operation). Not an account. */
 export const NODE_WALLET = NODE_ACCT;
 

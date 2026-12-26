@@ -104,12 +104,12 @@ class PublicHysteresis(unittest.TestCase):
 class HopMap(unittest.TestCase):
     def test_hop_map_file(self):
         text = (Path(__file__).resolve().parent / "hop-map.yml").read_text()
-        self.assertIn("fog.calhegasmorais.pt", text)
-        self.assertIn("origin.calhegasmorais.pt", text)
-        self.assertIn("gossip.calhegasmorais.pt", text)
+        self.assertIn("node.spencer-morais.pt", text)
+        self.assertIn("origin.spencer-morais.pt", text)
+        self.assertIn("gossip.spencer-morais.pt", text)
         self.assertIn("http://127.0.0.1:8788", text)
-        self.assertIn("auth.calhegasmorais.pt", text)
-        self.assertIn("mw.calhegasmorais.pt", text)
+        self.assertIn("auth.spencer-morais.pt", text)
+        self.assertIn("mw.spencer-morais.pt", text)
         self.assertIn("http://127.0.0.1:8790", text)
         self.assertIn("SIGHUP", text)
         self.assertIn("reload: SIGHUP", text)

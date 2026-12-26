@@ -2,7 +2,7 @@
 
 CLI: Deno 2.9+. Not a Node rewrite. Auth stays Python `:8790`.
 
-Deno Deploy SaaS is blocked (`SIGNUP_UNAVAILABLE`). Workaround: local `Deno.serve` on `:8792` + Tailscale. CF Workers stay the public hop. Mutual fallback is `fallback.ts` (Deno first, then `calhegasmorais.pt` — never workers.dev).
+Deno Deploy SaaS is blocked (`SIGNUP_UNAVAILABLE`). Workaround: local `Deno.serve` on `:8792` + Tailscale. CF Workers stay the public hop. Mutual fallback is `fallback.ts` (Deno first, then `spencer-morais.pt` — never workers.dev).
 
 ```
 brew install deno

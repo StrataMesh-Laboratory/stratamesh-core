@@ -1,7 +1,7 @@
 # Hardening — operational (not only aspirational)
 
 ## 1. Independent validators + tip weight (live)
-- `NODE-VAL-PT-CM-002` / `003` validate and call `POST /peer-weight`
+- `NODE-VAL-PT-SM-002` / `003` validate and call `POST /peer-weight`
 - On **every DAG attach**, both peers receive tip weight on the new `vertex_id`
 - Evidence: attach response includes `peer_weights: [{peer_id, ok, weighted}]`
 
@@ -28,6 +28,6 @@
 curl -s https://stratamesh-dag.stratamesh.workers.dev/finality/test
 curl -s -X POST https://stratamesh-dag.stratamesh.workers.dev/attach \
   -H 'Content-Type: application/json' \
-  -d '{"payload":{"type":"x"},"node_id":"FOG-NODE-PT-CM-001"}'
+  -d '{"payload":{"type":"x"},"node_id":"FOG-NODE-PT-SM-001"}'
 curl -s https://stratamesh-dag.stratamesh.workers.dev/finality
 ```

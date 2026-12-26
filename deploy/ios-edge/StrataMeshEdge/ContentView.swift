@@ -122,13 +122,13 @@ struct ContentView: View {
         nodeId = id
         do {
             if challenge.isEmpty {
-                let ch = try await post("https://calhegasmorais.pt/api/auth/fog/bootstrap/challenge", ["node_id": id, "lang": "en"])
+                let ch = try await post("https://spencer-morais.pt/api/auth/fog/bootstrap/challenge", ["node_id": id, "lang": "en"])
                 guard (ch["success"] as? Bool) == true else { msg = "\(ch["error"] ?? "unknown node")"; return }
                 challenge = ch["challenge"] as? String ?? ""
                 masked = ch["operator_masked"] as? String ?? ""
                 msg = "Enter the code mailed to \(masked)."
             } else {
-                let vr = try await post("https://calhegasmorais.pt/api/auth/fog/bootstrap/verify", [
+                let vr = try await post("https://spencer-morais.pt/api/auth/fog/bootstrap/verify", [
                     "node_id": id, "challenge": challenge, "code": otp, "lang": "en"
                 ])
                 guard (vr["success"] as? Bool) == true, let tok = vr["bootstrap_token"] as? String else {
@@ -146,11 +146,11 @@ struct ContentView: View {
             let body: [String: Any] = [
                 "node_id": nodeId,
                 "continuity": "session",
-                "parent_fog": "FOG-NODE-PT-CM-001",
+                "parent_fog": "FOG-NODE-PT-SM-001",
                 "substrate": "ios-native",
                 "usage": ["C_mesh": r.C_mesh, "U": r.U, "why": r.why, "duty": r.duty, "foreground": true]
             ]
-            let res = try await post("https://api-edge.calhegasmorais.pt/v1/edge/heartbeat", body, token: token)
+            let res = try await post("https://api-edge.spencer-morais.pt/v1/edge/heartbeat", body, token: token)
             msg = (res["ok"] as? Bool) == true ? "heartbeat ok" : "\(res["error"] ?? "fail")"
         } catch { msg = error.localizedDescription }
     }

@@ -120,12 +120,12 @@ def test_mesh_member_true_on_equal_host_ids_is_illegal() -> None:
     fog = {
         "host_id": hid,
         "mesh_member": False,
-        "node_id": "FOG-NODE-PT-CM-001",
+        "node_id": "FOG-NODE-PT-SM-001",
     }
     edge = {
         "host_id": hid,
         "mesh_member": False,
-        "node_id": "EDGE-GROK-CMN-001",
+        "node_id": "EDGE-GROK-SMN-001",
     }
     assert_equal_host_ids_not_mesh(fog, edge)
     assert_true(

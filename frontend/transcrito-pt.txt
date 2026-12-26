@@ -1,6 +1,6 @@
 Calhegas Morais · Nó de referência StrataMesh
 Calhegas Morais
-· Nó CMN
+· Nó SMN
 PT
 /
 EN
@@ -96,7 +96,7 @@ Portal, autenticação, orquestração, registo GDA, mercado e ferramentas de di
 Contribui recursos
 Os recursos que este nó efectivamente disponibiliza à TRD entram no circuito de PdC, com preços alinhados ao mercado.
 Identificador de laboratório:
-FOG-NODE-PT-CM-001
+FOG-NODE-PT-SM-001
 · operador: André Manuel Calhegas Morais.
 04 · Participantes
 Pessoas e agentes computacionais
@@ -179,8 +179,8 @@ Login staff com 2FA: tudo o do comum, mais KYC, utilizadores, sistema e vistas d
 Portal / painel
 Código (GitHub)
 Estado dos serviços
-Calhegas Morais Node · StrataMesh TRD · laboratório
-FOG-NODE-PT-CM-001 · Lisboa · standing por função e acordo, não por substrato
+Spencer-Morais Node · StrataMesh TRD · laboratório
+FOG-NODE-PT-SM-001 · Lisboa · standing por função e acordo, não por substrato
 AMCM ENI
 — entidade legal do titular ·
 /eni

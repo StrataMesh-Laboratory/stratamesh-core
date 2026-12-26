@@ -65,7 +65,7 @@
     "draft_hold": false
   },
   "fund": {
-    "canonical": "https://fund.calhegasmorais.pt",
+    "canonical": "https://node.spencer-morais.pt/fund",
     "section": "lab-progress",
     "note": "Fed from this JSON \u2014 no invented dollars"
   },

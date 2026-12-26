@@ -13,7 +13,7 @@
  */
 
 const ACB_ROSTER = {
-  lead: { acb_id: "ACB-ORCH-CMN-001", name: "Orchestrator CMN", role: "lead" },
+  lead: { acb_id: "ACB-ORCH-SMN-001", name: "Orchestrator SMN", role: "lead" },
   agents: [
     { acb_id: "ACB-AIOPS-devops", id: "devops", role: "DevOps" },
     { acb_id: "ACB-AIOPS-security", id: "security", role: "Security" },
@@ -75,7 +75,7 @@ const AIOPS_VERSION = "1.10.5-destyle";
 const STRATAGROK = {
   name: "STRATAGROK",
   bot_id: "c02df87b-0431-46b7-abfc-6f65d751af8e",
-  mailbox: "grok@calhegasmorais.pt",
+  mailbox: "grok@spencer-morais.pt",
 };
 
 /** Standing lab backlog — executed hourly without a human prompt. */
@@ -183,9 +183,9 @@ const TEMPORAL_POLICY = {
   loses: ["comfort_of_abstract_universal_time"],
 };
 
-const NODE_CMN = {
-  node_id: "FOG-NODE-PT-CM-001",
-  name: "Calhegas Morais Node",
+const NODE_SMN = {
+  node_id: "FOG-NODE-PT-SM-001",
+  name: "Spencer-Morais Node",
   lat: 38.7169,
   lon: -9.1427,
   locality: "Lisboa, Portugal",
@@ -319,9 +319,9 @@ function seasonName(date) {
 /** Civil CLP address for a locality (foundational temporal label). */
 function clpAddress(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
   const age = lunarAge(now.getTime());
   const lunarWeek = Math.floor(age / (SYNODIC_MONTH / 4)) + 1;
   const lunarDay = Math.floor(age % (SYNODIC_MONTH / 4)) + 1;
@@ -341,13 +341,13 @@ function clpAddress(opts = {}) {
     phase: phase.phase,
     vector: phase.vector,
     iso: now.toISOString(),
-    node_id: opts.node_id || NODE_CMN.node_id,
+    node_id: opts.node_id || NODE_SMN.node_id,
   };
 }
 
-/** Full holonic placement for CMN lab (or override). */
+/** Full holonic placement for SMN lab (or override). */
 function holonicContext(overrides = {}) {
-  const n = { ...NODE_CMN, ...overrides };
+  const n = { ...NODE_SMN, ...overrides };
   const clp = clpAddress({
     lat: n.lat,
     lon: n.lon,
@@ -416,10 +416,10 @@ function fnv1aHex(str) {
 function ppcStamp(opts = {}) {
   const now = opts.date ? new Date(opts.date) : new Date();
   const ms = now.getTime();
-  const lat = opts.lat != null ? opts.lat : NODE_CMN.lat;
-  const lon = opts.lon != null ? opts.lon : NODE_CMN.lon;
-  const locality = opts.locality || NODE_CMN.locality;
-  const node_id = opts.node_id || NODE_CMN.node_id;
+  const lat = opts.lat != null ? opts.lat : NODE_SMN.lat;
+  const lon = opts.lon != null ? opts.lon : NODE_SMN.lon;
+  const locality = opts.locality || NODE_SMN.locality;
+  const node_id = opts.node_id || NODE_SMN.node_id;
   const clp = clpAddress({ date: now, lat, lon, locality, node_id });
   const matrix = ppcMatrix(ms);
   const phase = intraDayPhase(now, lat, lon);
@@ -971,7 +971,7 @@ function buildNextActions(reports, status, handoff) {
 }
 
 function orchCoordinate(proposals, cycle, pulse, extras) {
-  const orch = "ACB-ORCH-CMN-001";
+  const orch = "ACB-ORCH-SMN-001";
   const approved = [];
   const rejected = [];
   const deferred = [];
@@ -1114,7 +1114,7 @@ function orchCoordinate(proposals, cycle, pulse, extras) {
 }
 
 async function escalateStratagrok(env, work, cycle) {
-  const subject = "ESCALADE · ORCH-SILENCE · FOG-NODE-PT-CM-001";
+  const subject = "ESCALADE · ORCH-SILENCE · FOG-NODE-PT-SM-001";
   const text = [
     "STRATAGROK " + STRATAGROK.bot_id,
     "Mailbox: " + STRATAGROK.mailbox,
@@ -1173,7 +1173,7 @@ async function escalateStratagrok(env, work, cycle) {
 
 async function verifyPulse() {
   try {
-    const r = await fetch("https://status.calhegasmorais.pt/", {
+    const r = await fetch("https://status.spencer-morais.pt/", {
       headers: { Accept: "application/json", "User-Agent": "aiops-verify" },
     });
     const j = await r.json().catch(() => null);
@@ -1278,7 +1278,7 @@ async function executeAutonomousSlice(env, cycle) {
             (pick.success_check || "n/a") +
             "\nCycle: " +
             ((cycle && cycle.cycle_id) || "") +
-            "\nNode: FOG-NODE-PT-CM-001 · lab / pre-testnet\n",
+            "\nNode: FOG-NODE-PT-SM-001 · lab / pre-testnet\n",
           labels: ["aiops", "lab", "autonomous"],
         };
         const r = await fetch(
@@ -1440,7 +1440,7 @@ async function orchestratorChat(message, env) {
   const cycle = await runTeamCycleBudgeted(env);
   const handoff = cycle.handoff || (await loadHandoff(env));
   const ctx = {
-    node: "FOG-NODE-PT-CM-001",
+    node: "FOG-NODE-PT-SM-001",
     operator: "André Manuel Calhegas Morais",
     lab: true,
     cycle_ok: cycle.ok,
@@ -1570,8 +1570,8 @@ code { color:var(--fg); }
 <ul>
 <li><a href="/health">/health</a> JSON</li>
 <li><a href="/status">/status</a> JSON</li>
-<li><a href="https://fog.calhegasmorais.pt/health">Fog /health</a></li>
-<li><a href="https://gossip.calhegasmorais.pt/health">Gossip /health</a></li>
+<li><a href="https://node.spencer-morais.pt/health">Fog /health</a></li>
+<li><a href="https://gossip.spencer-morais.pt/health">Gossip /health</a></li>
 <li><a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.5.1-lab">tag v0.5.1-lab</a></li>
 </ul>
 </main>
@@ -1652,7 +1652,7 @@ async function handleFetch(request, env, ctx) {
           f_max: 0,
           lab: true,
           pre_release: true,
-          host: "aiops.calhegasmorais.pt",
+          host: "aiops.spencer-morais.pt",
           acb_roster: ACB_ROSTER,
           team: TEAM.map((a) => a.id),
           mode: "continuous-development",
@@ -1682,12 +1682,12 @@ async function handleFetch(request, env, ctx) {
         team: TEAM,
         standing: "substrate-neutral",
         source: "whitepaper + Orchestrator mandate",
-        academy: "https://academy.calhegasmorais.pt/v1/syllabus",
+        academy: "https://academy.spencer-morais.pt/v1/syllabus",
         formations: TEAM.map((a) => ({
           id: a.id,
-          syllabus: "https://academy.calhegasmorais.pt/v1/syllabus?role=" + a.id,
+          syllabus: "https://academy.spencer-morais.pt/v1/syllabus?role=" + a.id,
         })),
-        orchestrator: "https://academy.calhegasmorais.pt/v1/syllabus?role=orchestrator",
+        orchestrator: "https://academy.spencer-morais.pt/v1/syllabus?role=orchestrator",
       });
     }
 

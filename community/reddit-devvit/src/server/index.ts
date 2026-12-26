@@ -13,8 +13,8 @@ const LAB_LINKS = [
   'GitHub org: https://github.com/StrataMesh-Laboratory',
   'Why your expertise matters: https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/WHY-YOUR-EXPERTISE-MATTERS.md',
   'Discussion: https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions/4',
-  'Impact Fund: https://fund.calhegasmorais.pt/challenges',
-  'Site: https://calhegasmorais.pt/',
+  'Impact Fund: https://node.spencer-morais.pt/fund/challenges',
+  'Site: https://spencer-morais.pt/',
 ].join('\n');
 
 async function mirrorDiscord(webhook: string | undefined, content: string) {
@@ -75,7 +75,7 @@ Devvit.addSchedulerJob({
     const body =
       `**StrataMesh Laboratory — weekly lab pulse (automated)**\n\n` +
       `Status: pre-testnet laboratory · not mainnet.\n` +
-      `Reference node: FOG-NODE-PT-CM-001 · operator AMCM ENI.\n\n` +
+      `Reference node: FOG-NODE-PT-SM-001 · operator AMCM ENI.\n\n` +
       `${LAB_LINKS}\n\n` +
       `_Posted by stratamesh-lab Devvit app · mods can unsticky/remove._`;
 

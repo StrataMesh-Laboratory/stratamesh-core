@@ -27,7 +27,7 @@ async function mailSend(req: Request): Promise<Response> {
   const subject = String(body.subject || body.assunto || "");
   if (!subject) return json({ ok: false, error: "subject_required" }, 400);
   const payload: Record<string, unknown> = {
-    from: body.from || "noreply@eni.calhegasmorais.pt",
+    from: body.from || "noreply@eni.spencer-morais.pt",
     to: toList,
     subject: subject.slice(0, 500),
     text: String(body.text || body.body || body.message || ""),
@@ -64,7 +64,7 @@ function json(data: unknown, status = 200) {
 
 const FOG_MW = (Deno.env.get("FOG_MW") || "http://127.0.0.1:8790").replace(/\/+$/, "");
 const OBJECT_STORE = (Deno.env.get("HOME") || "") + "/.config/stratamesh/objects.jsonl";
-const DEFAULT_CREATOR = "FOG-NODE-PT-CM-001";
+const DEFAULT_CREATOR = "FOG-NODE-PT-SM-001";
 
 async function sha256Hex(s: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -175,7 +175,7 @@ Deno.serve({ hostname: "0.0.0.0", port: 8792 }, async (req) => {
     let origin: Record<string, unknown> = { forwarded: false };
     if (req.method === "POST") {
       try {
-        const r = await fetch("https://calhegasmorais.pt/api/orchestrator/chat", {
+        const r = await fetch("https://spencer-morais.pt/api/orchestrator/chat", {
           method: "POST",
           headers: { "content-type": "application/json", accept: "application/json", "user-agent": "fog-mw-deno/orch" },
           body: JSON.stringify(body),
@@ -308,8 +308,8 @@ Deno.serve({ hostname: "0.0.0.0", port: 8792 }, async (req) => {
       ok: true,
       hop: "deno",
       head: HEAD,
-      pages: "calhegasmorais.pt",
-      auth: "mw.calhegasmorais.pt",
+      pages: "spencer-morais.pt",
+      auth: "mw.spencer-morais.pt",
     });
   }
   if (path === "/api/mesh" || path === "/mesh") {

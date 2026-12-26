@@ -5,22 +5,22 @@
   "teachers_note": "Desk external_assistants draft/score \u2014 never enrolled as students",
   "not_students": [
     {
-      "id": "grok@calhegasmorais.pt",
+      "id": "grok@spencer-morais.pt",
       "role": "external_assistant",
       "reason": "Fog/EDGE desk means \u2014 not an SCA, not a student, no academy vote"
     },
     {
-      "id": "hermes@fog.calhegasmorais.pt",
+      "id": "hermes@node.spencer-morais.pt",
       "role": "external_agent",
       "reason": "FOG Agent on the automation desk (Hermes Agent + local Ollama) \u2014 not an SCA, not a student, no academy vote; may teach/drill SCAs as desk tooling"
     },
     {
-      "id": "opencode@fog.calhegasmorais.pt",
+      "id": "opencode@node.spencer-morais.pt",
       "role": "external_agent",
       "reason": "FOG Agent on the automation desk (OpenCode + local Ollama) \u2014 not an SCA, not a student, no academy vote; code/build desk tooling"
     },
     {
-      "id": "openclaw@fog.calhegasmorais.pt",
+      "id": "openclaw@node.spencer-morais.pt",
       "role": "external_agent",
       "reason": "FOG Agent on the automation desk (OpenClaw + local Ollama) \u2014 not an SCA, not a student, no academy vote; claw/automation desk tooling"
     }
@@ -44,12 +44,12 @@
     {
       "id": "fog-assistant",
       "role": "external_assistant",
-      "label": "CMN FOG ASSISTANT"
+      "label": "SMN FOG ASSISTANT"
     },
     {
       "id": "edge-assistant",
       "role": "external_assistant",
-      "label": "CMN EDGE ASSISTANT"
+      "label": "SMN EDGE ASSISTANT"
     },
     {
       "id": "stratagrok",
@@ -59,8 +59,8 @@
   ],
   "students": [
     {
-      "acb_id": "ACB-ORCH-CMN-001",
-      "sca_id": "SCA-ORCH-CMN-001",
+      "acb_id": "ACB-ORCH-SMN-001",
+      "sca_id": "SCA-ORCH-SMN-001",
       "name": "Vespera",
       "role": "orchestrator",
       "labour": "orchestration",

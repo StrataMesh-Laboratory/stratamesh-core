@@ -2,7 +2,7 @@
 
 **Lab only.** Closest perpetual substitute for Oracle Always Free as a **distinct** Fog kernel host.
 
-**Operator identity:** `automation.desk@calhegasmorais.pt` (general desk cloud auth — **not** `grok@`). See [`docs/DESK-AUTH-MIGRATION.md`](../../docs/DESK-AUTH-MIGRATION.md).
+**Operator identity:** `automation.desk@spencer-morais.pt` (general desk cloud auth — **not** `grok@`). See [`docs/DESK-AUTH-MIGRATION.md`](../../docs/DESK-AUTH-MIGRATION.md).
 
 Canonical shortlist: [`docs/ORACLE-OSS-ALTS.md`](../../docs/ORACLE-OSS-ALTS.md) · prove: [`docs/FOG-PEER-PROVE.md`](../../docs/FOG-PEER-PROVE.md)
 
@@ -21,11 +21,11 @@ Canonical shortlist: [`docs/ORACLE-OSS-ALTS.md`](../../docs/ORACLE-OSS-ALTS.md) 
 
 ## Order of operations
 
-1. Create GCP project + billing with **operator identity `automation.desk@calhegasmorais.pt`** (André: 2FA/captcha only — never `grok@` for general desk cloud).
+1. Create GCP project + billing with **operator identity `automation.desk@spencer-morais.pt`** (André: 2FA/captcha only — never `grok@` for general desk cloud).
 2. Run `gcloud-create-example.sh` flags manually (edit project/zone).
 3. SSH via `gcloud compute ssh` (IAP) or Tailscale once joined.
 4. `bootstrap.sh` then install `stratamesh-fog.service`.
-5. Install Tailscale; optional cloudflared named tunnel for `fog-gcp.` hostname (do **not** steal `fog.calhegasmorais.pt` from Mac).
+5. Install Tailscale; optional cloudflared named tunnel for `fog-gcp.` hostname (do **not** steal `node.spencer-morais.pt` from Mac).
 6. Prove per `docs/FOG-PEER-PROVE.md`.
 
 ## Hardening
@@ -40,7 +40,7 @@ Canonical shortlist: [`docs/ORACLE-OSS-ALTS.md`](../../docs/ORACLE-OSS-ALTS.md) 
 While Tailscale host `mbpv` / `hermes-desk` is asleep or unreachable:
 
 - **Do not** expect `gcloud` on the Mac desk path — signup card-verify / 2FA and local `gcloud` auth live on that machine.
-- Box / CF / `gh` work continues; this pack still targets operator identity **`automation.desk@calhegasmorais.pt`**.
+- Box / CF / `gh` work continues; this pack still targets operator identity **`automation.desk@spencer-morais.pt`**.
 - Finish e2-micro create + IAP/Tailscale join on wake (or André browser verify). `oracle_live` stays **false** until the peer is INV/TX-proven.
 - See [`docs/FOG-MAC-OFFLINE.md`](../../docs/FOG-MAC-OFFLINE.md).
 

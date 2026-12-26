@@ -21,7 +21,7 @@ export async function fetchNodeStatus(): Promise<NodeStatus> {
     const d = (await r.json()) as Record<string, unknown>;
     return {
       ok: true,
-      node_id: String(d.node_id ?? "FOG-NODE-PT-CM-001"),
+      node_id: String(d.node_id ?? "FOG-NODE-PT-SM-001"),
       version: String(d.version ?? ""),
       status: String(d.status ?? "operational"),
       timestamp: String(d.timestamp ?? ""),

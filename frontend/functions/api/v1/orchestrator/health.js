@@ -9,9 +9,9 @@ export async function onRequestGet() {
   return new Response(JSON.stringify({
     status: 'ok',
     service: 'stratamesh-orchestrator',
-    origin: 'calhegasmorais.pt',
+    origin: 'spencer-morais.pt',
     version: 'origin-orch-chat-1.0.0',
-    node_id: 'FOG-NODE-PT-CM-001',
+    node_id: 'FOG-NODE-PT-SM-001',
     pulse_id: pulseId(),
     lab: true,
     endpoints: ['POST /api/orchestrator/chat', 'GET /api/v1/orchestrator/health'],

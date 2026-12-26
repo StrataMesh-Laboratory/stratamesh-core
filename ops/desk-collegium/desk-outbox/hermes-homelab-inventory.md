@@ -11,7 +11,7 @@
 | Hardware | **MacBookPro15,2** |
 | RAM | **8 GB** |
 | CPU | **Intel** |
-| Fog node | `FOG-NODE-PT-CM-001` |
+| Fog node | `FOG-NODE-PT-SM-001` |
 | Role | Primary continuous Fog (ladder #1) |
 
 This host is the lab Fog. It is **not** the second host.
@@ -27,10 +27,10 @@ Mac + `:8887` **≠ M-II**. See `docs/FOG-PEER-PROVE.md`.
 
 ## Also not M-II
 
-- workerd `n=2` / EDGE-GROK-CMN-001 on the same story
+- workerd `n=2` / EDGE-GROK-SMN-001 on the same story
 - MariaDB `fog_cmn` offload
 - workers.dev
 
 ## Hold
 
-`proj-m2-twohost` stays `hold_until=distinct_second_host` until a peer `NODE_ID` ≠ `FOG-NODE-PT-CM-001` answers `/health` on its own data dir (Tailscale or named tunnel).
+`proj-m2-twohost` stays `hold_until=distinct_second_host` until a peer `NODE_ID` ≠ `FOG-NODE-PT-SM-001` answers `/health` on its own data dir (Tailscale or named tunnel).

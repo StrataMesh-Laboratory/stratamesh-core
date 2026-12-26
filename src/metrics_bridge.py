@@ -75,7 +75,7 @@ def _honest_spa(spa_summary: Optional[Dict[str, Any]]) -> Dict[str, Any]:
 
 def build_status_payload(
     *,
-    node_id: str = "FOG-NODE-PT-CM-001",
+    node_id: str = "FOG-NODE-PT-SM-001",
     dag_stats: Optional[Dict[str, Any]] = None,
     spa_summary: Optional[Dict[str, Any]] = None,
     subsistence: Optional[Dict[str, Any]] = None,
@@ -106,8 +106,8 @@ def build_status_payload(
         },
         "links": {
             "repo": "https://github.com/StrataMesh-Laboratory/stratamesh-core",
-            "status_worker": "https://status.calhegasmorais.pt/status",
-            "portal": "https://calhegasmorais.pt/dashboard",
+            "status_worker": "https://status.spencer-morais.pt/status",
+            "portal": "https://spencer-morais.pt/dashboard",
         },
         "progress": {
             "phase0": "complete",
@@ -148,12 +148,12 @@ def demo():
     dag = DAG()
     dag.bootstrap()
     reg = SPARegistry(dag)
-    reg.register("FOG-NODE-PT-CM-001", ["fog"])
+    reg.register("FOG-NODE-PT-SM-001", ["fog"])
     rt = SubsistenceRuntime()
-    rt.register("FOG-NODE-PT-CM-001", reserve=10.0)
-    rt.consume("FOG-NODE-PT-CM-001", compute=1.0)
-    rt.earn("FOG-NODE-PT-CM-001", compute=2.0)
-    settle = rt.tick(["FOG-NODE-PT-CM-001"])[0]
+    rt.register("FOG-NODE-PT-SM-001", reserve=10.0)
+    rt.consume("FOG-NODE-PT-SM-001", compute=1.0)
+    rt.earn("FOG-NODE-PT-SM-001", compute=2.0)
+    settle = rt.tick(["FOG-NODE-PT-SM-001"])[0]
 
     payload = build_status_payload(
         dag_stats=dag.stats(),

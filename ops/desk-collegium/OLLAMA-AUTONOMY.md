@@ -13,13 +13,13 @@ STRATAGROK ranks; specialists execute. André gates stay André.
 
 ## Public hop (AskWatch / off-LAN)
 
-`https://ollama.calhegasmorais.pt` is a **bearer proxy** onto Mac `:11434`.
+`https://ollama.spencer-morais.pt` is a **bearer proxy** onto Mac `:11434`.
 Unauthenticated GET returns `401 {"error":"unauthorized"}` — that is live, not WAF 403.
 
 | Who | URL | Auth |
 |---|---|---|
 | Hermes / OpenClaw / OpenCode on the Mac | `http://127.0.0.1:11434` | none |
-| AskWatch (5G) | `https://ollama.calhegasmorais.pt/v1` | `Authorization: Bearer <vault>` |
+| AskWatch (5G) | `https://ollama.spencer-morais.pt/v1` | `Authorization: Bearer <vault>` |
 | Cloudflare Access field | off | the 401 is the proxy, not Access |
 
 Vault the bearer next to Groq/Cerebras. Never git, never Pages, never Discourse.

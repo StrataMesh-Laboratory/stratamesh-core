@@ -22,7 +22,7 @@ function j(d, s = 200) {
   });
 }
 
-const AUTH_ME_PUBLIC = "https://calhegasmorais.pt/api/auth/me";
+const AUTH_ME_PUBLIC = "https://spencer-morais.pt/api/auth/me";
 
 function bearerToken(request) {
   const h = request.headers.get("Authorization") || "";

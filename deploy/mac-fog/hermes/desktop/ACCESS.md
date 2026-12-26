@@ -1,4 +1,4 @@
-# ACCESS — FOG-CMN-DESK directed map (Hermes / OpenCode / OpenClaw)
+# ACCESS — FOG-SMN-DESK directed map (Hermes / OpenCode / OpenClaw)
 
 **Read this as mandate.** Tools live **inside this workspace** under `bin/` — do not wait for STRATAGROK PATH.
 
@@ -19,7 +19,7 @@ From project cwd:
 ./bin/desk-mail send PATH|draft
 ```
 
-Address: `automation.desk@calhegasmorais.pt` · Maildir: `~/mail/automation.desk`  
+Address: `automation.desk@spencer-morais.pt` · Maildir: `~/mail/automation.desk`  
 Vault paths only: `~/.config/stratagrok/automation.desk.{imap,smtp,token}`  
 **grok@ is private** (Bot/Fog/EDGE) — never open to Hermes/OpenCode/OpenClaw.  
 Details: [MAIL.md](./MAIL.md)

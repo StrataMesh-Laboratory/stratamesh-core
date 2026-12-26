@@ -42,10 +42,10 @@ def _short(agent: str) -> str:
     a = (agent or "").strip().lower()
     aliases = {
         "grok": "stratagrok",
-        "grok@calhegasmorais.pt": "stratagrok",
-        "hermes@fog.calhegasmorais.pt": "hermes",
-        "opencode@fog.calhegasmorais.pt": "opencode",
-        "openclaw@fog.calhegasmorais.pt": "openclaw",
+        "grok@spencer-morais.pt": "stratagrok",
+        "hermes@node.spencer-morais.pt": "hermes",
+        "opencode@node.spencer-morais.pt": "opencode",
+        "openclaw@node.spencer-morais.pt": "openclaw",
         "cmn-fog-assistant": "fog-assistant",
         "cmn-edge-assistant": "edge-assistant",
         "fog": "fog-assistant",

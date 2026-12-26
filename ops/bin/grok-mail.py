@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local grok@ desk client — IMAP/SMTP to the hosting box. Not CF. Not Gmail connectors.
 Vault ~/.config/stratamesh/:
-  mail.user   default grok@calhegasmorais.pt
+  mail.user   default grok@spencer-morais.pt
   mail.pass
   mail.host   default 94.126.169.39
 Never prints the password.
@@ -12,7 +12,7 @@ from email.message import EmailMessage
 from pathlib import Path
 
 VAULT = Path.home() / ".config" / "stratamesh"
-USER_DEFAULT = "grok@calhegasmorais.pt"
+USER_DEFAULT = "grok@spencer-morais.pt"
 HOST_DEFAULT = "94.126.169.39"
 
 def read(name, default=""):

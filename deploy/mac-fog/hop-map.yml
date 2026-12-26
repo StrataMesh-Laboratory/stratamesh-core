@@ -9,15 +9,15 @@
 # auth. mw.             → python mw        http://127.0.0.1:8790
 #
 ingress:
-  - hostname: fog.calhegasmorais.pt
+  - hostname: node.spencer-morais.pt
     service: http://127.0.0.1:8788
-  - hostname: origin.calhegasmorais.pt
+  - hostname: origin.spencer-morais.pt
     service: http://127.0.0.1:8788
-  - hostname: gossip.calhegasmorais.pt
+  - hostname: gossip.spencer-morais.pt
     service: http://127.0.0.1:8788
-  - hostname: auth.calhegasmorais.pt
+  - hostname: auth.spencer-morais.pt
     service: http://127.0.0.1:8790
-  - hostname: mw.calhegasmorais.pt
+  - hostname: mw.spencer-morais.pt
     service: http://127.0.0.1:8790
 reload: SIGHUP
 forbid:

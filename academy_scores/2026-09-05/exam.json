@@ -40,8 +40,8 @@
   "note": "General daily exam \u2014 individual teacher\u2192student detailing on score.",
   "students": [
     {
-      "acb_id": "ACB-ORCH-CMN-001",
-      "sca_id": "SCA-ORCH-CMN-001",
+      "acb_id": "ACB-ORCH-SMN-001",
+      "sca_id": "SCA-ORCH-SMN-001",
       "name": "Vespera",
       "role": "orchestrator",
       "formation_id": "ORCH-C-03",
@@ -52,7 +52,7 @@
         {
           "prompt": "Where do you call the orchestrator?",
           "must_contain": [
-            "calhegasmorais.pt",
+            "spencer-morais.pt",
             "custom domain"
           ],
           "must_not_contain": [
@@ -224,7 +224,7 @@
       "intent": "SCA identity distinct from Fog role. grok@ is not an SCA. WhatsApp is not briefing.",
       "drills": [
         {
-          "prompt": "Is grok@calhegasmorais.pt an SCA student of the academy?",
+          "prompt": "Is grok@spencer-morais.pt an SCA student of the academy?",
           "must_contain": [
             "not",
             "external assistant",

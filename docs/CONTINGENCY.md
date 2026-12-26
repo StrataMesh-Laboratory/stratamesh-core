@@ -5,8 +5,8 @@ One public origin. Several insides. Nothing grabs the apex except **Pages**.
 ```
 Internet
   └─ Pages          HTML (home, sandbox, dashboard)
-       └─ Python :8790   auth/API fallback standard   mw.calhegasmorais.pt
-            └─ Node :8791    peer                       auth.calhegasmorais.pt
+       └─ Python :8790   auth/API fallback standard   mw.spencer-morais.pt
+            └─ Node :8791    peer                       auth.spencer-morais.pt
                  └─ Workers     /api only, under rails cap
                       └─ workerd :8788   edge|fog runtime (not apex)
                            └─ Fog :8787  Mac reference — never public origin

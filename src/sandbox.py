@@ -71,7 +71,7 @@ class UGCSandbox:
 
 def demo():
     s = UGCSandbox()
-    it = s.create("FOG-NODE-PT-CM-001", "bafy-ugc-1", "Draft world tile")
+    it = s.create("FOG-NODE-PT-SM-001", "bafy-ugc-1", "Draft world tile")
     s.publish(it.item_id, nft_asset_id="nft_demo")
     print(s.summary())
     print("sandbox demo OK")

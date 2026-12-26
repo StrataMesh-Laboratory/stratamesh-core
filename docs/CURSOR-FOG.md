@@ -1,6 +1,6 @@
 # Cursor × STRATAGROK (Free)
 
-Identity: Cursor @amcmorais · desk STRATAGROK · grok@calhegasmorais.pt.
+Identity: Cursor @amcmorais · desk STRATAGROK · grok@spencer-morais.pt.
 Token page: https://cursor.com/dashboard/api
 Vault: ~/.config/stratamesh/cursor.api (Mac when home).
 

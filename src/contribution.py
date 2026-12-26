@@ -63,8 +63,8 @@ class ContributionLedger:
 
 def demo():
     led = ContributionLedger()
-    led.record("FOG-NODE-PT-CM-001", "validation", units=10, weight=1.0)
-    led.record("FOG-NODE-PT-CM-001", "pin", units=3, weight=1.2, cid="bafy-x")
+    led.record("FOG-NODE-PT-SM-001", "validation", units=10, weight=1.0)
+    led.record("FOG-NODE-PT-SM-001", "pin", units=3, weight=1.2, cid="bafy-x")
     led.record("EDGE-01", "gossip", units=5, weight=0.8)
     print(led.summary())
     print("PoC demo OK")

@@ -144,7 +144,7 @@ def demo():
     rt = SubsistenceRuntime()
     poc = ContributionLedger()
     reg = ACBRegistry(rt, poc)
-    a = reg.register("FOG-NODE-PT-CM-001", "Analyst-1", ["analysis", "compute"], reserve=2.0)
+    a = reg.register("FOG-NODE-PT-SM-001", "Analyst-1", ["analysis", "compute"], reserve=2.0)
     print(reg.heartbeat(a.acb_id, consume=1.0, earn=0.2))
     print(reg.heartbeat(a.acb_id, consume=3.0, earn=0.1))
     print(reg.summary())

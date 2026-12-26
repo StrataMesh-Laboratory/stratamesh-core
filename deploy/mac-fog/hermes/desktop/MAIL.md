@@ -1,7 +1,7 @@
-# automation.desk@ — ./bin/desk-mail CLI (FOG-CMN-DESK)
+# automation.desk@ — ./bin/desk-mail CLI (FOG-SMN-DESK)
 
 Shared collegium mailbox for **Hermes / OpenCode / OpenClaw** (and STRATAGROK on Mac).  
-Address: `automation.desk@calhegasmorais.pt`  
+Address: `automation.desk@spencer-morais.pt`  
 Maildir: `~/mail/automation.desk`  
 Vault paths only: `~/.config/stratagrok/automation.desk.{imap,smtp,token}`
 

@@ -5,7 +5,7 @@
 
 **Goal:** Run StrataMesh Fog node 24/7 at **€0** (subject to Oracle Free eligibility), expose it safely via **Cloudflare Tunnel** (no open inbound ports), keep public site/status on **Cloudflare Workers**.
 
-**Operator:** André Manuel Calhegas Morais · FOG-NODE-PT-CM-001
+**Operator:** André Manuel Calhegas Morais · FOG-NODE-PT-SM-001
 
 ---
 
@@ -16,7 +16,7 @@
                            │
            ┌───────────────┼───────────────┐
            ▼               ▼               ▼
-   calhegasmorais.pt   status Worker    (optional)
+   spencer-morais.pt   status Worker    (optional)
    Workers + D1        stratamesh-status  fog.<domain>
            │               │               │
            │               │    Cloudflare Tunnel
@@ -100,7 +100,7 @@ chmod +x cloudflared && sudo mv cloudflared /usr/local/bin/
 ```bash
 cloudflared tunnel login
 cloudflared tunnel create stratamesh-fog
-cloudflared tunnel route dns stratamesh-fog fog.calhegasmorais.pt   # or chosen hostname
+cloudflared tunnel route dns stratamesh-fog node.spencer-morais.pt   # or chosen hostname
 ```
 
 ### Config `/etc/cloudflared/config.yml`
@@ -109,7 +109,7 @@ tunnel: <TUNNEL_ID>
 credentials-file: /etc/cloudflared/<TUNNEL_ID>.json
 
 ingress:
-  - hostname: fog.calhegasmorais.pt
+  - hostname: node.spencer-morais.pt
     service: http://127.0.0.1:8787
   - service: http_status:404
 ```
@@ -120,7 +120,7 @@ sudo cloudflared service install
 sudo systemctl enable --now cloudflared
 ```
 
-DNS for `fog.calhegasmorais.pt` is managed by Cloudflare when using `tunnel route dns` (CNAME to tunnel).
+DNS for `node.spencer-morais.pt` is managed by Cloudflare when using `tunnel route dns` (CNAME to tunnel).
 
 ---
 
@@ -153,7 +153,7 @@ Point tunnel at `8788` if you enable Caddy.
 ```bash
 # /etc/systemd/system/stratamesh-fog.service  (see deploy/oracle-free/)
 # Environment:
-#   NODE_ID=FOG-NODE-PT-CM-001
+#   NODE_ID=FOG-NODE-PT-SM-001
 #   PORT=8787
 #   DB=/var/lib/stratamesh/fog.db
 #   IPFS_API_URL=http://127.0.0.1:5001   # if Kubo
@@ -166,7 +166,7 @@ Point tunnel at `8788` if you enable Caddy.
 Health:
 ```bash
 curl -s http://127.0.0.1:8787/health
-curl -s https://fog.calhegasmorais.pt/health    # via tunnel
+curl -s https://node.spencer-morais.pt/health    # via tunnel
 curl -s https://stratamesh-status.stratamesh.workers.dev/status
 ```
 
@@ -193,7 +193,7 @@ curl -s https://stratamesh-status.stratamesh.workers.dev/status
 
 ## 7. What stays on Cloudflare (unchanged)
 
-- `calhegasmorais.pt` landing / portal (Workers + D1)  
+- `spencer-morais.pt` landing / portal (Workers + D1)  
 - `stratamesh-status` JSON + `/live`  
 - WAF / DNS  
 
@@ -216,7 +216,7 @@ The Oracle VM is **only** the Fog runtime + tunnel endpoint + optional IPFS.
 
 1. Oracle VM + SSH hardened  
 2. Clone repo, systemd fog + publish  
-3. cloudflared tunnel → `fog.calhegasmorais.pt`  
+3. cloudflared tunnel → `node.spencer-morais.pt`  
 4. Optional Kubo + `IPFS_API_URL`  
 5. Verify `/health` via tunnel + status Worker ingest  
 

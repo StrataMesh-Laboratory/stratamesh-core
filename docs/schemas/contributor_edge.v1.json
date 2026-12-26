@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://calhegasmorais.pt/schemas/contributor_edge.v1.json",
+  "$id": "https://spencer-morais.pt/schemas/contributor_edge.v1.json",
   "title": "stratamesh.contributor_edge.v1",
   "type": "object",
   "required": [
@@ -25,7 +25,7 @@
       "const": true
     },
     "linked_fog": {
-      "const": "FOG-NODE-PT-CM-001"
+      "const": "FOG-NODE-PT-SM-001"
     },
     "substrate": {
       "type": "string"

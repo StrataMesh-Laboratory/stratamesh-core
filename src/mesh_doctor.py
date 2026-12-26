@@ -15,7 +15,7 @@ def run() -> dict:
     from node_persistent import PersistentFogNode
 
     db = tempfile.mktemp(suffix=".db")
-    n = PersistentFogNode(node_id="FOG-NODE-PT-CM-001", db_path=db)
+    n = PersistentFogNode(node_id="FOG-NODE-PT-SM-001", db_path=db)
     report = {"steps": []}
 
     def step(name, result):

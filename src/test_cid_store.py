@@ -41,7 +41,7 @@ class TestCidStore(unittest.TestCase):
     def test_compose_cid_only_no_nft(self):
         r = ObjectRegistry(db_path=self.db)
         o = r.compose(
-            owner="FOG-NODE-PT-CM-001",
+            owner="FOG-NODE-PT-SM-001",
             parts={"mesh": "c1-bytes"},
             cid_only=True,
             mint=False,

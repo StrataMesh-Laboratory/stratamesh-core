@@ -16,11 +16,11 @@
  */
 const VERSION = "2.2.1-aiops-bind";
 const OWNER_EMAIL = "amcmorais@icloud.com";
-const BRIEFING_CC = ["grok@calhegasmorais.pt"];
+const BRIEFING_CC = ["grok@spencer-morais.pt"];
 const STRATAGROK = {
   name: "STRATAGROK",
   bot_id: "c02df87b-0431-46b7-abfc-6f65d751af8e",
-  mailbox: "grok@calhegasmorais.pt",
+  mailbox: "grok@spencer-morais.pt",
 };
 const OWNER_WA = "447404796458";
 const LISBON_TZ = "Europe/Lisbon";
@@ -301,7 +301,7 @@ function healthLine(snap, statusJson) {
   const s = statusJson || {};
   const loc = (s.location && (s.location.locality_pt || s.location.label)) || "Lisboa";
   return (
-    (s.node_id || "FOG-NODE-PT-CM-001") +
+    (s.node_id || "FOG-NODE-PT-SM-001") +
     " · " +
     (snap.version || "?") +
     " · " +
@@ -316,12 +316,12 @@ function healthLine(snap, statusJson) {
 async function probeMesh(env) {
   const [aiopsBound, aiopsPub, edge, apiEdge, gossip, git, fog] = await Promise.all([
     fetchBound(env, "AIOPS", "/"),
-    fetchJson("https://aiops.calhegasmorais.pt/", 6000),
-    fetchJson("https://edge.calhegasmorais.pt/health", 4000),
-    fetchJson("https://api-edge.calhegasmorais.pt/health", 4000),
-    fetchJson("https://calhegasmorais.pt/api/v1/gossip/peers", 4000),
+    fetchJson("https://aiops.spencer-morais.pt/", 6000),
+    fetchJson("https://edge.spencer-morais.pt/health", 4000),
+    fetchJson("https://api-edge.spencer-morais.pt/health", 4000),
+    fetchJson("https://spencer-morais.pt/api/v1/gossip/peers", 4000),
     fetchJson("https://api.github.com/repos/StrataMesh-Laboratory/stratamesh-core/commits?per_page=4", 5000),
-    fetchJson("https://fog.calhegasmorais.pt/health", 4000),
+    fetchJson("https://node.spencer-morais.pt/health", 4000),
   ]);
   let aiops = (aiopsBound.ok && aiopsBound.json) ? aiopsBound : aiopsPub;
   // Always run GET /cycle via service binding: public aiops host is INC-1027 HOLD pages,
@@ -357,7 +357,7 @@ async function probeMesh(env) {
   }
   const tasks = [];
   if (spa_missing) tasks.push({ id: "SG-SPA", text: "Expor métricas SPA no pulse AIOps e no status público." });
-  if (dag_na) tasks.push({ id: "SG-DAG", text: "Publicar contagem DAG txs no status.calhegasmorais.pt usado pelo AIOps." });
+  if (dag_na) tasks.push({ id: "SG-DAG", text: "Publicar contagem DAG txs no status.spencer-morais.pt usado pelo AIOps." });
   tasks.push({ id: "SG-DELTA", text: "Persistir evidência de trabalho do ciclo (não só health) para o briefing das 11h." });
   tasks.push({ id: "SG-REDDIT", text: "Quando r/StrataMesh_DLT estiver público, republicar canais oficiais; senão acompanhar redditrequest." });
   return {
@@ -388,15 +388,15 @@ async function composeBriefing(env, mode) {
   const [statusRes, agoraRes, pocRes, intel, last, mesh] = await Promise.all([
     fetchBound(env, "STATUS", "/summary").then(async (r) => {
       if (r.ok && r.json) return r;
-      return fetchJson("https://status.calhegasmorais.pt/summary");
+      return fetchJson("https://status.spencer-morais.pt/summary");
     }),
     fetchBound(env, "AGORA", "/health").then(async (r) => {
       if (r.ok) return r;
-      return fetchJson("https://calhegasmorais.pt/api/v1/agora/health");
+      return fetchJson("https://spencer-morais.pt/api/v1/agora/health");
     }),
     fetchBound(env, "POC", "/health").then(async (r) => {
       if (r.ok) return r;
-      return fetchJson("https://calhegasmorais.pt/api/v1/poc/health");
+      return fetchJson("https://spencer-morais.pt/api/v1/poc/health");
     }),
     ingestFeeds(),
     loadLast(env),
@@ -438,7 +438,7 @@ async function composeBriefing(env, mode) {
     deltas.push({
       kind: "FOG",
       text:
-        (mesh.fog.node_id || "FOG-NODE-PT-CM-001") +
+        (mesh.fog.node_id || "FOG-NODE-PT-SM-001") +
         " substrate=" +
         (mesh.fog.substrate || "local-process") +
         " tx_count=" +

@@ -71,7 +71,7 @@ class DeskRolesAutonomy(unittest.TestCase):
         b = rep.ensure_desk_surfaces(limit=3, state=None, feed=False)
         self.assertTrue(a.get("ok") or a.get("steps"), a)
         todo = tmp / "data" / "desk-outbox" / "TODO.md"
-        ctx = tmp / "data" / "desk-outbox" / "CONTEXT-CMN-STRATAMESH.md"
+        ctx = tmp / "data" / "desk-outbox" / "CONTEXT-SMN-STRATAMESH.md"
         self.assertTrue(todo.is_file(), "TODO.md missing")
         self.assertTrue(ctx.is_file(), "CONTEXT pack missing")
         self.assertIn("dt-demo", todo.read_text())
@@ -91,11 +91,11 @@ class DeskRolesAutonomy(unittest.TestCase):
         self.assertTrue((tmp / "data" / "desk-meters" / "surfaces_ok.json").is_file())
 
     def test_context_template_in_repo(self):
-        tmpl = HERE / "templates" / "CONTEXT-CMN-STRATAMESH.md"
+        tmpl = HERE / "templates" / "CONTEXT-SMN-STRATAMESH.md"
         # ensure_desk_surfaces creates it; also write seed if missing for git
         if not tmpl.is_file():
             tmpl.parent.mkdir(parents=True, exist_ok=True)
-            tmpl.write_text("# CONTEXT — CMN + StrataMesh (template)\n\nWake order placeholder.\n")
+            tmpl.write_text("# CONTEXT — SMN + StrataMesh (template)\n\nWake order placeholder.\n")
         self.assertTrue(tmpl.is_file())
 
     def test_ship_metrics_and_auto(self):
@@ -184,7 +184,7 @@ class DeskRolesAutonomy(unittest.TestCase):
         self.assertTrue(doc.is_file(), "DESK-MAIL-AUTOMATION.md")
         text = doc.read_text(encoding="utf-8")
         for needle in (
-            "automation.desk@calhegasmorais.pt",
+            "automation.desk@spencer-morais.pt",
             "external_assistant",
             "shared",
             "per-agent",
@@ -196,10 +196,10 @@ class DeskRolesAutonomy(unittest.TestCase):
         # docs/ops copy
         self.assertTrue((root / "docs/ops/DESK-MAIL-AUTOMATION.md").is_file())
         roles = json.loads((HERE / "agent_roles.json").read_text(encoding="utf-8"))
-        self.assertEqual(roles.get("collegium_mail", {}).get("address"), "automation.desk@calhegasmorais.pt")
+        self.assertEqual(roles.get("collegium_mail", {}).get("address"), "automation.desk@spencer-morais.pt")
         self.assertEqual(roles["collegium_mail"].get("standing"), "external_assistant")
         for m in roles["members"]:
-            self.assertEqual(m.get("collegium_mail"), "automation.desk@calhegasmorais.pt", m["id"])
+            self.assertEqual(m.get("collegium_mail"), "automation.desk@spencer-morais.pt", m["id"])
         proto = json.loads((HERE / "protocol.json").read_text(encoding="utf-8"))
         self.assertTrue(any(l.get("id") == "collegium_mail" for l in proto.get("laws") or []))
         gi = (root / ".gitignore").read_text(encoding="utf-8")
@@ -212,7 +212,7 @@ class DeskRolesAutonomy(unittest.TestCase):
             "deploy/mac-fog/openclaw/config.example.yaml",
         ):
             cfg = (root / rel).read_text(encoding="utf-8")
-            self.assertIn("automation.desk@calhegasmorais.pt", cfg)
+            self.assertIn("automation.desk@spencer-morais.pt", cfg)
             self.assertIn("automation.desk.imap", cfg)
         self.assertTrue((root / "deploy/mac-fog/desk-mail-sync.sh").is_file())
         self.assertTrue((root / "deploy/mac-fog/desk-mail-sync.py").is_file())
@@ -230,7 +230,7 @@ class DeskRolesAutonomy(unittest.TestCase):
         self.assertIn("desk_mail_vault", out.get("steps") or {})
         step = out["steps"]["desk_mail_vault"]
         self.assertIn("human_gate", step)
-        self.assertEqual(step.get("address"), "automation.desk@calhegasmorais.pt")
+        self.assertEqual(step.get("address"), "automation.desk@spencer-morais.pt")
 
 
 

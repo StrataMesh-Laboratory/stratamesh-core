@@ -62,19 +62,19 @@ VALID_STATUS = (
 VALID_VERBS = VALID_STATUS + ("call_vote", "cast", "ask_help", "commend", "consult", "consult_reply", "consult_close")
 ALLOWED_VERBS = list(VALID_VERBS)
 OWNER_ALIASES = {
-    "hermes": "hermes@fog.calhegasmorais.pt",
-    "opencode": "opencode@fog.calhegasmorais.pt",
-    "openclaw": "openclaw@fog.calhegasmorais.pt",
-    "stratagrok": "grok@calhegasmorais.pt",
-    "grok": "grok@calhegasmorais.pt",
+    "hermes": "hermes@node.spencer-morais.pt",
+    "opencode": "opencode@node.spencer-morais.pt",
+    "openclaw": "openclaw@node.spencer-morais.pt",
+    "stratagrok": "grok@spencer-morais.pt",
+    "grok": "grok@spencer-morais.pt",
     "fog": "cmn-fog-assistant",
     "edge": "cmn-edge-assistant",
 }
 SPEC_BY_OWNER = {
-    "hermes@fog.calhegasmorais.pt": "coord",
-    "opencode@fog.calhegasmorais.pt": "code",
-    "openclaw@fog.calhegasmorais.pt": "claw",
-    "grok@calhegasmorais.pt": "lead",
+    "hermes@node.spencer-morais.pt": "coord",
+    "opencode@node.spencer-morais.pt": "code",
+    "openclaw@node.spencer-morais.pt": "claw",
+    "grok@spencer-morais.pt": "lead",
 }
 
 

@@ -30,11 +30,11 @@ export const HOLONS: Holon[] = [
     n: "1",
     pt: {
       title: "Nó Calhegas Morais",
-      body: "Holon Fog FOG-NODE-PT-CM-001 · Lisboa. Operador actual: André Manuel Calhegas Morais, AMCM ENI (utilizador humano). O cargo de operador admite também DAO associativa, DAO corporativa, ou — futuro aberto — um SCA com STRATA suficiente para abrir Fog. Limiar indexado, sem operador próprio.",
+      body: "Holon Fog FOG-NODE-PT-SM-001 · Lisboa. Operador actual: André Manuel Calhegas Morais, AMCM ENI (utilizador humano). O cargo de operador admite também DAO associativa, DAO corporativa, ou — futuro aberto — um SCA com STRATA suficiente para abrir Fog. Limiar indexado, sem operador próprio.",
     },
     en: {
-      title: "Calhegas Morais Node",
-      body: "Fog holon FOG-NODE-PT-CM-001 · Lisbon. Current operator: André Manuel Calhegas Morais, AMCM ENI (human user). The operator appointment also admits an associative DAO, a corporate DAO, or — future-open — an ACB with sufficient STRATA to open a Fog. Indexed Edge, no operator of its own.",
+      title: "Spencer-Morais Node",
+      body: "Fog holon FOG-NODE-PT-SM-001 · Lisbon. Current operator: André Manuel Calhegas Morais, AMCM ENI (human user). The operator appointment also admits an associative DAO, a corporate DAO, or — future-open — an ACB with sufficient STRATA to open a Fog. Indexed Edge, no operator of its own.",
     },
   },
   {

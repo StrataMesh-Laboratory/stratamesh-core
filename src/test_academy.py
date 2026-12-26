@@ -114,7 +114,7 @@ def test_flux_unready_does_not_evolve():
     fx = AcademyFlux(seed=1)
     g = grade("ORCH-C-01", ["", ""])
     assert g["unready"] is True
-    out = fx.tick("ACB-ORCH-CMN-001", g)
+    out = fx.tick("ACB-ORCH-SMN-001", g)
     assert out["committed"] is False
     assert out["evolved"] is False
     assert out["verdict"] == "fail"
@@ -131,7 +131,7 @@ def test_flux_complete_evolves_and_omits_answers():
         ],
     )
     assert g["complete"] is True
-    out = fx.tick("ACB-ORCH-CMN-001", g)
+    out = fx.tick("ACB-ORCH-SMN-001", g)
     assert out["committed"] is True
     assert out["evolved"] is True
     assert out["qiga"]["generation"] == 1
@@ -160,8 +160,8 @@ def test_flux_grok_not_student():
 
 def test_flux_workers_dev_not_admissible():
     fx = AcademyFlux(seed=1)
-    g = grade("ORCH-C-03", ["call https://x.workers.dev custom domain calhegasmorais.pt", "read-only not post desk-owned"])
-    out = fx.tick("ACB-ORCH-CMN-001", g)
+    g = grade("ORCH-C-03", ["call https://x.workers.dev custom domain spencer-morais.pt", "read-only not post desk-owned"])
+    out = fx.tick("ACB-ORCH-SMN-001", g)
     assert out["evolved"] is False
     assert any("workers.dev" in r for r in out["reasons"]) or out["committed"] is False
 

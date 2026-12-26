@@ -235,7 +235,7 @@ export default {
               if (low === 'ping' || low === 'pong' || low.startsWith('ping ')) {
                 replyText = 'pong — Nó Calhegas Morais · webhook OK · ' + new Date().toISOString();
               } else if (low === 'status' || low === 'estado' || low.startsWith('status') || low.startsWith('estado')) {
-                replyText = 'Nó Calhegas Morais online. FOG-NODE-PT-CM-001 · lab. WhatsApp Cloud API operacional. Escreva a sua questão ou «resumo».';
+                replyText = 'Nó Calhegas Morais online. FOG-NODE-PT-SM-001 · lab. WhatsApp Cloud API operacional. Escreva a sua questão ou «resumo».';
               } else if (low === 'ajuda' || low === 'help' || low === 'oi' || low === 'olá' || low === 'ola' || low === 'hello') {
                 replyText = 'Nó Calhegas Morais. Comandos: status · resumo · ping · ou escreva a sua pergunta.';
               }
@@ -297,7 +297,7 @@ export default {
                 if (low === 'ping' || low === 'pong' || low.startsWith('ping')) {
                   replyText = 'pong — Nó Calhegas Morais · webhook OK · ' + new Date().toISOString();
                 } else if (low === 'status' || low === 'estado' || low.startsWith('status') || low.startsWith('estado')) {
-                  replyText = 'Nó Calhegas Morais online. FOG-NODE-PT-CM-001 · lab. WhatsApp Cloud API operacional. Escreva a sua questão ou «resumo».';
+                  replyText = 'Nó Calhegas Morais online. FOG-NODE-PT-SM-001 · lab. WhatsApp Cloud API operacional. Escreva a sua questão ou «resumo».';
                 } else {
                   replyText = 'Nó Calhegas Morais. Comandos: status · resumo · ping · ou a sua pergunta.';
                 }

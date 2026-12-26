@@ -10,7 +10,7 @@ If you already contribute upstream to **libp2p, KubeEdge, Golem, Akash, IPFS, IO
 - Wanted problems: [`docs/WANTED.md
 - Why you fit: [`docs/WHY-YOUR-EXPERTISE-MATTERS.md`](docs/WHY-YOUR-EXPERTISE-MATTERS.md)
 - Outreach playbook: [`docs/OUTREACH-PLAYBOOK.md`](docs/OUTREACH-PLAYBOOK.md)`](docs/WANTED.md)
-- Funded challenges: [fund.calhegasmorais.pt/challenges](https://fund.calhegasmorais.pt/challenges)
+- Funded challenges: [node.spencer-morais.pt/fund/challenges](https://node.spencer-morais.pt/fund/challenges)
 - Sponsors: [github.com/sponsors/amcmorais](https://github.com/sponsors/amcmorais)
 
 Use issue template **Track contribution** and label `track:*`.
@@ -40,7 +40,7 @@ Use issue template **Track contribution** and label `track:*`.
 4. Fill the PR template; link issues / impact challenges when relevant.
 5. Keep changes reviewable; add tests for behavioural core changes.
 
-Issues and [Impact challenges](https://fund.calhegasmorais.pt/challenges) (`impact-challenge` label) are first-class entry points. Funded work uses the same PR path with metrics on the issue.
+Issues and [Impact challenges](https://node.spencer-morais.pt/fund/challenges) (`impact-challenge` label) are first-class entry points. Funded work uses the same PR path with metrics on the issue.
 
 ## Lab honesty
 
@@ -52,7 +52,7 @@ Unless noted otherwise, contributions are under the repository’s licence (MIT 
 
 ## Conduct
 
-Be precise, technical, and respectful. No harassment. Security-sensitive reports: prefer private contact to the operator (`geral@eni.calhegasmorais.pt`) before public issues when disclosure could harm the node.
+Be precise, technical, and respectful. No harassment. Security-sensitive reports: prefer private contact to the operator (`geral@eni.spencer-morais.pt`) before public issues when disclosure could harm the node.
 
 
 ## Core-specific

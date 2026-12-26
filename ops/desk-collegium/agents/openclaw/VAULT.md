@@ -17,7 +17,7 @@ Escalate to STRATAGROK only if vault missing/corrupt/2FA — not for routine use
 Notebook may store **paths**, never values.
 
 ## Shared mail (automation.desk@)
-- Address: `automation.desk@calhegasmorais.pt` (shared Maildir for all desk agents)
+- Address: `automation.desk@spencer-morais.pt` (shared Maildir for all desk agents)
 - IMAP env path: `~/.config/stratagrok/automation.desk.imap`
 - SMTP env path: `~/.config/stratagrok/automation.desk.smtp`
 - Optional: `~/.config/stratamesh/automation.desk.env`

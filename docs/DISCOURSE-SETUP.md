@@ -6,18 +6,18 @@
 
 | Username | Email | Role |
 |----------|-------|------|
-| `stratamesh` | geral@eni.calhegasmorais.pt | Owner admin |
-| `stratamesh-grok` | grok@calhegasmorais.pt → DeoMail ENI | Admin + moderator (ops) |
+| `stratamesh` | geral@eni.spencer-morais.pt | Owner admin |
+| `stratamesh-grok` | grok@spencer-morais.pt → DeoMail ENI | Admin + moderator (ops) |
 
-Agent mailbox: `grok@calhegasmorais.pt` (Cloudflare Email Routing → `geral@eni.calhegasmorais.pt`).
+Agent mailbox: `grok@spencer-morais.pt` (Cloudflare Email Routing → `geral@eni.spencer-morais.pt`).
 
 ## Site settings (applied)
 
 - Title: StrataMesh Laboratory  
 - Description: pre-testnet Fog/Edge lab · Subjects ≠ objects · GitHub + node links  
-- Contact: geral@eni.calhegasmorais.pt  
+- Contact: geral@eni.spencer-morais.pt  
 - FAQ URL: https://github.com/StrataMesh-Laboratory/stratamesh-core  
-- ToS / Privacy URL: https://calhegasmorais.pt/  
+- ToS / Privacy URL: https://spencer-morais.pt/  
 - Login required: false · Invite only: false · Must approve users: false  
 
 ## Categories
@@ -36,9 +36,9 @@ Announcements · Architecture · Network & Fog · Agents & SCA · Economy & PoC 
 | System | Integration |
 |--------|-------------|
 | GitHub | Links in About, welcome, COMMUNITY-CHANNELS.md |
-| calhegasmorais.pt | Forum URL on community / footer surfaces |
+| spencer-morais.pt | Forum URL on community / footer surfaces |
 | DeoMail | OTP and admin mail for staff accounts |
-| Fund | Contributors category + fund.calhegasmorais.pt |
+| Fund | Contributors category + node.spencer-morais.pt/fund |
 
 ## Ops login (automation)
 
@@ -58,8 +58,8 @@ Free plan: **no Admin API keys**. Staff UI/session only.
 
 ## Related ops
 
-When Admin API keys are unavailable (Free plan) or UI automation fails, use **[OPS-EMAIL-AGENT-SOP.md](./OPS-EMAIL-AGENT-SOP.md)** (`grok@calhegasmorais.pt` → DeoMail magic-link / password session).
+When Admin API keys are unavailable (Free plan) or UI automation fails, use **[OPS-EMAIL-AGENT-SOP.md](./OPS-EMAIL-AGENT-SOP.md)** (`grok@spencer-morais.pt` → DeoMail magic-link / password session).
 
 ## Email-session recovery
 
-Staff identity `stratamesh-grok` / `grok@calhegasmorais.pt` under ENI root: full procedure in [OPS-EMAIL-AGENT-SOP.md](./OPS-EMAIL-AGENT-SOP.md) (magic link, confirm-admin POST, password, SSO).
+Staff identity `stratamesh-grok` / `grok@spencer-morais.pt` under ENI root: full procedure in [OPS-EMAIL-AGENT-SOP.md](./OPS-EMAIL-AGENT-SOP.md) (magic link, confirm-admin POST, password, SSO).

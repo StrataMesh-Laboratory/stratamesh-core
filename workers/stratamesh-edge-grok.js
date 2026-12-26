@@ -1,13 +1,13 @@
 /**
- * EDGE-GROK-CMN-001 — automation desk + crawler/agent discovery surface
+ * EDGE-GROK-SMN-001 — automation desk + crawler/agent discovery surface
  * Lab only. No secrets. Antifragile public integration.
  */
 const VERSION = "1.6.0-n2-mesh";
-const EDGE_ID = "EDGE-GROK-CMN-001";
-const FOG_ID = "FOG-NODE-PT-CM-001";
-const AGENT_MAIL = "grok@calhegasmorais.pt";
-const ORIGIN_CANON = "https://edge.calhegasmorais.pt";
-const FOG_PROCESS_ORIGIN = "https://fog.calhegasmorais.pt";
+const EDGE_ID = "EDGE-GROK-SMN-001";
+const FOG_ID = "FOG-NODE-PT-SM-001";
+const AGENT_MAIL = "grok@spencer-morais.pt";
+const ORIGIN_CANON = "https://edge.spencer-morais.pt";
+const FOG_PROCESS_ORIGIN = "https://node.spencer-morais.pt";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -122,7 +122,7 @@ function gossipBase(env) {
 
 function fogProcessOrigin(env) {
   const raw = env && env.FOG_STATUS_URL && String(env.FOG_STATUS_URL).trim();
-  if (raw && raw.includes("fog.calhegasmorais.pt")) return raw.replace(/\/+$/, "");
+  if (raw && raw.includes("node.spencer-morais.pt")) return raw.replace(/\/+$/, "");
   return FOG_PROCESS_ORIGIN;
 }
 
@@ -163,7 +163,7 @@ async function syncWithFog(env, reason = "edge_activate") {
 async function buildStatus(env) {
   const [fog, gossip] = await Promise.all([
     probe(fogHealthUrl(env)),
-    probeBound(env, "GOSSIP", "https://calhegasmorais.pt/api/v1/gossip/peers"),
+    probeBound(env, "GOSSIP", "https://spencer-morais.pt/api/v1/gossip/peers"),
   ]);
   const peers = (gossip.data && gossip.data.peers) || [];
   const edgeListed = Array.isArray(peers) && peers.some((p) => p && p.id === EDGE_ID && p.status === "live");
@@ -318,11 +318,11 @@ Humans and agents may read, probe, and optionally install a **local contributor 
 - GET ${ORIGIN_CANON}/llms.txt  (this file)
 
 ## Related public graph
-- Fog process (real node_persistent): https://fog.calhegasmorais.pt/health
-- Fog status pulse (Worker, not the Fog process): https://status.calhegasmorais.pt/
-- Gossip peers: https://calhegasmorais.pt/api/v1/gossip/peers
-- Site: https://calhegasmorais.pt/
-- AIOps actions: https://aiops.calhegasmorais.pt/actions
+- Fog process (real node_persistent): https://node.spencer-morais.pt/health
+- Fog status pulse (Worker, not the Fog process): https://status.spencer-morais.pt/
+- Gossip peers: https://spencer-morais.pt/api/v1/gossip/peers
+- Site: https://spencer-morais.pt/
+- AIOps actions: https://aiops.spencer-morais.pt/actions
 - Forum: https://stratamesh.discourse.group/
 - GitHub org: https://github.com/StrataMesh-Laboratory
 
@@ -494,10 +494,10 @@ function agentCatalog() {
     },
     graph: {
       fog: FOG_ID,
-      fog_process: "https://fog.calhegasmorais.pt/health",
-      fog_status_pulse: "https://status.calhegasmorais.pt/",
-      gossip_peers: "https://calhegasmorais.pt/api/v1/gossip/peers",
-      site: "https://calhegasmorais.pt/",
+      fog_process: "https://node.spencer-morais.pt/health",
+      fog_status_pulse: "https://status.spencer-morais.pt/",
+      gossip_peers: "https://spencer-morais.pt/api/v1/gossip/peers",
+      site: "https://spencer-morais.pt/",
       discourse: "https://stratamesh.discourse.group/",
       github: "https://github.com/StrataMesh-Laboratory",
     },
@@ -543,9 +543,9 @@ function htmlPage(st) {
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<link rel="icon" href="https://calhegasmorais.pt/favicon.ico" sizes="any"/>
-<link rel="icon" type="image/png" href="https://calhegasmorais.pt/favicon-32.png" sizes="32x32"/>
-<link rel="apple-touch-icon" href="https://calhegasmorais.pt/apple-touch-icon.png"/>
+<link rel="icon" href="https://spencer-morais.pt/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" href="https://spencer-morais.pt/favicon-32.png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="https://spencer-morais.pt/apple-touch-icon.png"/>
 <meta name="theme-color" content="#0b1220"/>
 
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -593,7 +593,7 @@ footer{margin-top:2rem;color:var(--muted);font-size:.8rem}table{width:100%;borde
 
   <section class="card">
     <p><strong class="mono">${EDGE_ID}</strong> · lab automation edge · agent <code>${AGENT_MAIL}</code> (external assistant)</p>
-    <p class="quote">This host is <strong>not</strong> the Fog Node and <strong>not</strong> a mirror of calhegasmorais.pt. Linked fog: <span class="mono">${FOG_ID}</span> (AMCM ENI infrastructure). <em>StrataMesh Laboratory</em> is currently a one-person research identity — not yet a Portuguese association.</p>
+    <p class="quote">This host is <strong>not</strong> the Fog Node and <strong>not</strong> a mirror of spencer-morais.pt. Linked fog: <span class="mono">${FOG_ID}</span> (AMCM ENI infrastructure). <em>StrataMesh Laboratory</em> is currently a one-person research identity — not yet a Portuguese association.</p>
     <p class="quote">Subjects ≠ objects · no secrets · crawlers: <a href="/llms.txt">/llms.txt</a> · <a href="/openapi.json">/openapi.json</a> · contributors remain <code>mesh_member=false</code> without public /health.</p>
     <div class="links">
       <a href="/health">/health</a>
@@ -603,13 +603,13 @@ footer{margin-top:2rem;color:var(--muted);font-size:.8rem}table{width:100%;borde
       <a href="/llms.txt">/llms.txt</a>
       <a href="/openapi.json">OpenAPI</a>
       <a href="/.well-known/agent-catalog.json">agent-catalog</a>
-      <a href="https://api-edge.calhegasmorais.pt/v1/install-guide">api-edge install</a>
-      <a href="https://api-edge.calhegasmorais.pt/SPEC.txt">api-edge SPEC</a>
+      <a href="https://api-edge.spencer-morais.pt/v1/install-guide">api-edge install</a>
+      <a href="https://api-edge.spencer-morais.pt/SPEC.txt">api-edge SPEC</a>
       <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/AGENT-EDGE-SDK.md">Agent SDK</a>
       <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/INSTITUTIONAL-ROADMAP.md">Institutional roadmap</a>
-      <a href="https://fog.calhegasmorais.pt/health">Fog process /health</a>
-      <a href="https://status.calhegasmorais.pt/">Status pulse (Worker)</a>
-      <a href="https://gossip.calhegasmorais.pt/peers">Gossip peers</a>
+      <a href="https://node.spencer-morais.pt/health">Fog process /health</a>
+      <a href="https://status.spencer-morais.pt/">Status pulse (Worker)</a>
+      <a href="https://gossip.spencer-morais.pt/peers">Gossip peers</a>
       <a href="https://stratamesh.discourse.group/">Discourse</a>
     </div>
   </section>
@@ -673,10 +673,10 @@ function wantsJson(request, url) {
 
 /* ===== 1.5.3-ping-real-fog (lab) — service-binding probes. No Worker crons. No secrets. ===== */
 const AUTH_ME = "https://stratamesh-auth.stratamesh.workers.dev/me";
-const LOGIN_URL = "https://calhegasmorais.pt/dashboard";
+const LOGIN_URL = "https://spencer-morais.pt/dashboard";
 const OPS_ORIGINS = new Set([
-  "https://calhegasmorais.pt",
-  "https://edge.calhegasmorais.pt",
+  "https://spencer-morais.pt",
+  "https://edge.spencer-morais.pt",
 ]);
 
 const OWNER_NOW = {
@@ -690,7 +690,7 @@ const OWNER_NOW = {
 };
 
 const OWNER_TARGET = {
-  orchestrator: "SCA-ORCH-CMN-001",
+  orchestrator: "SCA-ORCH-SMN-001",
   aiops_team: true,
   grok_as_sca: false,
   note: "Internalise onto Orchestrator + AIOps team when gates pass. grok@ stays user/external_assistant, not SCA.",
@@ -713,7 +713,7 @@ const DESK_AUTOMATIONS = [
     timezone: "Europe/Lisbon",
     train: {
       aiops_must_grow: "next_actions[] {id:night-diagnostic-fog, schema:stratamesh.handoff.v1} — GET /handoff already accepts v1; that is not a runner",
-      orch_must_grow: "SCA-ORCH-CMN-001 handler that fulfills night-diagnostic-fog; dry-run + recorded replay. GET /cycle or a headline mention is not fulfillment",
+      orch_must_grow: "SCA-ORCH-SMN-001 handler that fulfills night-diagnostic-fog; dry-run + recorded replay. GET /cycle or a headline mention is not fulfillment",
     },
   },
   {
@@ -723,7 +723,7 @@ const DESK_AUTOMATIONS = [
     timezone: "Europe/Lisbon",
     train: {
       aiops_must_grow: "next_actions[] {id:stratamesh-24h-dev-cycle} with the handoff payload AIOps already accepts",
-      orch_must_grow: "Dedicated 24h Dev Cycle handler on SCA-ORCH-CMN-001. Chat run=aiops_cycle is not a recorded replay of this desk routine",
+      orch_must_grow: "Dedicated 24h Dev Cycle handler on SCA-ORCH-SMN-001. Chat run=aiops_cycle is not a recorded replay of this desk routine",
     },
   },
   {
@@ -745,7 +745,7 @@ const DESK_AUTOMATIONS = [
     timezone: "Europe/Lisbon",
     train: {
       aiops_must_grow: "next_actions[] {id:watchdog-p0-mesh-escalate} when P0 mesh conditions hit",
-      orch_must_grow: "SCA-ORCH-CMN-001 escalate handler with a dry-run replay. No P0 watchdog handler shown on /chat or /actions",
+      orch_must_grow: "SCA-ORCH-SMN-001 escalate handler with a dry-run replay. No P0 watchdog handler shown on /chat or /actions",
     },
   },
   {
@@ -827,7 +827,7 @@ function isAllowedOperator(me) {
   const clearance = String(me.clearance || me.clearance_level || "").toLowerCase();
   const type = String(me.type || "").toLowerCase();
   const staffRole = String((me.staff && me.staff.role) || me.staff_role || "").toLowerCase();
-  if (email === "grok@calhegasmorais.pt" || email.startsWith("grok@")) return true;
+  if (email === "grok@spencer-morais.pt" || email.startsWith("grok@")) return true;
   if (["secret", "top_secret"].includes(clearance)) return true;
   if (["admin", "secret", "top_secret", "external_assistant"].includes(role)) return true;
   if (["admin", "secret", "top_secret", "external_assistant"].includes(staffRole)) return true;
@@ -962,8 +962,8 @@ async function runProbes(env) {
     own_status: ownInWorker("/status", { ...identity({ live: true }), note: "linked fields come from fog_health + gossip_peers probes, not invented" }),
     own_mesh: ownInWorker("/mesh", { mesh_role: "edge_gossip_participant", linked_fog: FOG_ID, lab: true }),
     fog_health: probeLive(fogHealthUrl(env)),
-    gossip_peers: probeService(env, "GOSSIP", "https://calhegasmorais.pt/api/v1/gossip/peers"),
-    gossip_via_public: probeLive("https://calhegasmorais.pt/api/v1/gossip/peers"),
+    gossip_peers: probeService(env, "GOSSIP", "https://spencer-morais.pt/api/v1/gossip/peers"),
+    gossip_via_public: probeLive("https://spencer-morais.pt/api/v1/gossip/peers"),
     aiops_health: probeService(env, "AIOPS", "https://aiops/health"),
     aiops_actions: probeService(env, "AIOPS", "https://aiops/actions"),
     aiops_handoff: probeService(env, "AIOPS", "https://aiops/handoff"),
@@ -1133,7 +1133,7 @@ function perAutomationCapability(probes, auto) {
     train_if_unready: true,
     aiops_must_grow: auto.train && auto.train.aiops_must_grow,
     orch_must_grow: auto.train && auto.train.orch_must_grow,
-    payload_they_already_accept: "GET https://aiops.calhegasmorais.pt/handoff schema=stratamesh.handoff.v1",
+    payload_they_already_accept: "GET https://aiops.spencer-morais.pt/handoff schema=stratamesh.handoff.v1",
     do_not: ["Worker crons", "POST destructive /cycle", "claim fulfillment from liveness"],
   };
   return {
@@ -1154,7 +1154,7 @@ function overallCapability(probes) {
   const evidence = [
     "AIOps next_actions empty=" + (next.length === 0),
     "No desk-routine handler/replay shown on Orchestrator or AIOps",
-    "AIOps SCAs: existing team, not grok@. Orchestrator SCA: SCA-ORCH-CMN-001",
+    "AIOps SCAs: existing team, not grok@. Orchestrator SCA: SCA-ORCH-SMN-001",
     "GET liveness is not fulfillment",
   ];
   const orchP = probes && probes.orchestrator_chat;
@@ -1225,7 +1225,7 @@ function evaluateTorch(probes) {
       key: "handoff_payload_v1",
       met: schemaOk,
       detail: schemaOk
-        ? "GET https://aiops.calhegasmorais.pt/handoff schema=stratamesh.handoff.v1"
+        ? "GET https://aiops.spencer-morais.pt/handoff schema=stratamesh.handoff.v1"
         : ((handoffProbe && (handoffProbe.error || ("http " + handoffProbe.http))) || "handoff schema not verified"),
       schema: schema || null,
       generated_at: (handoff && handoff.generated_at) || null,
@@ -1282,7 +1282,7 @@ function evaluateTorch(probes) {
         },
     next_actions,
     gates,
-    note: "Automations stay desk_owned until Orchestrator (SCA-ORCH-CMN-001) + AIOps team are shown able to fulfill them. grok@ is user/external_assistant, not SCA. No new CF Worker crons. No GET /cycle from this desk (non-destructive).",
+    note: "Automations stay desk_owned until Orchestrator (SCA-ORCH-SMN-001) + AIOps team are shown able to fulfill them. grok@ is user/external_assistant, not SCA. No new CF Worker crons. No GET /cycle from this desk (non-destructive).",
   };
 }
 
@@ -1315,7 +1315,7 @@ function automationsCatalog(torch, probes) {
         worker_cron: false,
         aiops_handler: false,
         owner_now: "STRATAGROK desk",
-        owner_target: "Orchestrator (SCA-ORCH-CMN-001) + AIOps team (not grok@ as SCA)",
+        owner_target: "Orchestrator (SCA-ORCH-SMN-001) + AIOps team (not grok@ as SCA)",
         capability: { orchestrator: c.orchestrator, aiops: c.aiops, evidence: c.evidence },
         train_if_unready: true,
         handoff_blocked_unless: HANDOFF_BLOCKED_UNLESS,
@@ -1357,7 +1357,7 @@ async function buildPosture(env, me) {
       http: probes.gossip_peers && probes.gossip_peers.http,
       error: probes.gossip_peers && probes.gossip_peers.error,
       via: probes.gossip_peers && probes.gossip_peers.via,
-      url: "https://calhegasmorais.pt/api/v1/gossip/peers",
+      url: "https://spencer-morais.pt/api/v1/gossip/peers",
       count: extractPeers(probes.gossip_peers).length,
       peers: extractPeers(probes.gossip_peers),
       invented: false,
@@ -1368,7 +1368,7 @@ async function buildPosture(env, me) {
       http: probes.gossip_via_public && probes.gossip_via_public.http,
       error: probes.gossip_via_public && probes.gossip_via_public.error,
       via: probes.gossip_via_public && probes.gossip_via_public.via,
-      url: "https://calhegasmorais.pt/api/v1/gossip/peers",
+      url: "https://spencer-morais.pt/api/v1/gossip/peers",
       count: extractPeers(probes.gossip_via_public).length,
       peers: extractPeers(probes.gossip_via_public),
       invented: false,
@@ -1377,13 +1377,13 @@ async function buildPosture(env, me) {
     oracle_vm: {
       live: false,
       invented: false,
-      host: "fog.calhegasmorais.pt",
-      note: "fog.calhegasmorais.pt is the lab local-process Fog (named tunnel stratamesh-fog-lab). NOT an Oracle VM. oracle_live=false.",
+      host: "node.spencer-morais.pt",
+      note: "node.spencer-morais.pt is the lab local-process Fog (named tunnel stratamesh-fog-lab). NOT an Oracle VM. oracle_live=false.",
     },
     nested_wildcard: {
-      host: "api.edge.calhegasmorais.pt",
+      host: "api.edge.spencer-morais.pt",
       ssl: "handshake_failure_expected",
-      reason: "Universal SSL is one-level wildcard; internal API is on edge.calhegasmorais.pt. Do not buy certs.",
+      reason: "Universal SSL is one-level wildcard; internal API is on edge.spencer-morais.pt. Do not buy certs.",
     },
   };
 }
@@ -1542,7 +1542,7 @@ function render(b){
     "<p>Gossip peers (from live probe only, never invented): <code>"+peerLine+"</code> · count="+esc(gp.count)+"</p>" +
     "<p>gossip_via_binding (<code>"+esc(gb.via||"service:GOSSIP")+"</code>): <code>"+bindLine+"</code></p>" +
     "<p>gossip_via_public (<code>"+esc(gpub.via||"public")+"</code>): <code>"+pubLine+"</code></p>" +
-    "<p>Oracle VM: <span class='warn'>not live</span> · Fog process <code>fog.calhegasmorais.pt</code> is local-process / oracle_live=false (not the status pulse)</p>" +
+    "<p>Oracle VM: <span class='warn'>not live</span> · Fog process <code>node.spencer-morais.pt</code> is local-process / oracle_live=false (not the status pulse)</p>" +
     "<table><tr><th>probe</th><th></th><th>http</th><th>url</th></tr>"+rows+"</table>";
   const autos = (b.automations && b.automations.automations) || [];
   document.getElementById("autos").innerHTML = "<h2>"+L.autos+"</h2>" +
@@ -1717,7 +1717,7 @@ export default {
 
     if (path === "/mesh/activate" || path === "/gossip/sync") {
       const sync = await syncWithFog(env, url.searchParams.get("reason") || "mesh_activate");
-      const peers = await probeBound(env, "GOSSIP", "https://calhegasmorais.pt/api/v1/gossip/peers");
+      const peers = await probeBound(env, "GOSSIP", "https://spencer-morais.pt/api/v1/gossip/peers");
       const edgeListed =
         peers.ok &&
         Array.isArray(peers.data && peers.data.peers) &&

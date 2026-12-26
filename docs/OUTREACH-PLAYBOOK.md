@@ -1,7 +1,7 @@
 # Pre-testnet outreach playbook
 
 **Style:** open-source protocol contributor recruitment — **not** crypto spam.  
-**Channels:** personal email from **AMCM ENI** (`@eni.calhegasmorais.pt`) · GitHub **Discussions** (public) · optional Sponsors messages where available.  
+**Channels:** personal email from **AMCM ENI** (`@eni.spencer-morais.pt`) · GitHub **Discussions** (public) · optional Sponsors messages where available.  
 **Hard limit:** GitHub has **no** cold direct-message API to arbitrary users. “DM” = email + Discussion invitation + replies on threads the person already joined.
 
 ---
@@ -63,7 +63,7 @@ See template B in [OUTREACH-TEMPLATES.md](./OUTREACH-TEMPLATES.md).
 
 ## DeoMail / ENI
 
-**From:** `geral@eni.calhegasmorais.pt` (AMCM ENI professional identity)  
+**From:** `geral@eni.spencer-morais.pt` (AMCM ENI professional identity)  
 **CC policy:** none on cold outreach; operator may BCC private ops log  
 **Rate:** prefer batches of 5–15 personalised/day over 100 identical blasts  
 **Compliance:** personal relevance required; stop on unsubscribe/no-interest

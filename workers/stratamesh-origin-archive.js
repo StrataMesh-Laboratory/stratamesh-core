@@ -147,7 +147,7 @@ function publicLanding() {
   return pageShell(
     "Origin · Nó Calhegas Morais",
     `<p class="badge">LAB · prerelease · not mainnet</p>
-     <p class="kicker">origin.calhegasmorais.pt · destyle</p>
+     <p class="kicker">origin.spencer-morais.pt · destyle</p>
      <h1>Origin archive</h1>
      <p>Staff-gated last-resort pile. Not the public Fog process. Not PHP SYSTEM LOGIN. Apex is Cloudflare Pages.</p>
      <div class="card">
@@ -163,12 +163,12 @@ function publicLanding() {
        <div class="row"><span class="mono">Token / Ágora / Status</span><span class="mono">3.5.5-fog-honest · 3.3.1-gold-spot · 0.4.8-circ-split</span></div>
      </div>
      <div class="card">
-       <div class="row"><span class="mono">Fog process</span><a href="https://fog.calhegasmorais.pt/">fog.calhegasmorais.pt</a></div>
-       <div class="row"><span class="mono">Fog /health</span><a href="https://fog.calhegasmorais.pt/health">origin probe</a></div>
-       <div class="row"><span class="mono">Gossip</span><a href="https://gossip.calhegasmorais.pt/">gossip.calhegasmorais.pt</a></div>
-       <div class="row"><span class="mono">EDGE desk</span><a href="https://edge.calhegasmorais.pt/">edge.calhegasmorais.pt</a></div>
-       <div class="row"><span class="mono">Apex / Pages</span><a href="https://calhegasmorais.pt/">calhegasmorais.pt</a></div>
-       <div class="row"><span class="mono">Status pulse</span><a href="https://status.calhegasmorais.pt/status">status.calhegasmorais.pt</a></div>
+       <div class="row"><span class="mono">Fog process</span><a href="https://node.spencer-morais.pt/">node.spencer-morais.pt</a></div>
+       <div class="row"><span class="mono">Fog /health</span><a href="https://node.spencer-morais.pt/health">origin probe</a></div>
+       <div class="row"><span class="mono">Gossip</span><a href="https://gossip.spencer-morais.pt/">gossip.spencer-morais.pt</a></div>
+       <div class="row"><span class="mono">EDGE desk</span><a href="https://edge.spencer-morais.pt/">edge.spencer-morais.pt</a></div>
+       <div class="row"><span class="mono">Apex / Pages</span><a href="https://spencer-morais.pt/">spencer-morais.pt</a></div>
+       <div class="row"><span class="mono">Status pulse</span><a href="https://status.spencer-morais.pt/status">status.spencer-morais.pt</a></div>
      </div>
      <p><a class="pill" href="/login">Staff login</a></p>
      <p class="mono">Lab · n=2 · mesh_member=true · f_max=0 · spa.source=fog_process · Challenge 0 unfunded</p>
@@ -176,7 +176,7 @@ function publicLanding() {
      (function(){
        var el = document.getElementById("fog-origin");
        if (!el) return;
-       fetch("https://fog.calhegasmorais.pt/health").then(function(r){ return r.json(); }).then(function(d){
+       fetch("https://node.spencer-morais.pt/health").then(function(r){ return r.json(); }).then(function(d){
          el.textContent = d.origin || "DARK";
          if (d.origin) el.className = "mono ok";
          var ml = document.getElementById("fog-mac-live");
@@ -190,7 +190,7 @@ __name(publicLanding, "publicLanding");
 function loginPage(err) {
   return pageShell(
     "Origin archive \xB7 staff",
-    `<p class="kicker">origin.calhegasmorais.pt</p>
+    `<p class="kicker">origin.spencer-morais.pt</p>
      <h1>Arquivo de recupera\xE7\xE3o</h1>
      <p>Last-resort static pile. Same staff table as the portal (email + password + 2FA). Not the public node.</p>
      <form class="card" method="post" action="/login">
@@ -265,7 +265,7 @@ var stratamesh_origin_archive_default = {
         staff_gated: true,
         public_landing: true,
         sixth_cron: false,
-        fog_probe: "https://fog.calhegasmorais.pt/health",
+        fog_probe: "https://node.spencer-morais.pt/health",
         fog_origin_roles: ["macbook", "session"],
         one_connector: true,
         session_fallback_after_sec: 1800,
@@ -323,7 +323,7 @@ var stratamesh_origin_archive_default = {
               method: "POST",
               headers: { "content-type": "application/json" },
               body: JSON.stringify({
-                from: env.MAIL_FROM || "noreply@eni.calhegasmorais.pt",
+                from: env.MAIL_FROM || "noreply@eni.spencer-morais.pt",
                 to: staff.email,
                 subject: "N\xF3 Calhegas Morais \xB7 c\xF3digo 2FA (origin archive)",
                 text: "Mensagem autom\xE1tica do N\xF3 Calhegas Morais.\n\nC\xF3digo origin archive: " + code + "\nV\xE1lido 10 minutos.",

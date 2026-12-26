@@ -1,5 +1,5 @@
 /**
- * stratamesh-gossip — Hedera-inspired gossip-about-gossip for the CMN mesh
+ * stratamesh-gossip — Hedera-inspired gossip-about-gossip for the SMN mesh
  * Events form a local hashgraph fragment: each sync creates an event with
  * self-parent + other-parent hashes (DAG of communication history).
  * No PoW. Fan-out is opportunistic; virtual voting runs in stratamesh-consensus.
@@ -11,11 +11,11 @@ const CORS = {
   'Access-Control-Allow-Headers': '*',
 };
 const VERSION = '2.3.11-destyle';
-const NODE_ID = 'FOG-NODE-PT-CM-001';
-const EDGE_GROK_ID = 'EDGE-GROK-CMN-001';
-const FOG_ENDPOINT = 'https://fog.calhegasmorais.pt';
+const NODE_ID = 'FOG-NODE-PT-SM-001';
+const EDGE_GROK_ID = 'EDGE-GROK-SMN-001';
+const FOG_ENDPOINT = 'https://node.spencer-morais.pt';
 const FOG_HEALTH = FOG_ENDPOINT + '/health';
-const EDGE_CUSTOM = 'https://edge.calhegasmorais.pt';
+const EDGE_CUSTOM = 'https://edge.spencer-morais.pt';
 
 function edgeGrokUrl(env) {
   const fromEnv = env && env.EDGE_GROK_URL && String(env.EDGE_GROK_URL);
@@ -95,7 +95,7 @@ async function livePeers(env, request) {
       substrate: 'cloudflare-worker',
       endpoint: edgeUrl,
       health_via: 'inbound_caller',
-      note: 'Caller is EDGE-GROK-CMN-001; skipped circular /health fetch.',
+      note: 'Caller is EDGE-GROK-SMN-001; skipped circular /health fetch.',
     });
     return peers;
   }
@@ -169,8 +169,8 @@ code { color:var(--fg); }
 <li><a href="/health">/health</a> JSON</li>
 <li><a href="/peers">/peers</a> JSON</li>
 <li><a href="/have">/have</a> IHAVE digest</li>
-<li><a href="https://fog.calhegasmorais.pt/health">Fog /health</a></li>
-<li><a href="https://edge.calhegasmorais.pt/health">EDGE /health</a></li>
+<li><a href="https://node.spencer-morais.pt/health">Fog /health</a></li>
+<li><a href="https://edge.spencer-morais.pt/health">EDGE /health</a></li>
 <li><a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.5.1-lab">tag v0.5.1-lab</a></li>
 </ul>
 </main>
@@ -276,7 +276,7 @@ async function cachedPeersPayload(env, request) {
     protocol: 'lab_fog_edge_mesh_active',
     lab: true,
     cached_sec: 60,
-    note: 'Fog FOG-NODE-PT-CM-001 listed from live GET https://fog.calhegasmorais.pt/health (local-process; not status Worker; not Oracle VM). EDGE-GROK-CMN-001 listed when /health returns 200, or when the caller is EDGE itself (inbound liveness; avoids circular fetch). Local :8788 is same-host EDGE, not a second peer. /peers is cached 60s so a probe loop cannot 2× edge-grok. IHAVE is GET /have — not full /events.',
+    note: 'Fog FOG-NODE-PT-SM-001 listed from live GET https://node.spencer-morais.pt/health (local-process; not status Worker; not Oracle VM). EDGE-GROK-SMN-001 listed when /health returns 200, or when the caller is EDGE itself (inbound liveness; avoids circular fetch). Local :8788 is same-host EDGE, not a second peer. /peers is cached 60s so a probe loop cannot 2× edge-grok. IHAVE is GET /have — not full /events.',
     version: VERSION,
     mesh: 'active',
   };
@@ -344,7 +344,7 @@ export default {
         lab: true,
         pre_release: true,
         role: 'gossip-about-gossip',
-        host: 'gossip.calhegasmorais.pt',
+        host: 'gossip.spencer-morais.pt',
         metabolic: 'health cheap; /peers 60s cache; /have IHAVE digest (no full graph on probe)',
         parallels: {
           hedera: 'event = (ts, txs[], selfParent, otherParent, sig); history = hashgraph fragment',
@@ -410,7 +410,7 @@ export default {
 
     if ((path === '/sync' || path === '/event' || path === '/broadcast' || path === '/gossip' || path === '/validate') && request.method === 'POST') {
       const body = await request.json().catch(() => ({}));
-      const creator = String(body.creator || body.node_id || 'FOG-NODE-PT-CM-001');
+      const creator = String(body.creator || body.node_id || 'FOG-NODE-PT-SM-001');
       const peer = String(body.peer || NODE_ID);
       const selfParentEv = await latestByCreator(env, creator);
       const otherParentEv = await latestByCreator(env, peer);

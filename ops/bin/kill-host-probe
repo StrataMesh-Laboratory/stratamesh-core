@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fog/host kill-switch for the ~3 Hz lockstep walker (INC-1027).
-# The lab twin cannot SIGKILL FOG-NODE-PT-CM-001 while the named tunnel is 530.
+# The lab twin cannot SIGKILL FOG-NODE-PT-SM-001 while the named tunnel is 530.
 # Run on the Fog host when cloudflared is back. Does not start anything.
 set -euo pipefail
 echo "INC-1027 kill-host-probe $(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -25,4 +25,4 @@ done
 # refuse to restart monitors that walk workers.dev
 touch /tmp/STRATAMESH_STASIS
 echo "wrote /tmp/STRATAMESH_STASIS — host probes stay down until you remove it"
-echo "workers.dev DeoMail is disabled. Custom host deomail.calhegasmorais.pt is behind zone 5/10s. Do not curl either until 00:00 UTC refill + 30 min."
+echo "workers.dev DeoMail is disabled. Custom host deomail.spencer-morais.pt is behind zone 5/10s. Do not curl either until 00:00 UTC refill + 30 min."

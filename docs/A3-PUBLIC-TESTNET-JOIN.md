@@ -38,7 +38,7 @@ Add known peer URLs (example):
 {
   "mesh": "public-testnet-draft",
   "peers": [
-    {"id": "FOG-NODE-PT-CM-001", "url": "https://STATUS_OR_TUNNEL_URL"}
+    {"id": "FOG-NODE-PT-SM-001", "url": "https://STATUS_OR_TUNNEL_URL"}
   ]
 }
 ```
@@ -71,4 +71,4 @@ curl -s http://127.0.0.1:8787/status | head
 - Opt-out via SPA rules when formalized  
 - Report peers and SPA ids to mesh maintainers for the public directory  
 
-**Calhegas Morais** remains the reference seed node (`FOG-NODE-PT-CM-001`).
+**Calhegas Morais** remains the reference seed node (`FOG-NODE-PT-SM-001`).

@@ -10,7 +10,7 @@ Never put Global API Keys in git or browser bundles. Prefer **scoped API tokens*
 |------------|----------------------|---------|
 | `lab-workers-deploy` | Account · Workers Scripts · Edit; Account · Account Settings · Read | Deploy `stratamesh-*` workers |
 | `lab-d1-write` | Account · D1 · Edit | Portal/content lockstep |
-| `lab-dns-zone` | Zone · DNS · Edit; Zone · Zone Settings · Edit (zone `calhegasmorais.pt`) | Routes, security, cache rules |
+| `lab-dns-zone` | Zone · DNS · Edit; Zone · Zone Settings · Edit (zone `spencer-morais.pt`) | Routes, security, cache rules |
 | `lab-status-read` | Zone · Analytics · Read; Account · Workers Scripts · Read | Monitoring only |
 
 ## Rotation cadence
@@ -23,12 +23,12 @@ Never put Global API Keys in git or browser bundles. Prefer **scoped API tokens*
 
 ```bash
 # 1) Measurement (GET)
-curl -sS 'https://stratamesh-poc.stratamesh.workers.dev/measure?node_id=FOG-NODE-PT-CM-001'
+curl -sS 'https://stratamesh-poc.stratamesh.workers.dev/measure?node_id=FOG-NODE-PT-SM-001'
 
 # 2) Incremental mint from on-chain evidence (POST)
 curl -sS -X POST 'https://stratamesh-poc.stratamesh.workers.dev/mint' \
   -H 'Content-Type: application/json' \
-  -d '{"node_id":"FOG-NODE-PT-CM-001","contribution_type":"storage","from_onchain":true}'
+  -d '{"node_id":"FOG-NODE-PT-SM-001","contribution_type":"storage","from_onchain":true}'
 ```
 
 Gate: measurement required · anti-double-claim via `poc_rewarded_units` · antifragile gate · Agora FX for STRATA pricing · graph settlement (DAG + IPFS pin + gossip).

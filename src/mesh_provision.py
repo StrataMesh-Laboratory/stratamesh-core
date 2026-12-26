@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os
 
-FOG_ID = "FOG-NODE-PT-CM-001"
-EDGE_ID = "EDGE-GROK-CMN-001"
+FOG_ID = "FOG-NODE-PT-SM-001"
+EDGE_ID = "EDGE-GROK-SMN-001"
 N_MIN_MEMBER = 2
 N_MIN_BYZANTINE = 3
 

@@ -6,7 +6,7 @@
 source = maildir:///home/box/mail/automation.desk
 # Mac alternate:
 # source = maildir://~/mail/automation.desk
-from = Automation Desk <automation.desk@calhegasmorais.pt>
+from = Automation Desk <automation.desk@spencer-morais.pt>
 default = INBOX
 check-mail-cmd = bash /path/to/repo/deploy/mac-fog/desk-mail-sync.sh
 check-mail = 5m

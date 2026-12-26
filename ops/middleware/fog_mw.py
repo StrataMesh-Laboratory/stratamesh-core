@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fog Python middleware — loopback CMN hop helper.
+"""Fog Python middleware — loopback SMN hop helper.
 
 Ports: 8790. Talks cap / metabol / plugin roster. Not public origin.
-Public aliases (macbook-server tunnel): auth.calhegasmorais.pt, mw.calhegasmorais.pt.
+Public aliases (macbook-server tunnel): auth.spencer-morais.pt, mw.spencer-morais.pt.
 
 This hop is the contingency/no-cap rail for Workbench dynamic session/state.
 Workers/KV stay paced (KV 50% cap; Workers 100k/day; sandbox-host burned 1.2M,
@@ -25,8 +25,8 @@ from urllib.request import Request, urlopen
 PORT = int(os.environ.get("FOG_MW_PY_PORT") or "8790")
 WORKERD = os.environ.get("WORKERD_HEALTH") or "http://127.0.0.1:8788"
 FOG = os.environ.get("FOG_HEALTH") or "http://127.0.0.1:8787"
-EDGE = "https://edge.calhegasmorais.pt"
-FOG_PUB = "https://fog.calhegasmorais.pt"
+EDGE = "https://edge.spencer-morais.pt"
+FOG_PUB = "https://node.spencer-morais.pt"
 SESS = {}  # token -> {email, exp, kind}
 WB = {}  # token -> {nfts, avatarId, at}  in-memory Workbench; not KV
 HOP = "python:8790"
@@ -47,7 +47,7 @@ MESH = {
     },
 }
 
-DEFAULT_OWNER = "FOG-NODE-PT-CM-001"
+DEFAULT_OWNER = "FOG-NODE-PT-SM-001"
 _REG = None
 
 
@@ -359,8 +359,8 @@ def payload(kind: str):
         "listening": True,
         "release": "v0.6.0-lab",
         "over": over,
-        "node_id": "FOG-NODE-PT-CM-001",
-        "edge_id": "EDGE-GROK-CMN-001",
+        "node_id": "FOG-NODE-PT-SM-001",
+        "edge_id": "EDGE-GROK-SMN-001",
         "n": 2,
         "mesh_member": True,
         "oracle_live": False,
@@ -441,7 +441,7 @@ def payload(kind: str):
 
 
 
-ORIGIN_ORCH = "https://calhegasmorais.pt/api/orchestrator/chat"
+ORIGIN_ORCH = "https://spencer-morais.pt/api/orchestrator/chat"
 
 
 def handle_orch_chat(method, body):

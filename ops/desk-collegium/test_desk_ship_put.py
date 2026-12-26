@@ -188,10 +188,10 @@ class TallyEmailVoters(unittest.TestCase):
         import desk_ship as ship
         state = {
             "members": [
-                {"id": "grok@calhegasmorais.pt", "vote": True},
-                {"id": "hermes@fog.calhegasmorais.pt", "vote": True},
-                {"id": "opencode@fog.calhegasmorais.pt", "vote": True},
-                {"id": "openclaw@fog.calhegasmorais.pt", "vote": True},
+                {"id": "grok@spencer-morais.pt", "vote": True},
+                {"id": "hermes@node.spencer-morais.pt", "vote": True},
+                {"id": "opencode@node.spencer-morais.pt", "vote": True},
+                {"id": "openclaw@node.spencer-morais.pt", "vote": True},
             ],
             "ship_policy": {"majority_frac": 0.5, "require_no_nack": True},
         }

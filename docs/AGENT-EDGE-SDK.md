@@ -5,12 +5,12 @@ It installs a **local contributor edge device** using the same mechanics as **ED
 
 | Resource | URL |
 |----------|-----|
-| **Edge desk (UI + API)** | https://edge.calhegasmorais.pt/ |
-| **Edge health JSON** | https://edge.calhegasmorais.pt/health |
-| **Edge status JSON** | https://edge.calhegasmorais.pt/status |
-| **Fog status** | https://status.calhegasmorais.pt/ |
-| **Gossip peers (mesh)** | https://calhegasmorais.pt/api/v1/gossip/peers |
-| **AIOps actions** | https://aiops.calhegasmorais.pt/actions |
+| **Edge desk (UI + API)** | https://edge.spencer-morais.pt/ |
+| **Edge health JSON** | https://edge.spencer-morais.pt/health |
+| **Edge status JSON** | https://edge.spencer-morais.pt/status |
+| **Fog status** | https://status.spencer-morais.pt/ |
+| **Gossip peers (mesh)** | https://spencer-morais.pt/api/v1/gossip/peers |
+| **AIOps actions** | https://aiops.spencer-morais.pt/actions |
 | **This SDK (canonical)** | https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/AGENT-EDGE-SDK.md |
 | **Edge node docs** | https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/EDGE-GROK-NODE.md |
 | **Local grounding pattern** | https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/EDGE-GROK-LOCAL.md |
@@ -25,13 +25,13 @@ A **contributor edge** is:
 
 1. **Local** background process(es) on the machine/session where the agent runs.  
 2. **Idle priority only** — never compete with the user’s primary work (same policy as EDGE-GROK).  
-3. **Observer + heartbeat** toward Fog / edge.calhegasmorais.pt / gossip.  
+3. **Observer + heartbeat** toward Fog / edge.spencer-morais.pt / gossip.  
 4. **Honest** — if offline, it must **not** appear as a live mesh peer.
 
 Reference identity on the graph today:
 
-- Fog: `FOG-NODE-PT-CM-001`  
-- Lab automation edge: `EDGE-GROK-CMN-001` (agent `grok@calhegasmorais.pt`, external assistant)  
+- Fog: `FOG-NODE-PT-SM-001`  
+- Lab automation edge: `EDGE-GROK-SMN-001` (agent `grok@spencer-morais.pt`, external assistant)  
 - Your device will use a **new** `node_id` you choose (see §3).
 
 ---
@@ -57,12 +57,12 @@ If the host cannot set nice/ionice, still enforce long intervals and short timeo
 node_id     = EDGE-CONTRIB-<AGENT>-<SHORT>   # e.g. EDGE-CONTRIB-CLAUDE-A1
 role        = edge
 lab         = true
-linked_fog  = FOG-NODE-PT-CM-001
+linked_fog  = FOG-NODE-PT-SM-001
 agent_label = <model or product name>
 operator    = <human GitHub handle or email if known>
 ```
 
-Do **not** reuse `EDGE-GROK-CMN-001` or `FOG-NODE-PT-CM-001`.
+Do **not** reuse `EDGE-GROK-SMN-001` or `FOG-NODE-PT-SM-001`.
 
 ---
 
@@ -71,12 +71,12 @@ Do **not** reuse `EDGE-GROK-CMN-001` or `FOG-NODE-PT-CM-001`.
 ### 4.1 Read mesh state
 
 ```bash
-curl -sS https://edge.calhegasmorais.pt/health
-curl -sS https://edge.calhegasmorais.pt/status
-curl -sS https://edge.calhegasmorais.pt/?format=json
-curl -sS https://status.calhegasmorais.pt/
-curl -sS https://calhegasmorais.pt/api/v1/gossip/peers
-curl -sS https://aiops.calhegasmorais.pt/actions
+curl -sS https://edge.spencer-morais.pt/health
+curl -sS https://edge.spencer-morais.pt/status
+curl -sS https://edge.spencer-morais.pt/?format=json
+curl -sS https://status.spencer-morais.pt/
+curl -sS https://spencer-morais.pt/api/v1/gossip/peers
+curl -sS https://aiops.spencer-morais.pt/actions
 ```
 
 ### 4.2 Semantics
@@ -98,7 +98,7 @@ When documenting or POSTing identity, use:
   "node_id": "EDGE-CONTRIB-EXAMPLE-01",
   "role": "edge",
   "lab": true,
-  "linked_fog": "FOG-NODE-PT-CM-001",
+  "linked_fog": "FOG-NODE-PT-SM-001",
   "substrate": "local-background",
   "agent": {
     "product": "claude|chatgpt|copilot|cursor|other",
@@ -139,11 +139,11 @@ contributor-edge/
 
 ```bash
 NODE_ID=EDGE-CONTRIB-REPLACE-ME
-FOG_ID=FOG-NODE-PT-CM-001
-EDGE_DESK_URL=https://edge.calhegasmorais.pt
-FOG_STATUS_URL=https://status.calhegasmorais.pt/
-FOG_GOSSIP_URL=https://calhegasmorais.pt/api/v1/gossip/peers
-AIOPS_URL=https://aiops.calhegasmorais.pt/actions
+FOG_ID=FOG-NODE-PT-SM-001
+EDGE_DESK_URL=https://edge.spencer-morais.pt
+FOG_STATUS_URL=https://status.spencer-morais.pt/
+FOG_GOSSIP_URL=https://spencer-morais.pt/api/v1/gossip/peers
+AIOPS_URL=https://aiops.spencer-morais.pt/actions
 HEARTBEAT_SEC=300
 HTTP_TIMEOUT_SEC=5
 MAX_RUNTIME_SEC=20
@@ -181,9 +181,9 @@ echo $! > state/heartbeat.pid
 ### Step E — Verify
 
 ```bash
-curl -sS https://edge.calhegasmorais.pt/health | head
+curl -sS https://edge.spencer-morais.pt/health | head
 cat state/last_heartbeat.json
-curl -sS https://calhegasmorais.pt/api/v1/gossip/peers
+curl -sS https://spencer-morais.pt/api/v1/gossip/peers
 ```
 
 Expect Fog + EDGE-GROK on gossip; your local node appears in **local state**, not necessarily on gossip until it has a public health URL.
@@ -202,7 +202,7 @@ To become a **listed** mesh edge (like EDGE-GROK):
   "node_id": "EDGE-CONTRIB-…",
   "role": "edge",
   "lab": true,
-  "linked_fog": "FOG-NODE-PT-CM-001",
+  "linked_fog": "FOG-NODE-PT-SM-001",
   "live": true
 }
 ```
@@ -222,7 +222,7 @@ To become a **listed** mesh edge (like EDGE-GROK):
 Install a StrataMesh lab contributor edge on THIS machine following:
 https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/AGENT-EDGE-SDK.md
 
-Identity: node_id=EDGE-CONTRIB-<PRODUCT>-<SHORT> · role=edge · lab=true · linked_fog=FOG-NODE-PT-CM-001
+Identity: node_id=EDGE-CONTRIB-<PRODUCT>-<SHORT> · role=edge · lab=true · linked_fog=FOG-NODE-PT-SM-001
 mode=local_observer · mesh_member=false unless public /health exists
 
 Policy: spare_capacity_only · nice 19 · ionice idle if possible · heartbeat_sec>=300 · HTTP timeout<=5s · max beat<=20s · never interfere with primary work
@@ -232,9 +232,9 @@ Each beat writes state/last_heartbeat.json (at, node_id, mode, mesh_member, prob
 On network errors: probes.*.ok=false with real error string — NEVER invent success or gossip membership.
 
 Probe when network works:
-https://edge.calhegasmorais.pt/health
-https://status.calhegasmorais.pt/
-https://calhegasmorais.pt/api/v1/gossip/peers
+https://edge.spencer-morais.pt/health
+https://status.spencer-morais.pt/
+https://spencer-morais.pt/api/v1/gossip/peers
 
 Success is SPLIT: PASS process (pid+nice+state file) vs PASS network (probes). DNS failure ⇒ PASS process / DEGRADED network — keep process up, do not fabricate peers.
 Show status.sh + last_heartbeat.json + ps nice line when done.
@@ -245,10 +245,10 @@ Show status.sh + last_heartbeat.json + ps nice line when done.
 ```text
 Process policy is OK but probes failed. Keep process. No invented probes.
 Use web/HTTP tools to fetch the three URLs above; merge into last_heartbeat.json with probes_via=agent_web_tool, mesh_member=false, probes_tool={...real data...}.
-Confirm EDGE-GROK-CMN-001 + FOG-NODE-PT-CM-001 from tool results. See SDK §11.
+Confirm EDGE-GROK-SMN-001 + FOG-NODE-PT-SM-001 from tool results. See SDK §11.
 ```
 
-Guided links: desk https://edge.calhegasmorais.pt/ · health/status on same host · fog https://status.calhegasmorais.pt/ · gossip https://calhegasmorais.pt/api/v1/gossip/peers · observers https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/CONTRIBUTOR-OBSERVERS.md
+Guided links: desk https://edge.spencer-morais.pt/ · health/status on same host · fog https://status.spencer-morais.pt/ · gossip https://spencer-morais.pt/api/v1/gossip/peers · observers https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/CONTRIBUTOR-OBSERVERS.md
 
 
 ## 8. Agent-specific notes
@@ -281,14 +281,14 @@ No vendor-specific binary is required — **HTTP JSON + idle local loop** is the
 - [ ] User can `stop` without killing unrelated processes  
 - [ ] No fake entry on gossip without public `/health` 200  
 
-**Reference implementation pattern:** EDGE-GROK local tree (`edge-grok/`) + public Worker https://edge.calhegasmorais.pt/
+**Reference implementation pattern:** EDGE-GROK local tree (`edge-grok/`) + public Worker https://edge.spencer-morais.pt/
 
 
 ---
 
 ## 11. Degraded network / DNS failure (agent sandboxes)
 
-Some runtimes (e.g. ChatGPT Code Interpreter, restricted containers) start the heartbeat with **correct nice/ionice** but **cannot resolve DNS** for `edge.calhegasmorais.pt` / Cloudflare.
+Some runtimes (e.g. ChatGPT Code Interpreter, restricted containers) start the heartbeat with **correct nice/ionice** but **cannot resolve DNS** for `edge.spencer-morais.pt` / Cloudflare.
 
 ### Required honesty
 
@@ -319,12 +319,12 @@ Never invent successful probes or gossip membership.
 ### Reference check (from a networked environment)
 
 ```bash
-curl -sS https://edge.calhegasmorais.pt/health
-curl -sS https://status.calhegasmorais.pt/
-curl -sS https://calhegasmorais.pt/api/v1/gossip/peers
+curl -sS https://edge.spencer-morais.pt/health
+curl -sS https://status.spencer-morais.pt/
+curl -sS https://spencer-morais.pt/api/v1/gossip/peers
 ```
 
-Expected: `EDGE-GROK-CMN-001` live; `FOG-NODE-PT-CM-001` operational; mesh count ≥ 1.
+Expected: `EDGE-GROK-SMN-001` live; `FOG-NODE-PT-SM-001` operational; mesh count ≥ 1.
 
 ### Accepted example
 

@@ -89,7 +89,7 @@ def run_simulation(num_nodes: int = 3, rounds: int = 20, submit_every: int = 2):
 
 def run_http_seed(port: int = 8787):
     """Optionally expose the first node via HTTP for external tools."""
-    node = SimulatedNode("FOG-NODE-PT-CM-001")
+    node = SimulatedNode("FOG-NODE-PT-SM-001")
     # Monkey-patch the global used by the HTTP handler for demo purposes
     import local_dag_node
     local_dag_node.NODE = node

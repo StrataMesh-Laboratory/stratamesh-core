@@ -12,7 +12,7 @@ from typing import Dict, List, Optional
 
 from protocol_benchmark import BURN, MINT, LabLedger
 
-NODE_WALLET = "FOG-NODE-PT-CM-001"
+NODE_WALLET = "FOG-NODE-PT-SM-001"
 FLOOR = 0.1  # below this: static NFTs only
 
 # 0 = static (no burn). >0 = resource action, debit to #0.

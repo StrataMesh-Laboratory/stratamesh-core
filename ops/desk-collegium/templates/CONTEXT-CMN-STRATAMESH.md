@@ -1,6 +1,6 @@
-# CONTEXT — CMN + StrataMesh (shared desk pack template)
+# CONTEXT — SMN + StrataMesh (shared desk pack template)
 
-Regenerated each cycle by `ensure_desk_surfaces()` into `$FOG_HOME/data/desk-outbox/CONTEXT-CMN-STRATAMESH.md`.
+Regenerated each cycle by `ensure_desk_surfaces()` into `$FOG_HOME/data/desk-outbox/CONTEXT-SMN-STRATAMESH.md`.
 Read-only pointers — **no secrets** — not Bot-private memory.
 
 ## Wake order
@@ -11,11 +11,11 @@ Read-only pointers — **no secrets** — not Bot-private memory.
 5. reports/latest.md
 6. Specialty self-audit + self-queue
 
-## CMN
+## SMN
 Nó Calhegas Morais · EDGE-GROK contract · FOG-DESK-* · collegium bus · academy teachers≠students
 
 ## StrataMesh proper
-ROADMAP-VISION spine · calhegasmorais.pt / sandbox / bancada · stratamesh-core · no_sca
+ROADMAP-VISION spine · spencer-morais.pt / sandbox / bancada · stratamesh-core · no_sca
 
 ## Live
 TODO.md · reports/gh-daily · discourse-daily · metabol lanes

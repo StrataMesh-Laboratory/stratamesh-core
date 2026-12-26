@@ -37,7 +37,7 @@ class AcademyExams(unittest.TestCase):
     def test_teachers_not_in_roster_students(self):
         roster = self.mod.load_roster(refresh=True)
         ids = {s.get("acb_id") for s in roster["students"]}
-        self.assertIn("ACB-ORCH-CMN-001", ids)
+        self.assertIn("ACB-ORCH-SMN-001", ids)
         self.assertIn("ACB-AIOPS-devops", ids)
         teacher_ids = {t["id"] for t in roster["teachers"]}
         self.assertIn("hermes", teacher_ids)

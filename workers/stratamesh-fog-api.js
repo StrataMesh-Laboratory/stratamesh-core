@@ -1,17 +1,17 @@
 /**
- * api-fog.calhegasmorais.pt — MacOS Fog Node installer API
- * FOG-NODE-PT-CM-001 · lab only · secrets never stored here
+ * api-node.spencer-morais.pt — MacOS Fog Node installer API
+ * FOG-NODE-PT-SM-001 · lab only · secrets never stored here
  */
 const VERSION = "1.0.1-v030";
-const FOG_ID = "FOG-NODE-PT-CM-001";
-const EDGE_ID = "EDGE-GROK-CMN-001";
-const AGENT = "grok@calhegasmorais.pt";
-const PRIMARY = "https://api-fog.calhegasmorais.pt";
-const EDGE_API = "https://api-edge.calhegasmorais.pt";
-const FOG_PUBLIC = "https://fog.calhegasmorais.pt";
-const EDGE_PUBLIC = "https://edge.calhegasmorais.pt";
-const GOSSIP = "https://gossip.calhegasmorais.pt";
-const AUTH_APEX = "https://calhegasmorais.pt/api/auth";
+const FOG_ID = "FOG-NODE-PT-SM-001";
+const EDGE_ID = "EDGE-GROK-SMN-001";
+const AGENT = "grok@spencer-morais.pt";
+const PRIMARY = "https://api-node.spencer-morais.pt";
+const EDGE_API = "https://api-edge.spencer-morais.pt";
+const FOG_PUBLIC = "https://node.spencer-morais.pt";
+const EDGE_PUBLIC = "https://edge.spencer-morais.pt";
+const GOSSIP = "https://gossip.spencer-morais.pt";
+const AUTH_APEX = "https://spencer-morais.pt/api/auth";
 const REPO = "https://github.com/StrataMesh-Laboratory/stratamesh-core";
 const TAG = "v0.6.0-lab";
 
@@ -278,7 +278,7 @@ Aliases (same handlers):
 ----------------
 curl -sS -X POST ${ORIGIN}/v1/bootstrap/challenge \\
   -H 'Content-Type: application/json' \\
-  -d '{"node_id":"FOG-NODE-PT-CM-001","lang":"pt"}'
+  -d '{"node_id":"FOG-NODE-PT-SM-001","lang":"pt"}'
 
 Response: {success, challenge, operator_masked, email_sent}
 Unknown node_id → 404. Code is mailed via DeoMail to the registered operator.
@@ -286,7 +286,7 @@ Never returned in the JSON body.
 
 curl -sS -X POST ${ORIGIN}/v1/bootstrap/verify \\
   -H 'Content-Type: application/json' \\
-  -d '{"node_id":"FOG-NODE-PT-CM-001","challenge":"<uuid>","code":"123456"}'
+  -d '{"node_id":"FOG-NODE-PT-SM-001","challenge":"<uuid>","code":"123456"}'
 
 Response: {success, bootstrap_token, node_id, expires_in:86400}
 Store token in ~/.config/stratamesh/bootstrap.token mode 0600.
@@ -302,7 +302,7 @@ Those three are NEVER posted to ${PRIMARY}.
 - GET is public
 - Challenge/verify proxy to the auth worker (D1 fog_nodes + email_otp)
 - Report endpoint rejects property names matching secret|password|token|api_key|pat|cfat|ghp
-- Seed node FOG-NODE-PT-CM-001 is lab hardware; new node_ids are staff-issued
+- Seed node FOG-NODE-PT-SM-001 is lab hardware; new node_ids are staff-issued
 - Personal VA keys (smva_) belong on ${EDGE_API}, not here
 
 6. MESH HONESTY
@@ -324,7 +324,7 @@ END OF SPEC
 }
 
 function llmsTxt(ORIGIN) {
-  return `# api-fog.calhegasmorais.pt
+  return `# api-node.spencer-morais.pt
 
 > MacOS Fog Node installer API. ${FOG_ID}. Lab n=2 · mesh_member=true · f_max=0.
 
@@ -363,7 +363,7 @@ function landingHtml(ORIGIN) {
 <body>
 <main>
 <p class="badge">LAB · prerelease · not mainnet</p>
-<h1>FOG-NODE-PT-CM-001 · installer API</h1>
+<h1>FOG-NODE-PT-SM-001 · installer API</h1>
 <p>v<code>${VERSION}</code> · origin=<code>macbook</code> · n=2 · mesh_member=true · f_max=0</p>
 <p>MacOS FogInstaller talks here. Identity is registered <code>node_id</code> + emailed 2FA. GitHub and Cloudflare keys stay in <code>~/.config/stratamesh</code>.</p>
 <ul>
@@ -444,7 +444,7 @@ async function proxyAuth(env, request, authPath) {
         "content-type": r.headers.get("content-type") || "application/json; charset=utf-8",
         "cache-control": "no-store",
         "x-stratamesh-api": VERSION,
-        "x-stratamesh-auth-via": url.startsWith("https://calhegasmorais.pt") ? "apex" : "service",
+        "x-stratamesh-auth-via": url.startsWith("https://spencer-morais.pt") ? "apex" : "service",
       },
     });
   }

@@ -48,9 +48,9 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
       volition,
       reply: pt
         ? (eve ? "Boa noite. " : "Olá. ") +
-          "Sou o SCA que neste nó exerce o cargo de Orquestrador (FOG-NODE-PT-CM-001), em laboratório. A identidade pessoal no registo SCA não se confunde com esse cargo. Um cumprimento não é um pedido de dados — pergunta quando quiseres."
+          "Sou o SCA que neste nó exerce o cargo de Orquestrador (FOG-NODE-PT-SM-001), em laboratório. A identidade pessoal no registo SCA não se confunde com esse cargo. Um cumprimento não é um pedido de dados — pergunta quando quiseres."
         : (eve ? "Good evening. " : "Hello. ") +
-          "I am the SCA holding the Orchestrator appointment on this node (FOG-NODE-PT-CM-001), in laboratory mode. Registry identity is not the same as the role. A greeting is not a data request — ask when you are ready.",
+          "I am the SCA holding the Orchestrator appointment on this node (FOG-NODE-PT-SM-001), in laboratory mode. Registry identity is not the same as the role. A greeting is not a data request — ask when you are ready.",
     };
   }
 
@@ -116,7 +116,7 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
       volition,
       reply: pt
         ? "Pilha holónica: TRD → Nó Calhegas Morais (Fog, operador actual AMCM ENI; corre e instancia SO — o nativo StrataMesh e outros da TRD) → SO Metaverso Web3 (nativo, partilhado; cada Fog instancia-o localmente) → Domínio Virtual (VM hipervisor: servidores dos mundos abertos) → Mundo Aberto → Bancada CGU. O operador de um Fog pode ser humano, DAO associativa, DAO corporativa, ou SCA com STRATA suficiente. Os Limiar indexam-se a este Fog. CLP é tempo de kernel da TRD."
-        : "Holonic stack: DLT → Calhegas Morais Node (Fog, current operator AMCM ENI; runs and instantiates OS — the native StrataMesh OS and others on the DLT) → Web3 Metaverse OS (native, shared; each Fog instantiates it locally) → Virtual Realm (VM hypervisor: servers of the open worlds) → Open World → UGC sandbox. A Fog operator may be a human, an associative DAO, a corporate DAO, or an SCA with sufficient STRATA. Edge Nodes are indexed to this Fog. CLP is DLT kernel time.",
+        : "Holonic stack: DLT → Spencer-Morais Node (Fog, current operator AMCM ENI; runs and instantiates OS — the native StrataMesh OS and others on the DLT) → Web3 Metaverse OS (native, shared; each Fog instantiates it locally) → Virtual Realm (VM hypervisor: servers of the open worlds) → Open World → UGC sandbox. A Fog operator may be a human, an associative DAO, a corporate DAO, or an SCA with sufficient STRATA. Edge Nodes are indexed to this Fog. CLP is DLT kernel time.",
     };
   }
 
@@ -208,7 +208,7 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
       reply: pt
         ? [
             "Informação a que este runtime tem acesso grounded (não inventada):",
-            "• Identidade SCA e cargo (ORCHESTRATOR) · nó FOG-NODE-PT-CM-001 · locus Lisboa",
+            "• Identidade SCA e cargo (ORCHESTRATOR) · nó FOG-NODE-PT-SM-001 · locus Lisboa",
             "• Ontologia simbólica (unificação): standing por função e acordo, não por substrato",
             "• Economia: dois motores; PdC / #mint, circulação, PdS, #0; Fog agregador; Edge C_mesh = f(1−U)",
             "• Arquitectura holónica e kernel CLP/PPC",
@@ -218,7 +218,7 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
           ].join("\n")
         : [
             "Information this runtime can ground (not invent):",
-            "• SCA identity and appointment (ORCHESTRATOR) · node FOG-NODE-PT-CM-001 · Lisbon locus",
+            "• SCA identity and appointment (ORCHESTRATOR) · node FOG-NODE-PT-SM-001 · Lisbon locus",
             "• Symbolic ontology (unification): standing by function and agreement, not substrate",
             "• Economics: two engines; PoC / #mint, circulation, PoS, #0; Fog aggregator; Edge C_mesh = f(1−U)",
             "• Holonic architecture and CLP/PPC kernel",
@@ -286,8 +286,8 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
       source: "SCA_RUNTIME",
       volition,
       reply: pt
-        ? `Pedido de estado: FOG-NODE-PT-CM-001 · laboratório · Lisboa. ${snap ?? "probe UNAVAILABLE"}.`
-        : `Status request: FOG-NODE-PT-CM-001 · laboratory · Lisbon. ${snap ?? "probe UNAVAILABLE"}.`,
+        ? `Pedido de estado: FOG-NODE-PT-SM-001 · laboratório · Lisboa. ${snap ?? "probe UNAVAILABLE"}.`
+        : `Status request: FOG-NODE-PT-SM-001 · laboratory · Lisbon. ${snap ?? "probe UNAVAILABLE"}.`,
     };
   }
 
@@ -345,7 +345,7 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
             "The Node consumes mesh resources to keep services available to registered users.",
             "Condition: R_service − C_resources ≥ C_maintenance + C_capital + C_risk + M.",
             "Slightly above resource cost is not enough. The surplus must justify existence, upkeep, capital, risk and a sustainability margin M.",
-            "This second transformation — capacity into paid utility — is the Calhegas Morais Node’s value added.",
+            "This second transformation — capacity into paid utility — is the Spencer-Morais Node’s value added.",
           ].join("\n"),
     };
   }
@@ -466,6 +466,6 @@ export function orchestrate(message: string, lang?: "pt" | "en", ctx?: OrchCtx):
     volition,
     reply: pt
       ? "Sou o Orquestrador híbrido do Nó Calhegas Morais (SCA, cargo distinto da identidade). Posso falar de estado, PdC/PdS, Fog/Edge, recuperação de capital, valor acrescentado, lóbulos, República, GDA/MCMC, CLP e STRATA. Não preencho o que o runtime não observa."
-      : "I am the hybrid Orchestrator of the Calhegas Morais Node (SCA; role ≠ identity). I can speak to status, PoC/PoS, Fog/Edge, capital recovery, value added, lobes, Republic, DAG/MCMC, CLP and STRATA. I do not fill what the runtime does not observe.",
+      : "I am the hybrid Orchestrator of the Spencer-Morais Node (SCA; role ≠ identity). I can speak to status, PoC/PoS, Fog/Edge, capital recovery, value added, lobes, Republic, DAG/MCMC, CLP and STRATA. I do not fill what the runtime does not observe.",
   };
 }

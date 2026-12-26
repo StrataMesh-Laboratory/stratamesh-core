@@ -59,9 +59,9 @@ The ideal contributor often sits at an **intersection** (few people have all six
 
 | Mechanism | Where | Audience |
 |-----------|--------|----------|
-| **Impact challenges** (Issues + metrics) | [fund.calhegasmorais.pt/challenges](https://fund.calhegasmorais.pt/challenges) | Grantors + grantees |
+| **Impact challenges** (Issues + metrics) | [node.spencer-morais.pt/fund/challenges](https://node.spencer-morais.pt/fund/challenges) | Grantors + grantees |
 | **GitHub Sponsors** | [@amcmorais](https://github.com/sponsors/amcmorais) · org pending staff | Recurring / one-time |
-| **ENI /pagamentos** | [calhegasmorais.pt/pagamentos](https://calhegasmorais.pt/pagamentos) | EUR rail (AMCM ENI) |
+| **ENI /pagamentos** | [spencer-morais.pt/pagamentos](https://spencer-morais.pt/pagamentos) | EUR rail (AMCM ENI) |
 | **Evidence on GitHub** | PRs, commits, reviews | Fund statistics layer |
 | **Recognition** | Labels `track:*`, good first issue | Discoverability |
 
@@ -93,4 +93,4 @@ See [CONTRIBUTOR-TRACKS.md](./CONTRIBUTOR-TRACKS.md).
 4. Review PRs against lab honesty (not mainnet claims).  
 5. Update this map when a community’s relevance shifts after evidence.
 
-*StrataMesh Laboratory · under AMCM ENI · FOG-NODE-PT-CM-001*
+*StrataMesh Laboratory · under AMCM ENI · FOG-NODE-PT-SM-001*
