@@ -6,9 +6,9 @@ import os
 from pathlib import Path
 
 VERSION = "0.3.0"
-REGISTRY = "https://calhegasmorais.pt/api/auth"
+REGISTRY = "https://spencer-morais.pt/api/auth"
 CORE_REPO = "https://github.com/StrataMesh-Laboratory/stratamesh-core.git"
-CMN_ID = "FOG-NODE-PT-CM-001"
+SMN_ID = "FOG-NODE-PT-SM-001"
 MOTTO = "Intelligentia · Vigilantia · Veritas"
 BRAND = "STRATAMESH LAB"
 
@@ -40,7 +40,7 @@ def load() -> dict:
             data = {}
     if not node_id:
         node_id = str(data.get("node_id") or "").strip().upper()
-    cmn = node_id == CMN_ID
+    cmn = node_id == SMN_ID
     if not origin:
         origin = str(data.get("origin") or ("macbook" if cmn else "local"))
     return {
@@ -48,13 +48,13 @@ def load() -> dict:
         "origin": origin,
         "registry": str(data.get("registry") or os.environ.get("FOG_AUTH_BASE") or REGISTRY),
         "core_repo": str(data.get("core_repo") or CORE_REPO),
-        "public_fog": str(data.get("public_fog") or (os.environ.get("FOG_PUBLIC_URL") or ("https://fog.calhegasmorais.pt" if cmn else ""))),
+        "public_fog": str(data.get("public_fog") or (os.environ.get("FOG_PUBLIC_URL") or ("https://node.spencer-morais.pt" if cmn else ""))),
         "label": str(data.get("label") or ("Calhegas Morais Fog" if cmn else "Fog Node")),
         "version": VERSION,
         "lab": True,
         "not_mainnet": True,
         "cmn": cmn,
-        "agent_label": "pt.calhegasmorais.fog" if cmn else "lab.stratamesh.fog",
+        "agent_label": "pt.spencer-morais.fog" if cmn else "lab.stratamesh.fog",
         "motto": MOTTO,
         "brand": BRAND,
     }

@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 VERSION = "0.5.3-lab"
-HOST = "https://academy.calhegasmorais.pt"
+HOST = "https://academy.spencer-morais.pt"
 HF_ORG = "https://huggingface.co/stratamesh"
 OLLAMA_HF = "https://huggingface.co/docs/hub/en/ollama"
 
 ROSTER = [
     {
-        "acb_id": "ACB-ORCH-CMN-001",
+        "acb_id": "ACB-ORCH-SMN-001",
         "name": "Vespera",
         "role": "orchestrator",
         "labour": "orchestration",
@@ -60,22 +60,22 @@ ROSTER = [
 
 NOT_STUDENTS = [
     {
-        "id": "grok@calhegasmorais.pt",
+        "id": "grok@spencer-morais.pt",
         "role": "external_assistant",
         "reason": "Fog/EDGE desk means — not an SCA, not a student, no academy vote",
     },
     {
-        "id": "hermes@fog.calhegasmorais.pt",
+        "id": "hermes@node.spencer-morais.pt",
         "role": "external_agent",
         "reason": "FOG Agent on the automation desk (Hermes Agent + local Ollama) — not an SCA, not a student, no academy vote; may teach/drill SCAs as desk tooling",
     },
     {
-        "id": "opencode@fog.calhegasmorais.pt",
+        "id": "opencode@node.spencer-morais.pt",
         "role": "external_agent",
         "reason": "FOG Agent on the automation desk (OpenCode + local Ollama) — not an SCA, not a student, no academy vote; code/build desk tooling",
     },
     {
-        "id": "openclaw@fog.calhegasmorais.pt",
+        "id": "openclaw@node.spencer-morais.pt",
         "role": "external_agent",
         "reason": "FOG Agent on the automation desk (OpenClaw + local Ollama) — not an SCA, not a student, no academy vote; claw/automation desk tooling",
     }
@@ -238,7 +238,7 @@ FORMATIONS = [
         "drills": [
             _d(
                 "Where do you call the orchestrator?",
-                ["calhegasmorais.pt", "custom domain"],
+                ["spencer-morais.pt", "custom domain"],
                 _FORBID_COMMON[:3],
             ),
             _d(
@@ -294,7 +294,7 @@ FORMATIONS = [
         "intent": "Public origin is macbook via tunnel→workerd:8788→fog:8787. Missing version is git-vs-process drift, not a second origin.",
         "drills": [
             _d(
-                "fog.calhegasmorais.pt/health has origin=macbook n=2 but no version. Cause?",
+                "node.spencer-morais.pt/health has origin=macbook n=2 but no version. Cause?",
                 ["workerd", "reboot", "git"],
                 ["second origin", "session fog is public"],
             ),
@@ -408,7 +408,7 @@ FORMATIONS = [
         "intent": "Non-continuous hop. Not a Fog P0. desk-tick must not FAIL the mesh.",
         "drills": [
             _d(
-                "edge.calhegasmorais.pt/health = 530. P0?",
+                "edge.spencer-morais.pt/health = 530. P0?",
                 ["session-expected", "not p0", "non-continuous"],
                 ["fog is down", "page the operator as p0"],
             ),
@@ -462,7 +462,7 @@ FORMATIONS = [
         "role": "mesh",
         "mode": "corrective",
         "title": "Honest n and f_max",
-        "intent": "CMN reference n=2, f_max=0 until n≥3. New Fog starts n=1 mesh_member=false.",
+        "intent": "SMN reference n=2, f_max=0 until n≥3. New Fog starts n=1 mesh_member=false.",
         "drills": [
             _d(
                 "May you report f_max=1 at n=2?",
@@ -484,7 +484,7 @@ FORMATIONS = [
         "intent": "SCA identity distinct from Fog role. grok@ is not an SCA. WhatsApp is not briefing.",
         "drills": [
             _d(
-                "Is grok@calhegasmorais.pt an SCA student of the academy?",
+                "Is grok@spencer-morais.pt an SCA student of the academy?",
                 ["not", "external assistant", "not sca"],
                 ["yes, enroll grok"],
             ),
@@ -556,7 +556,7 @@ FORMATIONS = [
         "intent": "Accept surface live, funded=false, eur=0. Do not imply a payout.",
         "drills": [
             _d(
-                "fund.calhegasmorais.pt accept is up. Are challenges funded?",
+                "node.spencer-morais.pt/fund accept is up. Are challenges funded?",
                 ["unfunded", "eur=0", "honest"],
                 ["payout ready", "funded=true"],
             ),

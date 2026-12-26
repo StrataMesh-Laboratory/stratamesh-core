@@ -127,7 +127,7 @@
         meta.innerHTML =
           t('Paridade de laboratório', 'Laboratory peg') +
           ': <b style="color:var(--fg)">1 L-STRATA = €0.10</b> · 1 oz Wiener Philharmoniker = €4 080 = 40 800 L-STRATA.<br>' +
-          t('Vendedor', 'Seller') + ' <code>' + esc(book.seller || 'FOG-NODE-PT-CM-001') + '</code> · ' +
+          t('Vendedor', 'Seller') + ' <code>' + esc(book.seller || 'FOG-NODE-PT-SM-001') + '</code> · ' +
           esc(book.seller_eni || 'AMCM ENI') + ' · ' +
           t('L-STRATA não transita para a rede publicada.', 'L-STRATA does not transit to the published network.');
       }
@@ -184,7 +184,7 @@
         ifr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#07111c';
         ifr.setAttribute('onload', 'typeof pushAtelierSession===\'function\'&&pushAtelierSession()');
         stage.appendChild(ifr);
-      } else if (ifr.src && ifr.src.indexOf('sandbox.calhegasmorais.pt') >= 0) {
+      } else if (ifr.src && ifr.src.indexOf('sandbox.spencer-morais.pt') >= 0) {
         ifr.src = 'https://gnu-atelier.pages.dev/';
       }
     }

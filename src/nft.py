@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 DEFAULT_SQLITE = os.environ.get("FOG_SQLITE_PATH") or "/tmp/stratamesh-fog.db"
-DEFAULT_OWNER = "FOG-NODE-PT-CM-001"
+DEFAULT_OWNER = "FOG-NODE-PT-SM-001"
 ORACLE_LIVE = False
 ALPHA32 = "abcdefghijklmnopqrstuvwxyz234567"
 

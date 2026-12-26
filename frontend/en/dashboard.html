@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>v0.6.0-lab · Portal · Calhegas Morais · StrataMesh</title>
-<meta name="description" content="StrataMesh CMN portal — authentication, wallet, Agora, Orchestrator.">
+<meta name="description" content="StrataMesh SMN portal — authentication, wallet, Agora, Orchestrator.">
 <style>
 :root{--bg:#0a0a0b;--fg:#e8e6e3;--muted:#8a8780;--line:#1c1c1f;--line2:#2a2a2e;--accent:#c4a574;--ok:#9caf88;--card:#111113;--danger:#c47a7a}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -105,7 +105,7 @@ body.in-session .user-info{display:flex!important}
 </head>
 <body>
 <div class="header">
-  <h1>StrataMesh <span>CMN Portal</span></h1>
+  <h1>StrataMesh <span>SMN Portal</span></h1>
   <div class="user-info" id="userInfo">
     <span id="userEmail"></span>
     <span class="role-badge" id="userRole"></span>
@@ -115,7 +115,7 @@ body.in-session .user-info{display:flex!important}
 
 <div class="login-page" id="loginPage">
   <div class="login-box">
-    <div class="login-kicker">Calhegas Morais Node</div>
+    <div class="login-kicker">Spencer-Morais Node</div>
     <h2 id="formTitle">Sign in</h2>
     <p class="login-lead">Laboratory reference portal — not mainnet.</p>
     <input type="email" id="email" placeholder="Email" autocomplete="email">
@@ -312,9 +312,9 @@ body.in-session .user-info{display:flex!important}
 
   <div class="panel" id="panel-sandbox">
     <h3 id="bancadaPanelTitle">GNU Atelier · renderer</h3>
-    <p style="color:var(--muted);margin-bottom:12px;font-size:.85rem">GNU Atelier is the 3D renderer only. The full sandbox/dashboard (session, settings, objects owned) is sandbox.calhegasmorais.pt, /sandbox and /dashboard.</p>
+    <p style="color:var(--muted);margin-bottom:12px;font-size:.85rem">GNU Atelier is the 3D renderer only. The full sandbox/dashboard (session, settings, objects owned) is sandbox.spencer-morais.pt, /sandbox and /dashboard.</p>
     <p style="margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center">
-      <a id="goSandbox" href="https://sandbox.calhegasmorais.pt/en/sandbox" onclick="try{var t=localStorage.getItem('sm_token')||localStorage.getItem('token')||''; var e=localStorage.getItem('sm_email')||''; if(t){ var u='https://sandbox.calhegasmorais.pt/en/sandbox#cmn='+encodeURIComponent(t); if(e) u+='&acct='+encodeURIComponent(e); this.href=u; }}catch(_){}" style="display:inline-block;padding:.55rem 1rem;background:var(--accent);color:#0a0a0b;border-radius:4px;text-decoration:none;font-weight:600;font-size:.85rem">Go to sandbox</a>
+      <a id="goSandbox" href="https://sandbox.spencer-morais.pt/en/sandbox" onclick="try{var t=localStorage.getItem('sm_token')||localStorage.getItem('token')||''; var e=localStorage.getItem('sm_email')||''; if(t){ var u='https://sandbox.spencer-morais.pt/en/sandbox#cmn='+encodeURIComponent(t); if(e) u+='&acct='+encodeURIComponent(e); this.href=u; }}catch(_){}" style="display:inline-block;padding:.55rem 1rem;background:var(--accent);color:#0a0a0b;border-radius:4px;text-decoration:none;font-weight:600;font-size:.85rem">Go to sandbox</a>
       <a href="/sandbox" style="color:var(--accent);font-size:.8rem">/sandbox</a>
     </p>
         <div id="bancadaStage" style="position:relative;width:100%;height:min(78vh,740px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#07111c;margin-bottom:1rem">
@@ -609,7 +609,7 @@ function toggleMode(){
   if(ta) ta.checked=false;
   var lab=document.getElementById('termsLabel');
   if(lab) lab.textContent=LANG==='en'
-    ? 'I accept the Calhegas Morais Node terms and conditions (version node-1.0).'
+    ? 'I accept the Spencer-Morais Node terms and conditions (version node-1.0).'
     : 'Aceito os termos e condições do Nó Calhegas Morais (versão node-1.0).';
   var link=document.getElementById('termsLink');
   if(link){ link.href='/api/auth/terms?lang='+(LANG==='en'?'en':'pt'); link.textContent=LANG==='en'?'Read full terms':'Ler termos completos'; }
@@ -775,7 +775,7 @@ function atelierToken(){ return localStorage.getItem('sm_token')||localStorage.g
 function isAtelierRendererOrigin(o){
   try{
     var h=o&&new URL(o).hostname;
-    return h==='gnu-atelier.pages.dev'||h==='atelier.calhegasmorais.pt';
+    return h==='gnu-atelier.pages.dev'||h==='atelier.spencer-morais.pt';
   }catch(_){ return false; }
 }
 function atelierRendererOrigin(){ return 'https://gnu-atelier.pages.dev'; }
@@ -1060,7 +1060,7 @@ async function loadWallet(){
     }
     if(b) b.textContent = (me && (me.balance!=null)) ? me.balance : (tok && tok.total_supply!=null ? Number(tok.total_supply).toLocaleString(LANG==='en'?'en-GB':'pt-PT',{maximumFractionDigits:2}) : '—');
     if(c) c.textContent = (me && (me.txCount!=null)) ? me.txCount : (tok && tok.holders!=null ? tok.holders : '—');
-    if(rank) rank.textContent = (tok && tok.nft_count!=null) ? ('NFT '+tok.nft_count) : 'CMN';
+    if(rank) rank.textContent = (tok && tok.nft_count!=null) ? ('NFT '+tok.nft_count) : 'SMN';
     if(list){
       if(me && me.transactions && me.transactions.length){
         list.innerHTML = me.transactions.map(function(tx){
@@ -1187,7 +1187,7 @@ async function loadACB(){
     var html='';
     if(team && team.host){
       html+='<div class="card" style="margin-bottom:.75rem;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:4px">';
-      html+='<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+T('Equipa AIOps · Nó CMN', 'AIOps team · CMN node')+'</div>';
+      html+='<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+T('Equipa AIOps · Nó SMN', 'AIOps team · SMN node')+'</div>';
       html+='<div style="margin-top:.4rem;color:var(--fg)">'+T('Líder', 'Lead')+': <code>'+esc(team.host.lead)+'</code></div>';
       html+='<div style="font-size:.82rem;color:var(--muted);margin-top:.35rem">'+(team.host.agents||[]).map(esc).join(' · ')+'</div>';
       html+='</div>';
@@ -1367,7 +1367,7 @@ async function loadSPA(){
 }
 async function registerSpa(){
   try{
-    await fetch('/api/v1/dao/spa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({node_id:'FOG-NODE-PT-CM-001',roles:['fog','pinner'],notice_days:14})});
+    await fetch('/api/v1/dao/spa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({node_id:'FOG-NODE-PT-SM-001',roles:['fog','pinner'],notice_days:14})});
     loadSPA();
   }catch(e){}
 }
@@ -1681,7 +1681,7 @@ async function loadWallet(){
     }
     if(b) b.textContent = (me && (me.balance!=null)) ? me.balance : (tok && tok.total_supply!=null ? Number(tok.total_supply).toLocaleString(LANG==='en'?'en-GB':'pt-PT',{maximumFractionDigits:2}) : '—');
     if(c) c.textContent = (me && (me.txCount!=null)) ? me.txCount : (tok && tok.holders!=null ? tok.holders : '—');
-    if(rank) rank.textContent = (tok && tok.nft_count!=null) ? ('NFT '+tok.nft_count) : 'CMN';
+    if(rank) rank.textContent = (tok && tok.nft_count!=null) ? ('NFT '+tok.nft_count) : 'SMN';
     if(list){
       if(me && me.transactions && me.transactions.length){
         list.innerHTML = me.transactions.map(function(tx){
@@ -1808,7 +1808,7 @@ async function loadACB(){
     var html='';
     if(team && team.host){
       html+='<div class="card" style="margin-bottom:.75rem;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:4px">';
-      html+='<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+T('Equipa AIOps · Nó CMN', 'AIOps team · CMN node')+'</div>';
+      html+='<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">'+T('Equipa AIOps · Nó SMN', 'AIOps team · SMN node')+'</div>';
       html+='<div style="margin-top:.4rem;color:var(--fg)">'+T('Líder', 'Lead')+': <code>'+esc(team.host.lead)+'</code></div>';
       html+='<div style="font-size:.82rem;color:var(--muted);margin-top:.35rem">'+(team.host.agents||[]).map(esc).join(' · ')+'</div>';
       html+='</div>';
@@ -1870,7 +1870,7 @@ async function loadEconomy(){
       st.textContent=T('Status indisponível', 'Status unavailable');
     }
     try{
-      var rb=await fetch(tokenBase+'/balance?account=FOG-NODE-PT-CM-001',{signal:AbortSignal.timeout(8000)});
+      var rb=await fetch(tokenBase+'/balance?account=FOG-NODE-PT-SM-001',{signal:AbortSignal.timeout(8000)});
       if(rb.ok){
         var bj=await rb.json();
         var strata=(bj.balances&&bj.balances[0]&&bj.balances[0].balance)!=null?bj.balances[0].balance:bj.balance;
@@ -2180,7 +2180,7 @@ async function loadWallet(){
     if(strata==null&&bal) strata=bal.balance;
     if(b) b.textContent=strata!=null?Number(strata).toLocaleString(undefined,{maximumFractionDigits:5}):(mon?Number(mon.circulating_supply||0).toLocaleString(undefined,{maximumFractionDigits:0}):'—');
     if(c) c.textContent=mon&&mon.out_of_circulation!=null?Number(mon.out_of_circulation).toFixed(2):'—';
-    if(rank) rank.textContent='CMN';
+    if(rank) rank.textContent='SMN';
     if(list){
       list.innerHTML='<p style="font-size:.8rem;color:var(--muted)">'+T('Circulação rede', 'Network circulating')+': '+(mon&&mon.circulating_supply!=null?Number(mon.circulating_supply).toLocaleString(undefined,{maximumFractionDigits:2}):'—')+
         ' · #mint '+(mon&&mon.poles&&mon.poles.mint?mon.poles.mint.total_emitted:'—')+
@@ -3140,7 +3140,7 @@ window.__bancadaOnShow = function(){
       if(account) meta.innerHTML='Conta: <b style="color:var(--fg)">'+esc(account)+'</b>';
       else meta.innerHTML='Conta: <b style="color:var(--muted)">—</b>';
     }
-    set('nodeRank', 'FOG-NODE-PT-CM-001');
+    set('nodeRank', 'FOG-NODE-PT-SM-001');
 
     var bal=null, mon=null, tok=null, nfts=[], me=null;
     try{
@@ -3406,7 +3406,7 @@ var nftEl=document.getElementById('walletNftList');
       var acb=await get('/api/v1/acb/list').catch(function(){return {acbs:[]};});
       var depin=await get('/api/v1/depin/providers').catch(function(){return {providers:[]};});
       var svc=await get('/api/v1/agent-services/list').catch(function(){return {services:[]};});
-      var bal=await get('/api/v1/token/balance?account=FOG-NODE-PT-CM-001').catch(function(){return null;});
+      var bal=await get('/api/v1/token/balance?account=FOG-NODE-PT-SM-001').catch(function(){return null;});
       var fog=bal&&bal.balances&&bal.balances[0]?bal.balances[0].balance:null;
       set('ecoFogBal', fog!=null?Number(fog).toFixed(4):'—');
       set('ecoCirc', mon&&mon.circulating_supply!=null?Number(mon.circulating_supply).toLocaleString('pt-PT',{maximumFractionDigits:0}):'—');
@@ -3442,7 +3442,7 @@ var nftEl=document.getElementById('walletNftList');
 
   window.loadSPAPanel=async function(){
     try{
-      var owner = (typeof me==='function' && me()) || (window.localStorage && (localStorage.getItem('sm_email')||localStorage.getItem('email'))) || 'FOG-NODE-PT-CM-001';
+      var owner = (typeof me==='function' && me()) || (window.localStorage && (localStorage.getItem('sm_email')||localStorage.getItem('email'))) || 'FOG-NODE-PT-SM-001';
       var d=await get('/api/v1/token/spa/list?owner='+encodeURIComponent(owner)).catch(function(){ return null; });
       if(!d || !(d.spas||[]).length){
         d=await get('/api/v1/token/spa/list').catch(function(){ return {spas:[]}; });
@@ -3481,7 +3481,7 @@ var nftEl=document.getElementById('walletNftList');
   window.mintSpaNft=async function(){
     var msg=document.getElementById('spaMsg');
     try{
-      var owner=(typeof me==='function' && me()) || (window.localStorage && (localStorage.getItem('sm_email')||localStorage.getItem('email'))) || 'FOG-NODE-PT-CM-001';
+      var owner=(typeof me==='function' && me()) || (window.localStorage && (localStorage.getItem('sm_email')||localStorage.getItem('email'))) || 'FOG-NODE-PT-SM-001';
       var name=(document.getElementById('spaMintName')||{}).value||'APS';
       var coll=Number((document.getElementById('spaMintColl')||{}).value||0.5);
       if(!(coll>=0.1)){ if(msg) msg.textContent='Minimum collateral 0.1 STRATA.'; return; }
@@ -3496,7 +3496,7 @@ var nftEl=document.getElementById('walletNftList');
     var msg=document.getElementById('spaMsg');
     try{
       if(msg) msg.textContent='Executing…';
-      var r=await fetch('/api/v1/token/spa/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nft_id:id,actor:(typeof me==='function'&&me())||'FOG-NODE-PT-CM-001'})});
+      var r=await fetch('/api/v1/token/spa/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nft_id:id,actor:(typeof me==='function'&&me())||'FOG-NODE-PT-SM-001'})});
       var j=await r.json();
       if(msg) msg.textContent=j.success?('Executing · '+id):(j.error||'falha');
       loadSPAPanel();
@@ -3506,7 +3506,7 @@ var nftEl=document.getElementById('walletNftList');
     var msg=document.getElementById('spaMsg');
     try{
       if(msg) msg.textContent='Completing…';
-      var r=await fetch('/api/v1/token/spa/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nft_id:id,actor:(typeof me==='function'&&me())||'FOG-NODE-PT-CM-001',close:true})});
+      var r=await fetch('/api/v1/token/spa/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nft_id:id,actor:(typeof me==='function'&&me())||'FOG-NODE-PT-SM-001',close:true})});
       var j=await r.json();
       if(msg) msg.textContent=j.success?('Closed · '+id):(j.error||'failed');
       loadSPAPanel();
@@ -3685,7 +3685,7 @@ window.loadACBPanel=async function(){
         || roster.find(function(r){ return /ORCH|orchestr/i.test(String(r.appointment)+String(r.sca_id)); });
       if(roleBox){
         var op=(status&&status.operator)||'—';
-        var nid=(status&&status.node_id)||'FOG-NODE-PT-CM-001';
+        var nid=(status&&status.node_id)||'FOG-NODE-PT-SM-001';
         if(orch){
           roleBox.innerHTML='<div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem">Cargo no nó</div>'+
             '<div style="color:var(--fg)"><strong>'+esc(orch.identity_name)+'</strong> · <code>'+esc(orch.sca_id)+'</code></div>'+
@@ -4395,7 +4395,7 @@ async function forgotPassword(){
         meta.innerHTML =
           t('Paridade de laboratório', 'Laboratory peg') +
           ': <b style="color:var(--fg)">1 L-STRATA = €0.10</b> · 1 oz Wiener Philharmoniker = €4 080 = 40 800 L-STRATA.<br>' +
-          t('Vendedor', 'Seller') + ' <code>' + esc(book.seller || 'FOG-NODE-PT-CM-001') + '</code> · ' +
+          t('Vendedor', 'Seller') + ' <code>' + esc(book.seller || 'FOG-NODE-PT-SM-001') + '</code> · ' +
           esc(book.seller_eni || 'AMCM ENI') + ' · ' +
           t('L-STRATA não transita para a rede publicada.', 'L-STRATA does not transit to the published network.');
       }

@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run")
     ap.add_argument("--runtime", choices=["symbolic", "ollama"], default="symbolic")
     ap.add_argument("--flux", action="store_true", help="run dual-lobe QIGA tick after grade")
-    ap.add_argument("--acb", default="ACB-ORCH-CMN-001")
+    ap.add_argument("--acb", default="ACB-ORCH-SMN-001")
     args = ap.parse_args(argv)
 
     if args.dump:

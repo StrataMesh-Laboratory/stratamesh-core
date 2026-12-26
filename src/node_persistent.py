@@ -54,7 +54,7 @@ from account_lifecycle import AccountGraph
 
 
 class PersistentFogNode:
-    def __init__(self, node_id: str = "FOG-NODE-PT-CM-001", db_path: str = "/tmp/stratamesh-fog.db"):
+    def __init__(self, node_id: str = "FOG-NODE-PT-SM-001", db_path: str = "/tmp/stratamesh-fog.db"):
         self.node_id = node_id
         self.dag = PersistentDAG(db_path)
         self.gossip = GossipNode(self.dag)
@@ -1100,7 +1100,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8787)
     parser.add_argument("--db", default="/tmp/stratamesh-fog.db")
-    parser.add_argument("--id", default="FOG-NODE-PT-CM-001")
+    parser.add_argument("--id", default="FOG-NODE-PT-SM-001")
     args = parser.parse_args()
 
     NODE = PersistentFogNode(node_id=args.id, db_path=args.db)

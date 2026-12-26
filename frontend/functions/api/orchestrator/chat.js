@@ -1,6 +1,6 @@
 /**
  * Cloudflare Pages Function — origin POST /api/orchestrator/chat (fail-open).
- * Custom domain calhegasmorais.pt (never workers.dev).
+ * Custom domain spencer-morais.pt (never workers.dev).
  * GET/HEAD always 200 JSON. POST always 200 JSON in <2s (AbortSignal 1500ms).
  */
 function pulseId() {
@@ -23,8 +23,8 @@ function json(data, status) {
 function localReply(message, extra) {
   const msg = String(message || '').trim();
   const reply = msg
-    ? ('Orquestrador CMN (Pages origin). Recebi: «' + msg.slice(0, 280) + '». SCA-ORCH-CMN-001 · FOG-NODE-PT-CM-001 · n=1 · mesh_member=false · oracle_live=false.')
-    : 'Orquestrador CMN (Pages origin). Pulso vazio aceite. FOG-NODE-PT-CM-001 · n=1.';
+    ? ('Orquestrador SMN (Pages origin). Recebi: «' + msg.slice(0, 280) + '». SCA-ORCH-SMN-001 · FOG-NODE-PT-SM-001 · n=1 · mesh_member=false · oracle_live=false.')
+    : 'Orquestrador SMN (Pages origin). Pulso vazio aceite. FOG-NODE-PT-SM-001 · n=1.';
   return Object.assign({
     reply,
     clearance: 'public',
@@ -33,7 +33,7 @@ function localReply(message, extra) {
     role: 'orchestrator',
     source: 'pages-function-originOrchChat',
     lab: true,
-    node_id: 'FOG-NODE-PT-CM-001',
+    node_id: 'FOG-NODE-PT-SM-001',
     version: 'origin-orch-chat-1.1.0',
   }, extra || {});
 }
@@ -63,7 +63,7 @@ async function withTimeout(promise, ms, label) {
 async function probeFogHealth1500() {
   const a = abortAfter(1500);
   try {
-    const r = await withTimeout(fetch('https://fog.calhegasmorais.pt/health', {
+    const r = await withTimeout(fetch('https://node.spencer-morais.pt/health', {
       method: 'GET',
       headers: { Accept: 'application/json' },
       signal: a.signal,
@@ -96,10 +96,10 @@ export async function onRequest(context) {
       service: 'stratamesh-orchestrator',
       methods: ['GET', 'POST', 'OPTIONS'],
       pulse_id: pulseId(),
-      origin: 'calhegasmorais.pt',
+      origin: 'spencer-morais.pt',
       version: 'origin-orch-chat-1.1.0',
       lab: true,
-      node_id: 'FOG-NODE-PT-CM-001',
+      node_id: 'FOG-NODE-PT-SM-001',
     };
     if (request.method === 'HEAD') return new Response(null, { status: 200, headers: cors(new Headers()) });
     return json(body, 200);

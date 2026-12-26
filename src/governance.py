@@ -103,8 +103,8 @@ class Governance:
 
 def demo():
     g = Governance()
-    p = g.propose("FOG-NODE-PT-CM-001", "Raise pin SLA", "Increase pin success target to 99.5%")
-    g.vote(p.proposal_id, "FOG-NODE-PT-CM-001", "yes", 2.0)
+    p = g.propose("FOG-NODE-PT-SM-001", "Raise pin SLA", "Increase pin success target to 99.5%")
+    g.vote(p.proposal_id, "FOG-NODE-PT-SM-001", "yes", 2.0)
     g.vote(p.proposal_id, "EDGE-02", "no", 1.0)
     print(g.summary())
     assert g.proposals[p.proposal_id].status.value == "passed"

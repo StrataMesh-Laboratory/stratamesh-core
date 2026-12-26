@@ -23,7 +23,7 @@ from tip_selection import DAG, Transaction, TxType
 
 
 class FogNode:
-    def __init__(self, node_id: str = "FOG-NODE-PT-CM-001"):
+    def __init__(self, node_id: str = "FOG-NODE-PT-SM-001"):
         self.node_id = node_id
         self.dag = DAG()
         self.dag.bootstrap()

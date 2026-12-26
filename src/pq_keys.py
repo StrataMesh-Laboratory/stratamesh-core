@@ -100,7 +100,7 @@ class PQKeyRegistry:
 
         Never `import oqs` unless a shared lib is already present.
         liboqs-python auto-installs on import and raises SystemExit(1)
-        when cmake is missing, which killed FOG-NODE-PT-CM-001 (origin 502).
+        when cmake is missing, which killed FOG-NODE-PT-SM-001 (origin 502).
         SystemExit is BaseException, so `except Exception` does not catch it.
         """
         try:
@@ -127,7 +127,7 @@ class PQKeyRegistry:
 
 def demo():
     r = PQKeyRegistry()
-    k = r.generate("FOG-NODE-PT-CM-001", "Dilithium3-lab", purpose="tx-signing")
+    k = r.generate("FOG-NODE-PT-SM-001", "Dilithium3-lab", purpose="tx-signing")
     print(k.key_id, k.algorithm)
     print(r.summary())
     print("pq_keys demo OK")
