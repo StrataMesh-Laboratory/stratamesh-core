@@ -6,10 +6,10 @@ Add account **alongside** existing `grok@` — do not replace grok@.
 
 | Field | Value |
 |-------|--------|
-| Email | `automation.desk@calhegasmorais.pt` |
+| Email | `automation.desk@spencer-morais.pt` |
 | Display | Automation Desk (collegium) |
 | IMAP | `127.0.0.1:143` (Dovecot) **or** Maildir bridge used by site |
 | SMTP | vaulted via `~/.config/stratagrok/automation.desk.smtp` |
 | Password | from vault file — **never** commit |
 
-Standing: `external_assistant` CMN collegium. Shared by all six desk agents.
+Standing: `external_assistant` SMN collegium. Shared by all six desk agents.

@@ -3,7 +3,7 @@
 Session path for Free plan (no Admin API key).
 Reads DISCOURSE_PASSWORD or ~/.config/stratamesh/secrets.env
   DISCOURSE_USER=stratamesh-grok
-  DISCOURSE_EMAIL=grok@calhegasmorais.pt
+  DISCOURSE_EMAIL=grok@spencer-morais.pt
   DISCOURSE_PASSWORD=...
 Never prints the password.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 FORUM = "https://stratamesh.discourse.group"
 IDP = "https://id.discourse.com"
 USER = os.environ.get("DISCOURSE_USER", "stratamesh-grok")
-EMAIL = os.environ.get("DISCOURSE_EMAIL", "grok@calhegasmorais.pt")
+EMAIL = os.environ.get("DISCOURSE_EMAIL", "grok@spencer-morais.pt")
 
 def load_password():
     if os.environ.get("DISCOURSE_PASSWORD"):

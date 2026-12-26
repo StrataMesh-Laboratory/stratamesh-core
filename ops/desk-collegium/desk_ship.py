@@ -54,10 +54,10 @@ except Exception:  # pragma: no cover
     desk_origin_put = None  # type: ignore
 
 DEFAULT_VOTERS = [
-    {"id": "stratagrok", "owner": "grok@calhegasmorais.pt", "vote": True, "role": "lead"},
-    {"id": "hermes", "owner": "hermes@fog.calhegasmorais.pt", "vote": True, "role": "coord"},
-    {"id": "opencode", "owner": "opencode@fog.calhegasmorais.pt", "vote": True, "role": "code"},
-    {"id": "openclaw", "owner": "openclaw@fog.calhegasmorais.pt", "vote": True, "role": "claw"},
+    {"id": "stratagrok", "owner": "grok@spencer-morais.pt", "vote": True, "role": "lead"},
+    {"id": "hermes", "owner": "hermes@node.spencer-morais.pt", "vote": True, "role": "coord"},
+    {"id": "opencode", "owner": "opencode@node.spencer-morais.pt", "vote": True, "role": "code"},
+    {"id": "openclaw", "owner": "openclaw@node.spencer-morais.pt", "vote": True, "role": "claw"},
     {"id": "fog-assistant", "owner": "cmn-fog-assistant", "vote": True, "role": "fog"},
     {"id": "edge-assistant", "owner": "cmn-edge-assistant", "vote": True, "role": "edge"},
 ]
@@ -99,13 +99,13 @@ def normalize_voter(raw: str) -> str:
     aliases = {
         "stratagrok": "stratagrok",
         "grok": "stratagrok",
-        "grok@calhegasmorais.pt": "stratagrok",
+        "grok@spencer-morais.pt": "stratagrok",
         "hermes": "hermes",
-        "hermes@fog.calhegasmorais.pt": "hermes",
+        "hermes@node.spencer-morais.pt": "hermes",
         "opencode": "opencode",
-        "opencode@fog.calhegasmorais.pt": "opencode",
+        "opencode@node.spencer-morais.pt": "opencode",
         "openclaw": "openclaw",
-        "openclaw@fog.calhegasmorais.pt": "openclaw",
+        "openclaw@node.spencer-morais.pt": "openclaw",
         "fog": "fog-assistant",
         "fog-assistant": "fog-assistant",
         "cmn-fog-assistant": "fog-assistant",

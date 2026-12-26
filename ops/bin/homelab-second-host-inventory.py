@@ -16,8 +16,8 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
-FOG_PUBLIC = os.environ.get("FOG_PUBLIC_URL") or "https://fog.calhegasmorais.pt"
-KNOWN_FOG = "FOG-NODE-PT-CM-001"
+FOG_PUBLIC = os.environ.get("FOG_PUBLIC_URL") or "https://node.spencer-morais.pt"
+KNOWN_FOG = "FOG-NODE-PT-SM-001"
 UA = "stratamesh-homelab-inventory/1 (+lab; oracle_live=false)"
 
 
@@ -83,7 +83,7 @@ def main() -> int:
         if any(x in host for x in ("rpi", "pi4", "pi5", "nuc", "homelab", "fog-2", "fog2")):
             extra_fog.append(p)
 
-    second = False  # no Fog /status besides FOG-NODE-PT-CM-001 observed from this hop
+    second = False  # no Fog /status besides FOG-NODE-PT-SM-001 observed from this hop
     report = {
         "schema": "stratamesh.homelab_second_host.inventory.v1",
         "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -104,7 +104,7 @@ def main() -> int:
         "second_fog_host": second,
         "m2_hold": True,
         "not_a_second_host": [
-            "n=2 mesh_flags / EDGE-GROK-CMN-001",
+            "n=2 mesh_flags / EDGE-GROK-SMN-001",
             "MariaDB fog_cmn offload",
             "same-Mac workerd",
             "workers.dev",

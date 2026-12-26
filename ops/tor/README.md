@@ -34,7 +34,7 @@ Environment FOG_TOR_SOCKS uses scheme socks5h to 127.0.0.1 port 9050. TOR_SOCKS 
 
 Helpers wrap outbound HTTP only when the env is set.
 Unset env: no proxy (stdlib urllib). Set env: Fog/EDGE gossip HTTP may wrap.
-Never routed through Tor: Cloudflare GraphQL and api.cloudflare.com; GitHub; wrangler and workers.dev; this lab CF-fronted apex (calhegasmorais.pt, grok.me). Those break or burn extra circuits and are not the anonymity target.
+Never routed through Tor: Cloudflare GraphQL and api.cloudflare.com; GitHub; wrangler and workers.dev; this lab CF-fronted apex (spencer-morais.pt, grok.me). Those break or burn extra circuits and are not the anonymity target.
 
 Operator VPN daemons may run **beside** Tor (not wrapping tor outbound). See [OPERATOR-VPN.md](OPERATOR-VPN.md). Do not default-route the box through a VPN (would capture Cloudflare GraphQL, GitHub, wrangler). Do not send CF / GitHub / wrangler through VPN or Tor. SOCKS 127.0.0.1:9050 and the v3 onion stay the security plane. Not an anonymity, aBFT, or mainnet claim.
 

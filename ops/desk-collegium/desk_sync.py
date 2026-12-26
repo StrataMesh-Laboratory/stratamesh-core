@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bidirectional sync with https://api-edge.calhegasmorais.pt/desk
+"""Bidirectional sync with https://api-edge.spencer-morais.pt/desk
 
 Live pull+push on Fog TUI r / auto-r (60s instrument). g / auto-g is upgrades only.
 Bearer DESK_TOKEN from automation-desk vault files only — never git, never chat.
@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_URL = os.environ.get("DESK_URL") or "https://api-edge.calhegasmorais.pt/desk"
+DEFAULT_URL = os.environ.get("DESK_URL") or "https://api-edge.spencer-morais.pt/desk"
 
 
 def _now() -> str:
@@ -357,7 +357,7 @@ def build_push_payload(git_sha: str = "") -> dict:
     return {
         "schema": "desk.snapshot.v1",
         "synced_at": _now(),
-        "git": {"sha": (git_sha or "")[:40], "node": "FOG-NODE-PT-CM-001"},
+        "git": {"sha": (git_sha or "")[:40], "node": "FOG-NODE-PT-SM-001"},
         "mail": mail,
         # backward-compat top-level mail fields
         "mailbox": mail.get("mailbox") or "",

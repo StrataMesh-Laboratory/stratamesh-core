@@ -17,7 +17,7 @@
       "tailscale-api",
       "cursor-api"
     ],
-    "zone_suffix": "calhegasmorais.pt",
+    "zone_suffix": "spencer-morais.pt",
     "never_workers_dev": true,
     "note": "One multiplex /health should return n facts. Cache hits cost 0. Capacity grows with density, not with plan upgrades."
   },

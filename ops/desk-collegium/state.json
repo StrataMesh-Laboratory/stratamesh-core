@@ -4,7 +4,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-m2-twohost",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "M-II: distinct second host INV/TX — Mac+Pi/AWS-shaped peer when ready; Oracle optional; MariaDB=offload not a host",
       "status": "refer",
@@ -68,7 +68,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-ch-oracle-gr",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "OPTIONAL Oracle grok90 chase — never blocks desk; MariaDB+Mac Act now",
       "status": "escalate",
@@ -98,7 +98,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-oracle-260826",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "OPTIONAL Oracle grok90 chase 260826-001576 — escalate only; never blocks desk Acts",
       "status": "refer",
@@ -131,7 +131,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-gcp-e2micro-fog",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "Spike: GCP Always Free e2-micro as Oracle VM substitute — Fog+SQLite peer via Tailscale/CF tunnel; MW stays Mac; oracle_live=false until honest remote Fog",
       "status": "refer",
@@ -164,7 +164,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-host-fly-probe",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "proj-host-fly-probe",
       "status": "revise",
@@ -213,7 +213,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-host-rpi-nuc-peer",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "fog",
       "intent": "Act: spare RPi/NUC/homelab Fog peer + Tailscale/cloudflared — distinct second host",
       "status": "refer",
@@ -244,7 +244,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-host-gcp-e2-micro",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "lead",
       "intent": "Act spike: GCP Always Free e2-micro Fog peer (Oracle VM substitute); André 2FA for signup",
       "status": "escalate",
@@ -383,7 +383,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m5-public-testnet",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "M-V / control-law next: public testnet — resource discovery, offers, allocation, execution, evidence, receipts, settlement, heterogeneous nodes, real demand (ROADMAP-VISION Milestone V + ROADMAP-PUBLI",
       "status": "audit",
@@ -521,7 +521,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-poc-settlement",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "Settlement centre: Proof≠claim mint path; #mint emit-only, #0 burn sink; lab Agora ≠ production custody (ROADMAP-PUBLIC-v0.3 five centres + PROOF-OF-SUBSISTENCE). Not PASS.",
       "status": "constrain",
@@ -544,7 +544,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m6-metaversal-os",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "M-VI: persistent domains/worlds/sandboxes/subjects/SCAs/assets/temporal state/volition/world portability (ROADMAP-VISION Milestone VI). Lab chrome is not this bar.",
       "status": "revise",
@@ -580,7 +580,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m7-terminalization",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "M-VII: separate interface hardware from computational capability — lightweight terminals consume fabric compute (ROADMAP-VISION Milestone VII). Not claimed.",
       "status": "revise",
@@ -616,7 +616,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m8-global-fabric",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "M-VIII: heterogeneous global pools, geographic/energy-aware allocation, dynamic pricing, evidence confidence, cross-domain discovery (ROADMAP-VISION Milestone VIII). Not claimed.",
       "status": "audit",
@@ -826,7 +826,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m9-mature-mainnet",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "TELOS M-IX: reliably perform Intention→Requirement→Discovery→Allocation→Physical Execution→Evidence→Receipt→Settlement→Persistent State (ROADMAP-VISION Milestone IX). Explicit decision — not scheduled",
       "status": "audit",
@@ -958,7 +958,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-inst-stage1-lab",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "Institutional STAGE 1: Portuguese APsFL when ≥2 founders exist — research identity only today (INSTITUTIONAL-ROADMAP). Do not claim association status. Do not touch ENI.",
       "status": "audit",
@@ -1104,7 +1104,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-os-m10-publication",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "os-lib/roadmap.ts m10 (gated): only effective PoC transits published version; contribution-measurement audit + independent production nodes (PHASES m10). Gated — not claimed.",
       "status": "audit",
@@ -1255,7 +1255,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-wave-ts-taper-t2-plan-20260912",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Plan T2 refresh: drain 100.x inventory via WG/Fog notes; ts-api read-only until T3; no paid seats",
       "status": "revise",
@@ -1307,7 +1307,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-wave-spa-quality-gh182-20260912",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "Act: GH#182/#181/#178 SPA registry quality — public /status spa.total=0 source=empty is honest but empty; investigate seed path without fabricating members",
       "status": "revise",
@@ -1346,7 +1346,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-gha34756210657",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "actions:run:34756210657 FAIL protocol-invariants: fix(fog): ensure_self_spa boot seed — GH#178 SPA quality",
       "status": "revise",
@@ -1382,7 +1382,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-ts-taper-t2",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Plan T2: drain 100.x from scripts/connectors/notes; inventory via WG/Fog; ts-api read-only until T3",
       "status": "revise",
@@ -1434,7 +1434,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-ts-taper-t3",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "Plan T3 from 2026-09-14: tailscale down, revoke auth/API keys, confirm WG+OVPN+named-tunnel+Tor only — never convert trial→paid",
       "status": "audit",
@@ -1628,7 +1628,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-gha34794482445",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "actions:run:34794482445 FAIL Automated Issue Management & Escalation: [AIOps autonomous] SG-GOSSIP — Keep fog+edge gossip peers listed and honest (no fabricated members)",
       "status": "revise",
@@ -1663,7 +1663,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-ts-taper-t1",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Act T1 NOW: Mac+iPhone prove WG 10.88.0.0/24 (Mac 10.88.0.2) + OpenVPN operator path — dual-run OK; no paid seats; TRIAL_ENDS_PT=2026-09-16",
       "status": "revise",
@@ -1680,7 +1680,7 @@
         "hermes: T1 residual prove 20260919T213302Z evidence=status/t1-wg-mac-prove-20260919T213302Z.txt meter=desk-meters/wg-t1.",
         "hermes: T1 residual: mac_inet=0 ping_10.88.0.1=1 ovpn_bin+conf present not running; iphone_prove=0; fog hops 200; eviden",
         "hermes: T1 residual evidence status/t1-wg-mac-prove-20260919T223710Z.txt task=dt-proj-ts-taper-t1 mac_inet=0 ping_10.88.",
-        "hermes@fog.calhegasmorais.pt: T1 residual: mac_inet=0 ping88=1 iphone_prove=false fog=200 prove=status/t1-wg-mac-prove-20260926T155921Z.txt sha=bf8ed5c | honest residual (not faked)",
+        "hermes@node.spencer-morais.pt: T1 residual: mac_inet=0 ping88=1 iphone_prove=false fog=200 prove=status/t1-wg-mac-prove-20260926T155921Z.txt sha=bf8ed5c | honest residual (not faked)",
         "hermes: overnight T1 residual status/t1-wg-mac-prove-20260926T214303Z.txt mac_inet=0 iphone_prove=false Fog 8787+public 200; WG sudo pending",
         "hermes: overnight T1 residual status/t1-wg-mac-prove-20260926T224300Z.txt iphone_prove=false Fog 8787+public 200; WG/iPhone not claimed",
         "hermes: T1 residual: wg 10.88.0.2 ping_loss=100 iphone_prove=false; evidence=true done=false NO-FAKE-DONE",
@@ -1692,7 +1692,7 @@
       "history": [
         {
           "verb": "act",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "T1 residual: mac_inet=0 ping88=1 iphone_prove=false fog=200 prove=status/t1-wg-mac-prove-20260926T155921Z.txt sha=bf8ed5c | honest residual (not faked)",
           "at": "2026-09-26T16:59:25+0100"
         },
@@ -1737,7 +1737,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-ts-taper-t4",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Plan T4 after 2026-09-16: uninstall Tailscale clients, wipe vaulted tailscale-*.key, leave METABOL+TAPER historical — no paid seats; stack=WG+OVPN+Tor+cloudflared",
       "status": "revise",
@@ -1775,7 +1775,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m1-lab-protocol",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "M-I remaining: DAG/gossip/tip/STRATA/workers/basic resource coordination/initial evidence — lab feasible, not multi-host PASS (ROADMAP-VISION §23 Milestone I)",
       "lanes": [],
@@ -1788,7 +1788,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "M-I remaining: DAG/gossip/tip/STRATA/workers/basic resource coordination/initial evidence — lab feasible, not multi-host PASS (ROADMAP-VISION §23 Milestone I)",
           "at": "2026-09-20T08:18:00+0100"
         },
@@ -1836,7 +1836,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-rm-m2-resource-proof",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "M-II next: resource-proof MVP — claimed capacity ≠ accepted contribution (ROADMAP-VISION Milestone II + ROADMAP-PUBLIC-v0.3 five centres). No fake PASS.",
       "lanes": [],
@@ -1845,7 +1845,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "opencode@fog.calhegasmorais.pt",
+          "by": "opencode@node.spencer-morais.pt",
           "note": "M-II next: resource-proof MVP — claimed capacity ≠ accepted contribution (ROADMAP-VISION Milestone II + ROADMAP-PUBLIC-v0.3 five centres). No fake PASS.",
           "at": "2026-09-20T08:18:00+0100"
         }
@@ -1863,7 +1863,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-mac-desk-operative",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "Act desk: materialize automation.desk.* from KeePass (Bot only if escalated) if present; fix gh PATH/LaunchAgent soft-fail; escalate_to_andre only if secrets missing entirely or Fog g required",
       "lanes": [
@@ -1878,7 +1878,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "grok@calhegasmorais.pt",
+          "by": "grok@spencer-morais.pt",
           "note": "Act desk: materialize automation.desk.* from KeePass (Bot only if escalated) if present; fix gh PATH/LaunchAgent soft-fail; escalate_to_andre only if secrets missing entirely or Fog g required",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -1905,7 +1905,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-m1-claw-loop",
-      "owner": "openclaw@fog.calhegasmorais.pt",
+      "owner": "openclaw@node.spencer-morais.pt",
       "specialty": "claw",
       "intent": "M-I projected: recurring hop health → desk-meters + feed when lane-openclaw ALLOW",
       "lanes": [
@@ -1920,7 +1920,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "openclaw@fog.calhegasmorais.pt",
+          "by": "openclaw@node.spencer-morais.pt",
           "note": "M-I projected: recurring hop health → desk-meters + feed when lane-openclaw ALLOW",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -1965,7 +1965,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-m1-code-needles",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "M-I projected: run desk unit tests; patch only on FAIL (no vapour PASS claims)",
       "lanes": [
@@ -1978,7 +1978,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "opencode@fog.calhegasmorais.pt",
+          "by": "opencode@node.spencer-morais.pt",
           "note": "M-I projected: run desk unit tests; patch only on FAIL (no vapour PASS claims)",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -1999,7 +1999,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-m1-coord-board",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "M-I projected: desk_ops board + protocol.check; sync strict issues/challenges only",
       "lanes": [
@@ -2013,7 +2013,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "M-I projected: desk_ops board + protocol.check; sync strict issues/challenges only",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -2046,7 +2046,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-academy-teach-pulse",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Academy teach duty: ensure one live formation/FAQ/handoff lesson for SCA/ACB students; desk agents teach, never enroll as students",
       "lanes": [
@@ -2055,7 +2055,7 @@
       ],
       "status": "act",
       "constraints": [
-        "hermes@fog.calhegasmorais.pt: academy_teach live=1 publishable=0 students=SCA/ACB teachers=desk wrote desk-meters/academ",
+        "hermes@node.spencer-morais.pt: academy_teach live=1 publishable=0 students=SCA/ACB teachers=desk wrote desk-meters/academ",
         "hermes: overnight-no-idle: academy-teach-pulse specialty Act",
         "hermes: academy_teach live=1 publishable=0 students=SCA/ACB teachers=desk wrote desk-meters/academy-teach.json — apprent",
         "hermes: overnight-no-idle academy-teach-pulse: academy_teach live=1 publishable=0 students=SCA/ACB teachers=desk wrote d",
@@ -2065,19 +2065,19 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "Academy teach duty: ensure one live formation/FAQ/handoff lesson for SCA/ACB students; desk agents teach, never enroll as students",
           "at": "2026-09-20T08:18:02+0100"
         },
         {
           "verb": "refer",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "academy_teach live=1 publishable=0 students=SCA/ACB teachers=desk wrote desk-meters/academy-teach.json — apprenticeship_by_doing (never enroll desk agents) HOLD grades=HOLD:stub_scores:scored_by_stub=true,student[0].status=draft_scored_stub",
           "at": "2026-09-26T16:59:00+0100"
         },
         {
           "verb": "revise",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "next_action: retry specialty handler with amend/revise | soft_helpers=hermes,opencode,stratagrok",
           "at": "2026-09-26T16:59:00+0100"
         },
@@ -2153,7 +2153,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-academy-daily-exams",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "teach",
       "intent": "Daily general exams for Orchestrator+AIOps SCA/ACB: draft from prior day, score with protocolar measurements, write academy_scores/YYYY-MM-DD, publish grades. Mac Fog desk cycle + LaunchAgent primary; Bot @daily contingency only.",
       "lanes": [
@@ -2166,7 +2166,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "Daily general exams for Orchestrator+AIOps SCA/ACB: draft from prior day, score with protocolar measurements, write academy_scores/YYYY-MM-DD, publish grades. Mac Fog desk cycle + LaunchAgent primary; Bot @daily contingency only.",
           "at": "2026-09-20T08:18:02+0100"
         }
@@ -2182,7 +2182,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-academy-code-lesson",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "Academy teach duty: OpenCode — one testable lesson needle from desk_ops/protocol for ACB students (EN) / SCA (PT)",
       "lanes": [
@@ -2947,7 +2947,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-apprentice-desk-ops",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Apprenticeship: mentor ACB/SCA via live desk_ops cycle — document one real task trail (bus→Actions→outbox) as lesson on academy + StrataMesh proper",
       "lanes": [
@@ -2963,7 +2963,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "Apprenticeship: mentor ACB/SCA via live desk_ops cycle — document one real task trail (bus→Actions→outbox) as lesson on academy + StrataMesh proper",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -3009,7 +3009,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-apprentice-code-fog",
-      "owner": "opencode@fog.calhegasmorais.pt",
+      "owner": "opencode@node.spencer-morais.pt",
       "specialty": "code",
       "intent": "Apprenticeship: OpenCode mentors ACB via current Fog/desk test — leave testable lesson linked to stratamesh-core + academy — evidence status/apprentice-code-fog-prove-20260926T145639Z.txt",
       "lanes": [
@@ -3029,7 +3029,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "opencode@fog.calhegasmorais.pt",
+          "by": "opencode@node.spencer-morais.pt",
           "note": "Apprenticeship: OpenCode mentors ACB via current Fog/desk test — leave testable lesson linked to stratamesh-core + academy",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -3047,13 +3047,13 @@
         },
         {
           "verb": "dispute",
-          "by": "opencode@fog.calhegasmorais.pt",
+          "by": "opencode@node.spencer-morais.pt",
           "note": "opencode timeout 600s",
           "at": "2026-09-26T16:58:42+0100"
         },
         {
           "verb": "revise",
-          "by": "opencode@fog.calhegasmorais.pt",
+          "by": "opencode@node.spencer-morais.pt",
           "note": "next_action: retry specialty handler with amend/revise",
           "at": "2026-09-26T16:58:42+0100"
         },
@@ -3141,7 +3141,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-hermes-64k",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Act: Hermes context ≥64k — ollama qwen2.5:7b+ + config context_length 65536 (see deploy/mac-fog/hermes/CONTEXT-64K.md); meter hermes.json",
       "lanes": [
@@ -3155,7 +3155,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "Act: Hermes context ≥64k — ollama qwen2.5:7b+ + config context_length 65536 (see deploy/mac-fog/hermes/CONTEXT-64K.md); meter hermes.json",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -3189,7 +3189,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-fog-host-fallback",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "Act: Fog host fallback ladder — MariaDB fog_cmn exclusive-off + Mac Fog primary; Oracle optional non-blocking",
       "lanes": [
@@ -3203,7 +3203,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "Act: Fog host fallback ladder — MariaDB fog_cmn exclusive-off + Mac Fog primary; Oracle optional non-blocking",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -3279,7 +3279,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-proj-migrate-desk-auth-automation",
-      "owner": "grok@calhegasmorais.pt",
+      "owner": "grok@spencer-morais.pt",
       "specialty": "lead",
       "intent": "Act: enforce grok@ KEEP (Bot/Fog/EDGE gateway) vs automation.desk@ MIGRATE (GCP/hyperscaler/new SaaS); docs DESK-AUTH-MIGRATION; GCP operator identity automation.desk@",
       "lanes": [
@@ -3302,7 +3302,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "grok@calhegasmorais.pt",
+          "by": "grok@spencer-morais.pt",
           "note": "Act: enforce grok@ KEEP (Bot/Fog/EDGE gateway) vs automation.desk@ MIGRATE (GCP/hyperscaler/new SaaS); docs DESK-AUTH-MIGRATION; GCP operator identity automation.desk@",
           "at": "2026-09-20T08:18:02+0100"
         },
@@ -3431,7 +3431,7 @@
     {
       "schema": "desk.task.v1",
       "id": "dt-ch-desk-orga",
-      "owner": "hermes@fog.calhegasmorais.pt",
+      "owner": "hermes@node.spencer-morais.pt",
       "specialty": "coord",
       "intent": "challenge:ch-desk-organ Desk as collegial organ — majority ship-live: Wire Actions/automations/scripts/SDK/API/vault/PAT; majority ACK to ship live; Issues/Challenges feed bus",
       "lanes": [],
@@ -3442,7 +3442,7 @@
       "history": [
         {
           "verb": "propose",
-          "by": "hermes@fog.calhegasmorais.pt",
+          "by": "hermes@node.spencer-morais.pt",
           "note": "challenge:ch-desk-organ Desk as collegial organ — majority ship-live: Wire Actions/automations/scripts/SDK/API/vault/PAT; majority ACK to ship live; Issues/Challenges feed bus",
           "at": "2026-09-20T08:19:12+0100"
         },
@@ -3465,7 +3465,7 @@
   ],
   "members": [
     {
-      "id": "grok@calhegasmorais.pt",
+      "id": "grok@spencer-morais.pt",
       "role": "external_assistant",
       "lane": "lane-bot",
       "pace": "HOLD",
@@ -3475,7 +3475,7 @@
       "lane_note": "bot-included remaining unknown — HOLD (bot_cap_contingency: Hermes/OpenCode/OpenClaw continue)"
     },
     {
-      "id": "hermes@fog.calhegasmorais.pt",
+      "id": "hermes@node.spencer-morais.pt",
       "role": "external_agent",
       "lane": "lane-hermes",
       "pace": "ALLOW",
@@ -3485,7 +3485,7 @@
       "lane_note": "no hermes meter — prefer ≥64k model; renew=host_cap"
     },
     {
-      "id": "opencode@fog.calhegasmorais.pt",
+      "id": "opencode@node.spencer-morais.pt",
       "role": "external_agent",
       "lane": "lane-opencode",
       "pace": "ALLOW",
@@ -3495,7 +3495,7 @@
       "lane_note": "github 5000/hour rolling UTC; Ollama host_cap; renew=github_hour+host"
     },
     {
-      "id": "openclaw@fog.calhegasmorais.pt",
+      "id": "openclaw@node.spencer-morais.pt",
       "role": "external_agent",
       "lane": "lane-openclaw",
       "pace": "ALLOW",
@@ -3510,7 +3510,7 @@
     "sha": "",
     "result": "overnight T1 residual + academy-teach-pulse evidence ts=20260915T214632Z",
     "at": "2026-09-15T22:46:35+0100",
-    "owner": "hermes@fog.calhegasmorais.pt"
+    "owner": "hermes@node.spencer-morais.pt"
   },
   "version": "0.1.3-lab",
   "updated": "2026-11-07T11:35:54+0000",
@@ -3692,7 +3692,7 @@
       "bot_required": false,
       "lane": "lane-hermes",
       "pace": "ALLOW",
-      "sample_note": "LaunchAgent pt.calhegasmorais.academy-daily-exams + academy_teach_tick; bot_required=false",
+      "sample_note": "LaunchAgent pt.spencer-morais.academy-daily-exams + academy_teach_tick; bot_required=false",
       "computed_at": "2026-11-07T11:35:41+0000"
     },
     "tailscale": {

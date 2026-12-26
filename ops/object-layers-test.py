@@ -65,7 +65,7 @@ def main():
         "POST",
         "/object/compose",
         {
-            "owner": "FOG-NODE-PT-CM-001",
+            "owner": "FOG-NODE-PT-SM-001",
             "kind": "ugc",
             "title": "multipart-dragon",
             "renderer": "none",
@@ -98,7 +98,7 @@ def main():
         "POST",
         "/object/compose",
         {
-            "owner": "FOG-NODE-PT-CM-001",
+            "owner": "FOG-NODE-PT-SM-001",
             "kind": "building",
             "title": "lab-building",
             "renderer": "none",
@@ -126,12 +126,12 @@ def main():
     st_a, a = _req(
         "POST",
         "/object/compose",
-        {"owner": "FOG-NODE-PT-CM-001", "kind": "ugc", "title": "c6-a", "parts": {"mesh": "bytes-alpha"}},
+        {"owner": "FOG-NODE-PT-SM-001", "kind": "ugc", "title": "c6-a", "parts": {"mesh": "bytes-alpha"}},
     )
     st_b, b = _req(
         "POST",
         "/object/compose",
-        {"owner": "FOG-NODE-PT-CM-001", "kind": "ugc", "title": "c6-b", "parts": {"mesh": "bytes-beta"}},
+        {"owner": "FOG-NODE-PT-SM-001", "kind": "ugc", "title": "c6-b", "parts": {"mesh": "bytes-beta"}},
     )
     c6 = (
         st_a == 200
@@ -150,7 +150,7 @@ def main():
         "POST",
         "/object/compose",
         {
-            "owner": "FOG-NODE-PT-CM-001",
+            "owner": "FOG-NODE-PT-SM-001",
             "kind": "ugc",
             "title": "c1-cid-only",
             "cid": c1_cid,
@@ -175,14 +175,14 @@ def main():
     st, body = _req(
         "POST",
         "/object/compose",
-        {"owner": "FOG-NODE-PT-CM-001", "parts": {"mesh": "x"}, "strata_units": 1},
+        {"owner": "FOG-NODE-PT-SM-001", "parts": {"mesh": "x"}, "strata_units": 1},
     )
     c4 = st in (400, 403, 409, 422) and not (isinstance(body, dict) and body.get("object_id"))
     _ok("C4", c4, "status=%s" % st)
 
     # illegal compose/register without parts/cid
-    st1, b1 = _req("POST", "/object/compose", {"owner": "FOG-NODE-PT-CM-001"})
-    st2, b2 = _req("POST", "/object/register", {"owner": "FOG-NODE-PT-CM-001", "parts": {}})
+    st1, b1 = _req("POST", "/object/compose", {"owner": "FOG-NODE-PT-SM-001"})
+    st2, b2 = _req("POST", "/object/register", {"owner": "FOG-NODE-PT-SM-001", "parts": {}})
     illegal = st1 in (400, 422) and st2 in (400, 422)
     _ok("illegal", illegal, "compose=%s register=%s" % (st1, st2))
 

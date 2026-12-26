@@ -29,8 +29,8 @@ HOP_BASE = {
 }
 # Layer 4: Pages is the only CF URL we fetch from loopback (not workers.dev).
 CF_FETCH = {
-    "cf-pages:ALLOW": os.environ.get("FOG_PAGES_ORIGIN") or "https://calhegasmorais-pt.pages.dev",
-    "pages": os.environ.get("FOG_PAGES_ORIGIN") or "https://calhegasmorais-pt.pages.dev",
+    "cf-pages:ALLOW": os.environ.get("FOG_PAGES_ORIGIN") or "https://spencer-morais.pt",
+    "pages": os.environ.get("FOG_PAGES_ORIGIN") or "https://spencer-morais.pt",
     "cf-auth:ALLOW": None,  # metabol gate only; never Worker PUT / workers.dev
     "cf-deomail:ALLOW": None,  # deno talks to api.deomail.com; not a Worker
     "cf-metabol:ALLOW": None,  # HOPMESH local meter; CF is gate only

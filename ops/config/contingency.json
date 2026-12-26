@@ -11,8 +11,8 @@
       "id": "pages",
       "role": "public HTML",
       "hosts": [
-        "calhegasmorais.pt",
-        "sandbox.calhegasmorais.pt"
+        "spencer-morais.pt",
+        "sandbox.spencer-morais.pt"
       ],
       "when": "always"
     },
@@ -20,14 +20,14 @@
       "id": "python",
       "role": "auth/API fallback standard",
       "bind": "127.0.0.1:8790",
-      "public": "mw.calhegasmorais.pt",
+      "public": "mw.spencer-morais.pt",
       "when": "worker 1027/405/429"
     },
     {
       "id": "node",
       "role": "auth/API peer",
       "bind": "127.0.0.1:8791",
-      "public": "auth.calhegasmorais.pt",
+      "public": "auth.spencer-morais.pt",
       "when": "python miss"
     },
     {
@@ -66,9 +66,9 @@
     }
   ],
   "auth_order": [
-    "https://mw.calhegasmorais.pt/api/auth",
+    "https://mw.spencer-morais.pt/api/auth",
     "http://127.0.0.1:8790/api/auth",
-    "https://auth.calhegasmorais.pt/api/auth",
+    "https://auth.spencer-morais.pt/api/auth",
     "http://127.0.0.1:8791/api/auth",
     "http://mbpv.taild31dc1.ts.net:8790/api/auth"
   ],
@@ -189,7 +189,7 @@
         "WAF",
         "Pages HTML",
         "Turnstile",
-        "zone calhegasmorais.pt",
+        "zone spencer-morais.pt",
         "fail-open to origin"
       ],
       "why": "PoPs, TLS, custom hostnames already live"
@@ -226,11 +226,11 @@
       "http://127.0.0.1:8791"
     ],
     "html": [
-      "https://calhegasmorais.pt",
-      "https://calhegasmorais-pt.pages.dev"
+      "https://spencer-morais.pt",
+      "https://spencer-morais.pt"
     ],
     "auth": [
-      "https://mw.calhegasmorais.pt",
+      "https://mw.spencer-morais.pt",
       "http://127.0.0.1:8790"
     ],
     "rule": "TS APIs prefer Deno; HTML stays Pages; auth stays Python. CF Workers only while ALLOW."

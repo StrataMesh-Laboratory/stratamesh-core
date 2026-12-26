@@ -106,7 +106,7 @@ async function tryNext(req, url, res, localOk) {
   const decision = process.env.FOG_METABOL_DECISION || "ALLOW";
   if (cf && cfAllowed(decision, url) && (String(cf).includes("pages") || String(cf) === "pages")) {
     try {
-      const r = await fetch("https://calhegasmorais-pt.pages.dev" + url, { signal: AbortSignal.timeout(1200), headers: { "X-Fog-Chain": "1" } });
+      const r = await fetch("https://spencer-morais.pt" + url, { signal: AbortSignal.timeout(1200), headers: { "X-Fog-Chain": "1" } });
       const loc = String(r.url || "");
       if (!hopMiss(r.status) && !loc.includes("workers.dev")) {
         const buf = Buffer.from(await r.arrayBuffer());
@@ -197,12 +197,12 @@ async function assemble() {
     hop: {
       workerd: { port: 8788, isolate: true, metabol: metabol.decision || metabol.cf?.decision || null, origin: workerd.origin || null, ok: !!workerd.ok },
       python: { port: 8790, cap: py.plugins?.host_cap || null, plugins: py.plugins ? Object.keys(py.plugins) : [], ok: !!py.ok },
-      fog: { port: 8787, node_id: fog.node_id || "FOG-NODE-PT-CM-001", version: fog.version || null, ok: !!fog.ok },
+      fog: { port: 8787, node_id: fog.node_id || "FOG-NODE-PT-SM-001", version: fog.version || null, ok: !!fog.ok },
       node: { port: PORT, ok: true },
       deno: { port: 8792, ok: !!deno.ok },
     },
-    cmn: { n: 2, mesh_member: true, edge_id: "EDGE-GROK-CMN-001", oracle_live: false },
-    public: { fog: "https://fog.calhegasmorais.pt", edge: "https://edge.calhegasmorais.pt" },
+    cmn: { n: 2, mesh_member: true, edge_id: "EDGE-GROK-SMN-001", oracle_live: false },
+    public: { fog: "https://node.spencer-morais.pt", edge: "https://edge.spencer-morais.pt" },
   };
 }
 
@@ -247,7 +247,7 @@ async function orchChat(req) {
   let origin = { forwarded: false };
   if (req.method === "POST") {
     try {
-      const r = await fetch("https://calhegasmorais.pt/api/orchestrator/chat", {
+      const r = await fetch("https://spencer-morais.pt/api/orchestrator/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "fog-mw-node/orch" },
         body: JSON.stringify(body),

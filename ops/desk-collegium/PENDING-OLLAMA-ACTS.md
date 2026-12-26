@@ -24,7 +24,7 @@ One SCA/ACB lesson at `desk-outbox/journals/hermes/` using **tools** (file write
 
 - Fog origin=macbook LIVE; T1 WG Mac `10.88.0.2` PASS (`cab9a48` / hermes-wg)
 - `oracle_live=false`
-- Public `ollama.calhegasmorais.pt` = bearer 401 without token; desk stays `127.0.0.1:11434`
+- Public `ollama.spencer-morais.pt` = bearer 401 without token; desk stays `127.0.0.1:11434`
 - T3 from 2026-09-14: Tailscale down, no paid seats; stack = WG + OpenVPN + named tunnel + Tor
 
 Evidence: journal path + oneshot tool trace. `protocol.check` alone is not done.

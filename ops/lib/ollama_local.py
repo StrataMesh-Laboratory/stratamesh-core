@@ -16,7 +16,7 @@ import urllib.request
 from typing import Any
 
 DEFAULT_HOST = "http://127.0.0.1:11434"
-API_EDGE = (os.environ.get("API_EDGE_BASE") or os.environ.get("API_EDGE_ORIGIN") or "https://api-edge.calhegasmorais.pt")
+API_EDGE = (os.environ.get("API_EDGE_BASE") or os.environ.get("API_EDGE_ORIGIN") or "https://api-edge.spencer-morais.pt")
 
 FLOWS = ("account", "join-mesh", "register-deps")
 
@@ -33,7 +33,7 @@ FAIL_OPEN_TEMPLATES = {
         "flow": "join-mesh",
         "node_id": "",
         "role": "edge",
-        "parent_fog": "FOG-NODE-PT-CM-001",
+        "parent_fog": "FOG-NODE-PT-SM-001",
         "health_url": "",
         "spare_capacity_only": True,
         "notes": "fail-open template — fill manually; Ollama unavailable",
@@ -156,7 +156,7 @@ SYSTEM = {
     "join-mesh": (
         "You are the StrataMesh local wizard. Output ONLY JSON: "
         "{\"flow\":\"join-mesh\",\"node_id\":\"FOG-|EDGE-…\",\"role\":\"fog|edge\","
-        "\"parent_fog\":\"FOG-NODE-PT-CM-001\",\"health_url\":\"https://…/health\","
+        "\"parent_fog\":\"FOG-NODE-PT-SM-001\",\"health_url\":\"https://…/health\","
         "\"spare_capacity_only\":true,\"notes\":\"\"}. Never invent secrets."
     ),
     "register-deps": (

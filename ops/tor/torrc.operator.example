@@ -37,7 +37,7 @@ HiddenServiceVersion 3
 # Optional extra onion port for nginx/phpMyAdmin (loopback 443) is a follow-up; not the default.
 # Do not publish phpMyAdmin or Fog on clearnet; onion maps to loopback only.
 HiddenServicePort 443 127.0.0.1:8443
-# Fog HTTP when FOG-NODE-PT-CM-001 is up (do not bind Fog on a public IP).
+# Fog HTTP when FOG-NODE-PT-SM-001 is up (do not bind Fog on a public IP).
 HiddenServicePort 8787 127.0.0.1:8787
 # WireGuard TCP onion front (UDP is loopback-only on the box).
 HiddenServicePort 51820 127.0.0.1:51820

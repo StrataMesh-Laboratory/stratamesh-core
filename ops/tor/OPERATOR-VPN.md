@@ -70,8 +70,8 @@ Default route **unchanged**: `default via 172.30.0.1 dev enp0s3`. `ip route` has
 | Process | pid | listen |
 | --- | --- | --- |
 | cloudflared | 197380 | (untouched) |
-| Fog FOG-NODE-PT-CM-001 | 420203 | `:8787` (pre-existing) |
-| EDGE-GROK-CMN-001 | 300523 | `:8788` (pre-existing) |
+| Fog FOG-NODE-PT-SM-001 | 420203 | `:8787` (pre-existing) |
+| EDGE-GROK-SMN-001 | 300523 | `:8788` (pre-existing) |
 | nginx | (pre-existing) | `127.0.0.1:443` / `[::1]:443` |
 | MariaDB | (pre-existing) | `127.0.0.1:3306` / `[::1]:3306` **not** `0.0.0.0` |
 | tor | 425772 | `127.0.0.1:9050` SOCKS, `127.0.0.1:9051` control |

@@ -21,7 +21,7 @@ _SKIP_SUFFIXES = (
     "workers.dev",
     "github.com",
     "githubusercontent.com",
-    "calhegasmorais.pt",
+    "spencer-morais.pt",
     "grok.me",
 )
 

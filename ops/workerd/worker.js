@@ -10,7 +10,7 @@
  * ORIGIN binding is this process’s role (session | macbook | edge), not the other host.
  * Metabolic stasis v1.3: hourly_cap × pace_factor. Always-on burn_rate. No night freeze.
  */
-const CF_METABOL = "https://status.calhegasmorais.pt/metabol";
+const CF_METABOL = "https://status.spencer-morais.pt/metabol";
 const HOPMESH = true; // py/node/deno mutual; do not poll CF metabol on TUI tick
 
 const KV_WRITE_DAILY = 1000;
@@ -249,7 +249,7 @@ export default {
         try {
           const ac = new AbortController();
           const to = setTimeout(() => ac.abort(), 1500);
-          const er = await fetch("https://edge.calhegasmorais.pt/health", {
+          const er = await fetch("https://edge.spencer-morais.pt/health", {
             method: "GET",
             headers: { "user-agent": "stratamesh-fog-peer/1", "accept": "application/json" },
             signal: ac.signal,
@@ -258,7 +258,7 @@ export default {
           const txt = await er.text();
           let js = {};
           try { js = JSON.parse(txt); } catch (_) {}
-          edge_live = er.status === 200 && (js.status === "ok" || js.ok === true || js.node_id === "EDGE-GROK-CMN-001");
+          edge_live = er.status === 200 && (js.status === "ok" || js.ok === true || js.node_id === "EDGE-GROK-SMN-001");
           edge_probe = { ok: edge_live, http: er.status, ms: Date.now() - t0, node_id: js.node_id || null };
         } catch (e) {
           edge_live = false;
@@ -294,7 +294,7 @@ export default {
           after_sec: 1800,
           primary: "macbook",
           standby: "session",
-          dns: "fog.calhegasmorais.pt CNAME → macbook-server | stratamesh-fog-lab",
+          dns: "node.spencer-morais.pt CNAME → macbook-server | stratamesh-fog-lab",
         },
       }, { headers: cors });
     }
@@ -338,12 +338,12 @@ export default {
           headers: {
             "content-type": "application/json",
             "x-fog-origin": origin,
-            "x-fog-node": String(body.node_id || "FOG-NODE-PT-CM-001"),
+            "x-fog-node": String(body.node_id || "FOG-NODE-PT-SM-001"),
             "user-agent": "stratamesh-workerd-metabol/1",
           },
           body: JSON.stringify({
             origin,
-            node_id: body.node_id || "FOG-NODE-PT-CM-001",
+            node_id: body.node_id || "FOG-NODE-PT-SM-001",
             cost,
             persist: false,
             local: after,
@@ -384,7 +384,7 @@ export default {
         python: py,
         node,
         deno,
-        cmn: { n: 2, fog: "FOG-NODE-PT-CM-001", edge: "EDGE-GROK-CMN-001" },
+        cmn: { n: 2, fog: "FOG-NODE-PT-SM-001", edge: "EDGE-GROK-SMN-001" },
       }, { headers: cors });
     }
     if (url.pathname.startsWith("/mw/py")) {
@@ -467,7 +467,7 @@ export default {
       const htmlPath = pth.startsWith("/atelier") || pth.startsWith("/dashboard") || pth === "/desk" || pth.startsWith("/assemble");
       if (decision === "ALLOW" && htmlPath && !authPath) {
         try {
-          const pages = "https://calhegasmorais-pt.pages.dev";
+          const pages = "https://spencer-morais.pt";
           const r = await fetch(pages + pth + url.search, { headers: { "x-fog-chain": "1" }, signal: AbortSignal.timeout(1200) });
           const loc = String(r.url || pages);
           if (r && r.status !== 404 && r.status !== 405 && r.status < 500 && !loc.includes("workers.dev")) return r;
