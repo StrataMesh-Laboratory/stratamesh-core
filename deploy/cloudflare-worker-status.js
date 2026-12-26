@@ -1,5 +1,5 @@
 const STATUS = {
-  node_id: "FOG-NODE-PT-CM-001",
+  node_id: "FOG-NODE-PT-SM-001",
   name: "Calhegas Morais",
   location: { lat: 38.7169, lon: -9.1427, label: "Lisbon, Portugal" },
   version: "0.1.1-dev",
@@ -26,7 +26,7 @@ const STATUS = {
   aiops: { orchestrator: "active", agents: ["security", "devops", "analysis"] },
   links: {
     repo: "https://github.com/StrataMesh-Laboratory/stratamesh-core",
-    portal: "https://aiops.calhegasmorais.pt/"
+    portal: "https://aiops.spencer-morais.pt/"
   }
 };
 
@@ -56,7 +56,7 @@ const HTML = `<!DOCTYPE html>
 <body>
   <div class="c">
     <h1>Calhegas Morais Fog Node</h1>
-    <p class="motto">Intelligentia · Vigilantia · Veritas · FOG-NODE-PT-CM-001</p>
+    <p class="motto">Intelligentia · Vigilantia · Veritas · FOG-NODE-PT-SM-001</p>
     <div class="card">
       <div class="label">Status</div>
       <div class="value"><span class="pill">Phase 1 — Core DAG + IPFS Linkage</span></div>
@@ -79,9 +79,9 @@ const HTML = `<!DOCTYPE html>
     </div>
     <div class="card">
       <div class="label">Links</div>
-      <p style="margin-top:.5rem"><a href="/status">JSON status</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core">GitHub</a> · <a href="https://aiops.calhegasmorais.pt/">Portal</a></p>
+      <p style="margin-top:.5rem"><a href="/status">JSON status</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core">GitHub</a> · <a href="https://aiops.spencer-morais.pt/">Portal</a></p>
     </div>
-    <footer>UNCLASSIFIED // FOG-NODE-PT-CM-001<br>© 2026 Calhegas Morais · StrataMesh DLT</footer>
+    <footer>UNCLASSIFIED // FOG-NODE-PT-SM-001<br>© 2026 Calhegas Morais · StrataMesh DLT</footer>
   </div>
 </body>
 </html>`;

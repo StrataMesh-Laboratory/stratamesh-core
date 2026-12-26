@@ -4,7 +4,7 @@ Prepared:
 - `landing-pt.html` / `landing-en.html` — public homepage (plain language, two engines, Fog/Edge, glossary, FAQ, single `/status` probe).
 - `stratamesh-spa.home-embed.js` — `stratamesh-spa` worker with embedded homepage (`X-Home-Source: embedded-2026-08-19`).
 
-Live domain `calhegasmorais.pt/*` is served by worker `stratamesh-spa` from D1 `site_content_chunks` (keys `home-pt` / `home-en`).
+Live domain `spencer-morais.pt/*` is served by worker `stratamesh-spa` from D1 `site_content_chunks` (keys `home-pt` / `home-en`).
 
 The current Cloudflare API token can **read** Workers/D1/KV but cannot **write** them (PUT worker → 403, D1 INSERT → 7500, KV PUT → 401).
 

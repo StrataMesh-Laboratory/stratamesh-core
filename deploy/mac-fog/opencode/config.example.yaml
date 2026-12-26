@@ -23,7 +23,7 @@ fog:
 # BOTH: shared Maildir/SnappyMail/aerc for all agents AND this per-agent mail: pointer.
 # See ops/desk-collegium/DESK-MAIL-AUTOMATION.md
 mail:
-  address: automation.desk@calhegasmorais.pt
+  address: automation.desk@spencer-morais.pt
   role: external_assistant
   standing: external_assistant_cmn
   shared_client: true

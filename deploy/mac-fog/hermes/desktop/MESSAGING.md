@@ -2,7 +2,7 @@
 
 Configure in **Messaging** — leave others off.
 
-1. **Email** — `automation.desk@calhegasmorais.pt` (shared desk Maildir; IMAP/SMTP via `~/.config/stratagrok/automation.desk.imap|.smtp`). Lead/Bot may still use grok@ — not geral@eni.
+1. **Email** — `automation.desk@spencer-morais.pt` (shared desk Maildir; IMAP/SMTP via `~/.config/stratagrok/automation.desk.imap|.smtp`). Lead/Bot may still use grok@ — not geral@eni.
 2. **Discord** — lab StrataMesh server only.
 3. **Slack** — lab workspace only if it exists.
 4. **WhatsApp** — Business desk path only; skip personal QR if it forks identity.
@@ -11,7 +11,7 @@ Cron / Scheduled jobs delivery: same allowlist. deliver:off is fine until channe
 
 ## desk-mail CLI (full R/W/edit for Hermes / OpenCode / OpenClaw)
 
-Shared mailbox `automation.desk@calhegasmorais.pt` via Maildir `~/mail/automation.desk`.
+Shared mailbox `automation.desk@spencer-morais.pt` via Maildir `~/mail/automation.desk`.
 
 ```bash
 desk-mail status

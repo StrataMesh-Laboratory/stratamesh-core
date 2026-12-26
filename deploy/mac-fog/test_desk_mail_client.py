@@ -40,7 +40,7 @@ class TestDeskMailClient(unittest.TestCase):
                 "draft",
                 "compose",
                 "--to",
-                "automation.desk@calhegasmorais.pt",
+                "automation.desk@spencer-morais.pt",
                 "--subject",
                 "smoke-test",
                 "--body",

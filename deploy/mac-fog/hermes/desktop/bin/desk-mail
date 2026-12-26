@@ -24,7 +24,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
-ADDRESS = "automation.desk@calhegasmorais.pt"
+ADDRESS = "automation.desk@spencer-morais.pt"
 VAULT_ROOT = Path.home() / ".config" / "stratagrok"
 IMAP_ENV = VAULT_ROOT / "automation.desk.imap"
 SMTP_ENV = VAULT_ROOT / "automation.desk.smtp"

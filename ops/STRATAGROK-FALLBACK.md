@@ -1,13 +1,13 @@
 # STRATAGROK fallback — Fog Assistant (2026-09-07 → 2026-09-12)
 
 STRATAGROK is offline 5 days. **Fog Assistant** runs desk coordinator duties as fallback.
-Edge Assistant stays on the EDGE-GROK node. EDGE-GROK-CMN-001 is the node, not a person.
+Edge Assistant stays on the EDGE-GROK node. EDGE-GROK-SMN-001 is the node, not a person.
 
 ## Seats
 
 | Seat | Who |
 |------|-----|
-| Fog node FOG-NODE-PT-CM-001 | Fog Assistant (this cover) |
+| Fog node FOG-NODE-PT-SM-001 | Fog Assistant (this cover) |
 | EDGE-GROK node | Edge Assistant |
 | Automation Desk owner | STRATAGROK — Fog Assistant fallback until 2026-09-12 |
 | Human gates | André: Fog `g`, 2FA, captcha, Oracle password/reset, Renovate majors |

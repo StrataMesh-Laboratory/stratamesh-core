@@ -217,7 +217,7 @@ if [[ "$HEAD" == "$REMOTE" ]]; then
       log "node :8791 dark after brew — heal dyld + recycle 8791 + kickstart fog (no tunnel)"
       PYTHONPATH="$REPO/src" python3 -c 'from fog_plugins.runtime_mesh import heal_node_dyld, recycle_mw; print(heal_node_dyld()); print(recycle_mw((8791,)))' >>"$LOG" 2>&1 || true
       UIDN=$(id -u)
-      launchctl kickstart -k "gui/${UIDN}/pt.calhegasmorais.fog" >/dev/null 2>&1 || true
+      launchctl kickstart -k "gui/${UIDN}/pt.spencer-morais.fog" >/dev/null 2>&1 || true
     fi
   fi
   exit 0
@@ -296,15 +296,15 @@ else
 
   UIDN=$(id -u)
   # NEVER tunnel / cloudflared
-  launchctl kickstart -k "gui/${UIDN}/pt.calhegasmorais.fog" >/dev/null 2>&1 || true
-  launchctl kickstart -k "gui/${UIDN}/pt.calhegasmorais.workerd" >/dev/null 2>&1 || true
+  launchctl kickstart -k "gui/${UIDN}/pt.spencer-morais.fog" >/dev/null 2>&1 || true
+  launchctl kickstart -k "gui/${UIDN}/pt.spencer-morais.workerd" >/dev/null 2>&1 || true
   log "kickstart fog+workerd done (no tunnel)"
 fi
 
 # ollama wizard
 command -v ollama >/dev/null 2>&1 && curl -sf --max-time 1 http://127.0.0.1:11434/api/tags >/dev/null 2>&1 || { ollama serve >/dev/null 2>&1 & true; }
 
-# Hermes FOG-CMN-DESK workspace ensure (post-update; no secrets)
+# Hermes FOG-SMN-DESK workspace ensure (post-update; no secrets)
 if [[ -f "$REPO/deploy/mac-fog/hermes/ensure_workspace.py" ]]; then
   HPY="$HOME/.hermes/hermes-agent/venv/bin/python"
   [[ -x "$HPY" ]] || HPY=python3

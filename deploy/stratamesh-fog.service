@@ -8,7 +8,7 @@ Type=simple
 User=stratamesh
 Group=stratamesh
 WorkingDirectory=/opt/stratamesh-core/src
-Environment=NODE_ID=FOG-NODE-PT-CM-001
+Environment=NODE_ID=FOG-NODE-PT-SM-001
 Environment=PORT=8787
 Environment=DB=/var/lib/stratamesh/fog.db
 # Optional: Environment=IPFS_API_URL=http://127.0.0.1:5001

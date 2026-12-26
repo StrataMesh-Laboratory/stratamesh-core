@@ -12,7 +12,7 @@ Load from the session vault only → `/tmp/*` umask 077 chmod 600. Never echo.
 | Watchdog P0 Mesh Escalate | 04:00 | cheap /health + GHA fail-watch observe | cheap |
 | StrataMesh 24h Dev Cycle | 09:00 | one git+live pick (absorbed from hourly) | moderate, max 1 ship |
 | Discourse lab ops pulse | 18:00 | t/20 only | cheap |
-| Night Diagnostic FOG-NODE-PT-CM-001 | 23:00 | handoff + Fog-vs-git ledger | cheap |
+| Night Diagnostic FOG-NODE-PT-SM-001 | 23:00 | handoff + Fog-vs-git ledger | cheap |
 
 Resume hourly only after the operator unpauses **and** quota has refilled. Do not auto-resume.
 
@@ -20,7 +20,7 @@ Resume hourly only after the operator unpauses **and** quota has refilled. Do no
 
 - Fog public origin **macbook** (`n=2` `mesh_member=true` `f_max=0`)
 - EDGE session expected, non-continuous
-- Gossip host **exists**: `https://gossip.calhegasmorais.pt/` `2.3.11-destyle`
+- Gossip host **exists**: `https://gossip.spencer-morais.pt/` `2.3.11-destyle`
 - Session Fog is **30 min Mac-dark fallback**. Not a second public origin while Mac is live
 - Git via Git Data API (`ghp_` PAT). Live via CF `PUT .../workers/scripts/<name>/content`. **Never** GitHub MCP write. **Never** `workers.dev`. **Never** 6th CF cron
 - Repo: `StrataMesh-Laboratory/stratamesh-core`

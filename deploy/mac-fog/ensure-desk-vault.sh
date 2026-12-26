@@ -49,7 +49,7 @@ IMAP_USER=automation.desk
 IMAP_PASS=${imap}
 IMAP_SSL=false
 MAILDIR=${MAILDIR_MAC}
-ADDRESS=automation.desk@calhegasmorais.pt
+ADDRESS=automation.desk@spencer-morais.pt
 EOF
     fi
     chmod 600 "$DEST/automation.desk.imap"
@@ -64,7 +64,7 @@ SMTP_HOST=127.0.0.1
 SMTP_PORT=0
 SMTP_USER=automation.desk
 SMTP_PASS=${smtp}
-SMTP_FROM=automation.desk@calhegasmorais.pt
+SMTP_FROM=automation.desk@spencer-morais.pt
 MAILDIR=${MAILDIR_MAC}
 NOTE=outbound_is_maildir_drop_until_cf_email_sending
 EOF

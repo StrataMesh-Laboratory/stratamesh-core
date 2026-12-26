@@ -35,7 +35,7 @@ MAILDIR_CANDIDATES = [
     Path("/home/box/mail/automation.desk"),
     Path.home() / "mail/automation.desk",
 ]
-ADDRESS = "automation.desk@calhegasmorais.pt"
+ADDRESS = "automation.desk@spencer-morais.pt"
 USER_AGENT = "STRATAGROK-desk-mail/1.0"
 SAFE_ID = re.compile(r"[^A-Za-z0-9._-]+")
 

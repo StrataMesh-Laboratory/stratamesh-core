@@ -9,14 +9,14 @@ tunnel: REPLACE_TUNNEL_ID
 credentials-file: /etc/cloudflared/REPLACE_TUNNEL_ID.json
 
 ingress:
-  - hostname: fog.calhegasmorais.pt
+  - hostname: node.spencer-morais.pt
     service: http://127.0.0.1:8788
-  - hostname: origin.calhegasmorais.pt
+  - hostname: origin.spencer-morais.pt
     service: http://127.0.0.1:8788
-  - hostname: gossip.calhegasmorais.pt
+  - hostname: gossip.spencer-morais.pt
     service: http://127.0.0.1:8788
-  - hostname: auth.calhegasmorais.pt
+  - hostname: auth.spencer-morais.pt
     service: http://127.0.0.1:8790
-  - hostname: mw.calhegasmorais.pt
+  - hostname: mw.spencer-morais.pt
     service: http://127.0.0.1:8790
   - service: http_status:404

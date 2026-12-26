@@ -7,9 +7,9 @@ services:
       - ../:/app
       - fog-data:/var/lib/stratamesh
     environment:
-      NODE_ID: FOG-NODE-PT-CM-001
+      NODE_ID: FOG-NODE-PT-SM-001
       # IPFS_API_URL: http://ipfs:5001
-    command: ["python3", "node_persistent.py", "--port", "8787", "--db", "/var/lib/stratamesh/fog.db", "--id", "FOG-NODE-PT-CM-001"]
+    command: ["python3", "node_persistent.py", "--port", "8787", "--db", "/var/lib/stratamesh/fog.db", "--id", "FOG-NODE-PT-SM-001"]
     ports:
       - "8787:8787"
     restart: unless-stopped

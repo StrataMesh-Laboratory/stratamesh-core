@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>Label</key><string>pt.calhegasmorais.fog</string>
+  <key>Label</key><string>pt.spencer-morais.fog</string>
   <key>WorkingDirectory</key><string>/Users/andremorais/StrataMesh/fog/src</string>
   <key>ProgramArguments</key>
   <array>
@@ -9,7 +9,7 @@
     <string>/Users/andremorais/StrataMesh/fog/src/node_persistent.py</string>
     <string>--port</string><string>8787</string>
     <string>--db</string><string>/Users/andremorais/StrataMesh/fog/data/fog.db</string>
-    <string>--id</string><string>FOG-NODE-PT-CM-001</string>
+    <string>--id</string><string>FOG-NODE-PT-SM-001</string>
   </array>
   <key>EnvironmentVariables</key>
   <dict>

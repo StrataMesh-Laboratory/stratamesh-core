@@ -52,8 +52,8 @@ button{background:transparent;border:1px solid var(--acc);color:var(--acc);paddi
 </div>
 </main>
 <script>
-const AUTH="https://calhegasmorais.pt/api/auth";
-const API="https://api-edge.calhegasmorais.pt";
+const AUTH="https://spencer-morais.pt/api/auth";
+const API="https://api-edge.spencer-morais.pt";
 const W={cpu:0.35,batt:0.25,therm:0.15,net:0.15,fg:0.10};
 function clip(x){return Math.max(0,Math.min(1,x))}
 function sample(){
@@ -110,7 +110,7 @@ document.getElementById("pulse").onclick=()=>pulse();
 async function pulse(){
   const s=st(); if(!s)return;
   const x=sample(); paint(x);
-  const r=await j("POST",API+"/v1/edge/heartbeat",{node_id:s.node_id,usage:x,continuity:"session",parent_fog:"FOG-NODE-PT-CM-001",substrate:"ios-pwa"},s.token);
+  const r=await j("POST",API+"/v1/edge/heartbeat",{node_id:s.node_id,usage:x,continuity:"session",parent_fog:"FOG-NODE-PT-SM-001",substrate:"ios-pwa"},s.token);
   document.getElementById("d-msg").textContent=r.ok?"heartbeat "+(r.stored||"ok"):(r.error||"offline");
 }
 document.addEventListener("visibilitychange",()=>{if(st())pulse()});

@@ -1,6 +1,6 @@
 # StrataMesh LAB — Fog Node (macOS)
 
-**v0.6.0-lab** · lab · not mainnet · origin FOG-NODE-PT-CM-001
+**v0.6.0-lab** · lab · not mainnet · origin FOG-NODE-PT-SM-001
 
 Instantiate the shared web3 metaverse OS on a Mac. This kit does not ship secrets. Operator identity is a registered node id plus 2FA. Tokens stay in ~/.config/stratamesh (0600).
 
