@@ -145,7 +145,7 @@ footer{margin-top:2rem;font-size:.75rem;color:var(--muted)}
 __name(pageShell, "pageShell");
 function publicLanding() {
   return pageShell(
-    "Origin · Nó Calhegas Morais",
+    "Origin · Spencer-Morais Node",
     `<p class="badge">LAB · prerelease · not mainnet</p>
      <p class="kicker">origin.calhegasmorais.pt · destyle</p>
      <h1>Origin archive</h1>

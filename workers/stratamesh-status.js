@@ -33,7 +33,7 @@ const TEMPORAL_POLICY = {
 
 const NODE_CMN = {
   node_id: "FOG-NODE-PT-CM-001",
-  name: "Calhegas Morais Node",
+  name: "Spencer-Morais Node",
   lat: 38.7169,
   lon: -9.1427,
   locality: "Lisboa, Portugal",
@@ -816,7 +816,7 @@ async function buildLiveStatus(env, opts) {
   return {
     node_id: 'FOG-NODE-PT-CM-001',
     name: 'Calhegas Morais',
-    name_pt: 'Nó de Névoa Calhegas Morais',
+    name_pt: 'Nó de Névoa Spencer-Morais',
     operator: 'André Manuel Calhegas Morais',
     location: { lat: 38.7169, lon: -9.1427, label: 'Lisbon, Portugal', locality_pt: 'Lisboa, Portugal' },
     version: '0.4.9-spa-pulse',
@@ -993,7 +993,7 @@ async function buildLiveStatus(env, opts) {
       monetary: 'https://stratamesh-token.stratamesh.workers.dev/monetary',
       repo: 'https://github.com/StrataMesh-Laboratory/stratamesh-core',
       laboratory: 'https://github.com/StrataMesh-Laboratory',
-      node_registry: 'https://github.com/StrataMesh-Laboratory/calhegas-morais-node',
+      node_registry: 'https://github.com/StrataMesh-Laboratory/spencer-morais-node',
       eni: 'https://github.com/amcmorais/amcm-eni',
     },
     kv_ingest_present: !!kv,

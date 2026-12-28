@@ -1,5 +1,5 @@
 /**
- * Nó Calhegas Morais — Briefing diário (instrumento de comando).
+ * Spencer-Morais Node — Briefing diário (instrumento de comando).
  *
  * CONTRATO — o que é um bom briefing
  * 1. Delta-first: só o que mudou desde o último ciclo, ou o que exige decisão.
@@ -470,7 +470,7 @@ async function composeBriefing(env, mode) {
   lines.push("BRIEFING · " + lisbon.date + " · 11h " + LISBON_TZ);
   lines.push("Para: André M. Calhegas Morais · AMCM ENI");
   lines.push("CC: " + BRIEFING_CC.join(", ") + " · " + STRATAGROK.name + " " + STRATAGROK.bot_id);
-  lines.push("De: SCA-Orquestrador · Nó Calhegas Morais · " + VERSION);
+  lines.push("De: SCA-Orquestrador · Spencer-Morais Node · " + VERSION);
   lines.push("");
   lines.push("0. SÍNTESE");
   lines.push("   " + (snap.status || "UNKNOWN").toUpperCase() + " · upstream " + (snap.upstream_ok != null ? snap.upstream_ok + "/" + snap.upstream_total : "?"));

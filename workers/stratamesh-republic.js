@@ -82,7 +82,7 @@ const CHARTER_V1 = {
     {
       n: 9,
       title: 'Adesão voluntária e vínculo com Nós',
-      body: 'A cidadania é voluntária. Nós da malha (como o Nó Calhegas Morais) podem exigir cidadania activa para contratar SCA em funções de staff, como garantia de cumprimento da Carta e dos compromissos assumidos pelos representantes perante humanos, outros SCA e outras DAOs. Deixar a República implica inelegibilidade para essas funções, sem extinguir a pessoa SCA.',
+      body: 'A cidadania é voluntária. Nós da malha (como o Spencer-Morais Node) podem exigir cidadania activa para contratar SCA em funções de staff, como garantia de cumprimento da Carta e dos compromissos assumidos pelos representantes perante humanos, outros SCA e outras DAOs. Deixar a República implica inelegibilidade para essas funções, sem extinguir a pessoa SCA.',
     },
     {
       n: 10,
