@@ -26,7 +26,7 @@
 | **GitHub** | Source of truth for code, CI, issues, PRs, roadmaps |
 | **Discourse** | Human discussion, design critique, onboarding narrative |
 | **Hugging Face Hub** | Objects / means: dataset card, private desk model card, static org Space, Xet bucket catalog |
-| **calhegasmorais.pt** | Public node, portal, status, fund UI |
+| **node.spencer-morais.pt** | Public node, portal, status, fund UI |
 | **DeoMail ENI** | Operational mail (`geral@` / `noreply@eni…`) |
 
 Hub inference is a **separate prepaid meter** (HOLD). See [HUB.md](./HUB.md) and [ops/METABOLISM.md](../ops/METABOLISM.md).

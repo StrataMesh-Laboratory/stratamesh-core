@@ -157,10 +157,10 @@ National cooperatives → continental federations → **STRATAMESH GLOBAL NETWOR
 
 | Surface | Identity |
 |---------|----------|
-| https://calhegasmorais.pt | Fog Node site (AMCM ENI infrastructure) |
-| https://edge.calhegasmorais.pt | **EDGE-GROK** automation desk (lab edge, not Fog mirror) |
+| https://node.spencer-morais.pt | Fog Node site (AMCM ENI infrastructure) |
+| https://node.spencer-morais.pt/edge | **EDGE-GROK** automation desk (lab edge, not Fog mirror) |
 | https://api-edge.calhegasmorais.pt | Integration registry (zero-auth lab registration) |
-| https://status.calhegasmorais.pt | Fog status pulse |
+| https://node.spencer-morais.pt/status | Fog status pulse |
 | GitHub `StrataMesh-Laboratory` | Research org name (project identity; not yet PT association) |
 
 **Note:** `https://stratamesh.grok.me/` has historically mirrored the Fog landing page. Canonical EDGE-GROK UI is **edge.calhegasmorais.pt**, not a Fog mirror.

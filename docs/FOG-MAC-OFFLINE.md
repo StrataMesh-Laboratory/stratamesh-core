@@ -13,7 +13,7 @@ Related: [TAILSCALE-FOG.md](./TAILSCALE-FOG.md), [FOG-HOST-FALLBACK.md](./FOG-HO
 |---------|--------|
 | **Box git / `gh`** | `stratagrok-box` can fetch, commit, push to `StrataMesh-Laboratory/stratamesh-core` as `amcmorais` |
 | **Cloudflare Workers / Pages** | Public edge + api-edge stay up; deploy from box when metabol `cf-worker-req` ALLOW |
-| **api-edge wizard contract** | `https://api-edge.calhegasmorais.pt` — `/health`, `/v1/wizard/*` (Worker does **not** need Mac loopback) |
+| **api-edge wizard contract** | `https://node.spencer-morais.pt/edge/api` — `/health`, `/v1/wizard/*` (Worker does **not** need Mac loopback) |
 | **Assistants / EDGE public** | `edge.calhegasmorais.pt`, Assistants feed lanes that do not require Mac SSH |
 | **Fail-open wizard e2e** | `ops/bin/wizard-e2e-dryrun.py --fail-open` (or `--both`) against live api-edge — **no Mac Ollama required** |
 | **Docs / desk handoff on box** | `/home/box/ops-monitor/DESK-HANDOFF.md`, contingency docs on origin |
@@ -78,7 +78,7 @@ python3 ops/bin/wizard-e2e-dryrun.py --fail-open
 # optional: --both (Ollama leg may fail_open on box; commit path must still pass)
 ```
 
-Env: `API_EDGE_BASE` (preferred) or `API_EDGE_ORIGIN` → default `https://api-edge.calhegasmorais.pt`.
+Env: `API_EDGE_BASE` (preferred) or `API_EDGE_ORIGIN` → default `https://node.spencer-morais.pt/edge/api`.
 
 ---
 

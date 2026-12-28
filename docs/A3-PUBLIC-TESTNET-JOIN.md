@@ -71,4 +71,4 @@ curl -s http://127.0.0.1:8787/status | head
 - Opt-out via SPA rules when formalized  
 - Report peers and SPA ids to mesh maintainers for the public directory  
 
-**Calhegas Morais** remains the reference seed node (`FOG-NODE-PT-CM-001`).
+**Spencer-Morais** remains the reference seed node (`FOG-NODE-PT-SM-001`).

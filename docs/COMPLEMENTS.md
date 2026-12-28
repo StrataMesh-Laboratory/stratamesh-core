@@ -4,7 +4,7 @@ Not a mirror. Each keeps the job it is better at. HEAD remains `main`.
 
 **Cloudflare stays**
 - Apex DNS, TLS, WAF, Turnstile
-- Pages HTML (`calhegasmorais.pt`, sandbox host)
+- Pages HTML (`node.spencer-morais.pt`, sandbox host)
 - Fail-open when a Worker hits the plan cap
 - workerd source when circuit is ALLOW
 

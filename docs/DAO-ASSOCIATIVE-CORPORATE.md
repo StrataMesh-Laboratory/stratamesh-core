@@ -18,7 +18,7 @@
 4. Corporate votes ignore client-supplied weight; weight = capital share.
 5. Corporate partners: `POST /dao/partner` with `registry_ref` + `registry_jurisdiction`.
 
-## CMN instances
+## SMN instances
 - **DAO-CMN-ASSOCIATIVE** — mixed ACBs + FOG + operator; equal quotas
 - **DAO-CMN-CORPORATE** — FOG unipersonal partner; registry `PT-CMN-UNIPERSONAL-PENDING`
 

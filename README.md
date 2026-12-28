@@ -30,3 +30,5 @@ Intelligentia · Vigilantia · Veritas
 
 - `https://node.spencer-morais.pt/api/v1/token/monetary` for emission source operations.
 - `POST /api/v1/token/burn` for usage and resource management.
+
+Naming and historical identity: [Reference node nomenclature](docs/REFERENCE-NODE-NOMENCLATURE.md).

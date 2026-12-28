@@ -1,7 +1,7 @@
 # Hop + metabolic stasis — 2026-09-01 RCA
 
 ## What went DOWN
-Cloudflare **error 1027** on `calhegasmorais.pt/*` (Workers daily request quota).
+Cloudflare **error 1027** on `node.spencer-morais.pt/*` (Workers daily request quota).
 GraphQL 2026-09-01 00:00Z→12:30Z:
 
 | script | requests |
@@ -12,7 +12,7 @@ GraphQL 2026-09-01 00:00Z→12:30Z:
 | **account** | **~1.95M** |
 
 ## Root causes
-1. **HTML hop = Worker.** Catch-all `calhegasmorais.pt/* → stratamesh-spa` billed every home/dashboard/iframe GET.
+1. **HTML hop = Worker.** Catch-all `node.spencer-morais.pt/* → stratamesh-spa` billed every home/dashboard/iframe GET.
 2. **sandbox-host `Cache-Control: no-store`.** Every atelier refresh + bot + iframe = a Worker invocation.
 3. **bootSession → `/api/auth/me`** on every atelier load (auth 736k).
 4. **`metabolism.yml` only unit-tests the formula.** It never read live GraphQL spend. Stasis existed on paper (`ops/config/rails.json` v1.3) and was not a circuit on the hop.
@@ -27,14 +27,14 @@ GraphQL 2026-09-01 00:00Z→12:30Z:
 | L3 R2 | `cmn-origin-archive` | storage |
 | L4 hold page | static 503 card on Pages if L0 missing | Pages |
 
-**Never** put `calhegasmorais.pt/*` back on `stratamesh-spa`.
+**Never** put `node.spencer-morais.pt/*` back on `stratamesh-spa`.
 
 **STASIS is pace, not freeze.** Freeze is temporary holding until contingency routes (auth python hop, Pages, sandbox host).
 
 ## Contingency sequence (DOWN)
 1. Detect 1027 / GraphQL hour_spent ≥ 2× hourly_cap → **STASIS**.
 2. Serve apex from **Pages** `calhegasmorais-pt` (already bound to the zone).
-3. Atelier: `sandbox.calhegasmorais.pt` only if under cap; else dashboard iframe → Pages copy / Node.
+3. Atelier: `node.spencer-morais.pt/sandbox` only if under cap; else dashboard iframe → Pages copy / Node.
 4. Auth `/me`: cache 60s in the browser; no poll.
 5. Intensive probes → Node `:8791`, never KV `RATE_LIMIT`.
 6. Human channel: daily Actions (`metabolic-stasis.yml`), not #52.

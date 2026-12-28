@@ -10,7 +10,7 @@ Never put Global API Keys in git or browser bundles. Prefer **scoped API tokens*
 |------------|----------------------|---------|
 | `lab-workers-deploy` | Account · Workers Scripts · Edit; Account · Account Settings · Read | Deploy `stratamesh-*` workers |
 | `lab-d1-write` | Account · D1 · Edit | Portal/content lockstep |
-| `lab-dns-zone` | Zone · DNS · Edit; Zone · Zone Settings · Edit (zone `calhegasmorais.pt`) | Routes, security, cache rules |
+| `lab-dns-zone` | Zone · DNS · Edit; Zone · Zone Settings · Edit (zone `node.spencer-morais.pt`) | Routes, security, cache rules |
 | `lab-status-read` | Zone · Analytics · Read; Account · Workers Scripts · Read | Monitoring only |
 
 ## Rotation cadence

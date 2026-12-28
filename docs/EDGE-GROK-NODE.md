@@ -1,6 +1,6 @@
 # EDGE-GROK-CMN-001 — lab edge node on Cloudflare
 
-**Status:** Lab edge of the **n=2** CMN pair · **Linked fog:** `FOG-NODE-PT-CM-001`  
+**Status:** Lab edge of the **n=2** SMN pair · **Linked fog:** `FOG-NODE-PT-CM-001`<br>
 **Local:** EDGE-GROK process `EDGE-GROK-CMN-001` (counts as the second host).  
 **Public CF Worker** (`stratamesh-edge-grok`) is an observer/relay, not a third Fog and not a 6th host. Custom domain only — not workers.dev as origin.  
 **IDs:** not a physical FOG host, not mainnet. Current lab cut **v0.6.0-lab**, Adversarial P1.
@@ -9,9 +9,9 @@
 
 | URL | Role |
 |-----|------|
-| https://edge.calhegasmorais.pt/health | Health + identity |
-| https://edge.calhegasmorais.pt/status | Link probe to fog status + gossip |
-| https://edge.calhegasmorais.pt/ping-fog | Fog reachability only |
+| https://node.spencer-morais.pt/edge/health | Health + identity |
+| https://node.spencer-morais.pt/edge/status | Link probe to fog status + gossip |
+| https://node.spencer-morais.pt/edge/ping-fog | Fog reachability only |
 | https://stratamesh-edge-grok.stratamesh.workers.dev/* | Same worker (workers.dev) |
 
 ## Mesh membership
@@ -27,7 +27,7 @@ curl -s https://edge.calhegasmorais.pt/status | jq .
 ## Capabilities (v1.0.0-edge-grok)
 
 - Always-on edge observer/relay identity on CF Free Workers  
-- Live health-check link to Calhegas Morais status pulse  
+- Live health-check link to Spencer-Morais status pulse<br>
 - Gossip observe (peer count / protocol)  
 - Lab flags: `lab: true` · no mainnet claims  
 

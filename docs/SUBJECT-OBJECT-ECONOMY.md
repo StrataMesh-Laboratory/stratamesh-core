@@ -127,7 +127,7 @@ This ontology is **normative for description and design**. The network remains *
 
 ---
 
-*StrataMesh Laboratory · under AMCM ENI operational umbrella · reference node FOG-NODE-PT-CM-001*
+*StrataMesh Laboratory · under AMCM ENI operational umbrella · reference node FOG-NODE-PT-SM-001*
 
 ## Identity vs CMN world role
 

@@ -4,7 +4,7 @@
 
 ## Hierarchy of means
 
-| Means | Status for CMN | Notes |
+| Means | Status for SMN | Notes |
 |-------|----------------|--------|
 | **Email + password** | **Live** | Fallback; `POST /register`, `POST /login` |
 | **Portugal CMD (Autenticação.gov)** | **Scaffold — needs AMA onboarding** | OAuth 2.0 and/or SAML as **Service Provider** |
@@ -36,7 +36,7 @@ Official technical docs: [amagovpt/doc-AUTENTICACAO](https://github.com/amagovpt
 
 - Private/lab projects must **apply** as relying party; not a public free API key  
 - Legal/DPA review for attributes received  
-- Production certs and redirect URI allow-list on calhegasmorais.pt / workers.dev  
+- Production certs and redirect URI allow-list on node.spencer-morais.pt / workers.dev<br>
 
 Until AMA credentials exist, `/auth/cmd` returns **501** with setup instructions.
 

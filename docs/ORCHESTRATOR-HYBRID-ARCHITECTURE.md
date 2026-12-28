@@ -2,7 +2,7 @@
 
 **Version:** 0.1-design  
 **Status:** Scaffolding  
-**Node context:** FOG-NODE-PT-CM-001 (Calhegas Morais)  
+**Node context:** FOG-NODE-PT-SM-001 (Spencer-Morais)<br>
 **Principle:** *Probabilistic and symbolic lobes are co-foundational. Neither is a plugin on the other.*
 
 ---

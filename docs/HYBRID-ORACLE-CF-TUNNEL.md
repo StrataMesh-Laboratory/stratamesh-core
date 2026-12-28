@@ -16,7 +16,7 @@
                            │
            ┌───────────────┼───────────────┐
            ▼               ▼               ▼
-   calhegasmorais.pt   status Worker    (optional)
+   node.spencer-morais.pt   status Worker    (optional)
    Workers + D1        stratamesh-status  fog.<domain>
            │               │               │
            │               │    Cloudflare Tunnel
@@ -109,7 +109,7 @@ tunnel: <TUNNEL_ID>
 credentials-file: /etc/cloudflared/<TUNNEL_ID>.json
 
 ingress:
-  - hostname: fog.calhegasmorais.pt
+  - hostname: node.spencer-morais.pt/fog
     service: http://127.0.0.1:8787
   - service: http_status:404
 ```
@@ -120,7 +120,7 @@ sudo cloudflared service install
 sudo systemctl enable --now cloudflared
 ```
 
-DNS for `fog.calhegasmorais.pt` is managed by Cloudflare when using `tunnel route dns` (CNAME to tunnel).
+DNS for `node.spencer-morais.pt/fog` is managed by Cloudflare when using `tunnel route dns` (CNAME to tunnel).
 
 ---
 

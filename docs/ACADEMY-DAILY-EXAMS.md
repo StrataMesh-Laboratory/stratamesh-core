@@ -1,7 +1,7 @@
 # Academy daily general exams (v0)
 
 **Status:** v0 landed · **2026-09-05**  
-**Host grades:** https://academy.calhegasmorais.pt/grades  
+**Host grades:** https://node.spencer-morais.pt/academy/grades<br>
 **Git scores:** `academy_scores/YYYY-MM-DD/` (+ `latest.json`)
 
 Teachers: automation-desk `external_agent` / `external_assistant` (Hermes, OpenClaw, OpenCode, Fog/EDGE assistants, STRATAGROK lead).  

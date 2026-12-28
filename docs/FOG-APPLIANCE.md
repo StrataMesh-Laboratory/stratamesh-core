@@ -1,17 +1,17 @@
-# Calhegas Morais Fog appliance
+# Spencer-Morais Fog appliance
 
 **Status:** proposed R&D architecture — not an existing production device.  
 **No public date.** Post-MacBook hardware track for FOG-NODE-PT-CM-001.  
 **Lab:** StrataMesh Laboratory · Lisbon · operator AMCM ENI · software today v0.6.0-lab.  
 **Spine:** [FOG-STACK.md](FOG-STACK.md)  
-**Pages:** <https://calhegasmorais.pt/fog-appliance>  
-**Pair:** [FOG-INFRASTRUCTURE.md](FOG-INFRASTRUCTURE.md) · <https://calhegasmorais.pt/fog-infrastructure>
+**Pages:** <https://node.spencer-morais.pt/fog-appliance><br>
+**Pair:** [FOG-INFRASTRUCTURE.md](FOG-INFRASTRUCTURE.md) · <https://node.spencer-morais.pt/fog-infrastructure>
 
 The MacBook remains the live laboratory host. This document is the hardware roadmap for a standalone always-on mini-server. Experimental thermal and energy modules are replaceable cartridges, never single points of failure.
 
 ---
 
-CALHEGAS MORAIS
+Spencer-Morais
 
 STRATAMESH FOG NODE — MODULAR COMPUTE, RESOURCE EVIDENCE & ENERGY-AWARE APPLIANCE
 
@@ -28,7 +28,7 @@ Status: Proposed R&D architecture — not an existing production device
 
 1. Executive proposition
 
-The Calhegas Morais StrataMesh reference Fog node currently operates from a Mac-based laboratory configuration. Public project documentation identifies FOG-NODE-PT-CM-001 as the reference Fog node and describes the current system as a laboratory installation rather than a production network. The current laboratory release is v0.6.0-lab.
+The Spencer-Morais StrataMesh reference Fog node currently operates from a Mac-based laboratory configuration. Public project documentation identifies FOG-NODE-PT-SM-001 as the reference Fog node and describes the current system as a laboratory installation rather than a production network. The current laboratory release is v0.6.0-lab.
 
 This prospectus proposes the next physical evolution:
 
@@ -157,7 +157,7 @@ This requires a dedicated hardware architecture rather than simply a faster moth
 
 4. Proposed physical architecture
 
-The proposed Calhegas Morais Fog appliance is a compact desktop-class or embedded mini-server rather than a conventional rack server.
+The proposed Spencer-Morais Fog appliance is a compact desktop-class or embedded mini-server rather than a conventional rack server.
 
 The architecture should contain six principal domains:
 
@@ -169,7 +169,7 @@ The architecture should contain six principal domains:
 6. experimental expansion.
 
 ┌─────────────────────────────────────────────────────────┐
-│                 CALHEGAS MORAIS FOG                     │
+│                 Spencer-Morais FOG                     │
 │                                                         │
 │  ┌───────────────────────────────────────────────────┐  │
 │  │                 COMPUTE MODULE                    │  │
@@ -1811,7 +1811,7 @@ The experimental technology succeeds only if it improves the complete operating 
 
 35. Final proposed specification
 
-CALHEGAS MORAIS COMPACT FOG — GEN-0
+Spencer-Morais COMPACT FOG — GEN-0
 
 Purpose: Dedicated StrataMesh Fog reference hardware
 
@@ -1861,7 +1861,7 @@ Experimental objective: Demonstrate that advanced physical subsystems can increa
 
 36. Conclusion
 
-The proposed Calhegas Morais Fog Node should not be conceived merely as a futuristic replacement for a MacBook.
+The proposed Spencer-Morais Node should not be conceived merely as a futuristic replacement for a MacBook.
 
 It should be conceived as:
 

@@ -88,14 +88,14 @@ KeePass `lab.kdbx` may materialize the above — never paste master password.
 
 ## Cloudflare Email Routing steps
 
-1. Zone `calhegasmorais.pt` — Email Routing **enabled**.
+1. Zone `node.spencer-morais.pt` — Email Routing **enabled**.
 2. Rule (literal `to` = `automation.desk@calhegasmorais.pt`) → action **Worker** `stratamesh-auth-recovery` (same pattern as `grok@`).
 3. Worker `email()` stores under KV prefix `desk-mail:` (not `grok-mail:`) when `to` contains `automation.desk`.
 4. HTTP GET `/desk-inbox` (Bearer) for sync — parallel to `/grok-inbox`.
 5. If API cannot create the rule: André clicks **Email Routing → Create address/rule** in CF dashboard (do not invent tokens).
 6. Never point Assistants at `*.workers.dev` URLs.
 
-## Protocol / CMN
+## Protocol / SMN
 
 - `automation.desk@` holds **`external_assistant`** standing for collegium communications.
 - Used by desk agents for collegium mail and for **auth where email identity is required** (not ENI, not SCA enrollment).

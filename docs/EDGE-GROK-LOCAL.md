@@ -16,7 +16,7 @@ Local executables under the Grok session filesystem ground `EDGE-GROK-CMN-001` w
 | Max work per beat | 20s |
 | Interference with primary | **none** (idle priority only) |
 
-Public always-on edge remains the CF Worker: https://edge.calhegasmorais.pt/
+Public always-on edge remains the CF Worker: https://node.spencer-morais.pt/edge/
 
 Local process only: soft probes to edge/fog/gossip and state under `state/last_heartbeat.json`.
 

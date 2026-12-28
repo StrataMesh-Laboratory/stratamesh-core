@@ -1,6 +1,6 @@
 # Oracle Always Free pack (lab)
 
-**Lab only.** Operator-gated: the Oracle VM is **not** assumed live. Do **not** open public `:8787`. Do **not** create a dangling CNAME for `fog.calhegasmorais.pt` until a named Cloudflare Tunnel exists.
+**Lab only.** Operator-gated: the Oracle VM is **not** assumed live. Do **not** open public `:8787`. Do **not** create a dangling CNAME for `node.spencer-morais.pt/fog` until a named Cloudflare Tunnel exists.
 
 Canonical plan: [`docs/HYBRID-ORACLE-CF-TUNNEL.md`](../../docs/HYBRID-ORACLE-CF-TUNNEL.md)
 
