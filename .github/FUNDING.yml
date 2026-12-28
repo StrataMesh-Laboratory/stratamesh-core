@@ -4,6 +4,5 @@
 # then add StrataMesh-Laboratory under github: below.
 github: [amcmorais]
 custom:
-  - "https://fund.calhegasmorais.pt"
-  - "https://fund.calhegasmorais.com"
+  - "https://node.spencer-morais.pt/fund/"
   - "https://calhegasmorais.pt/pagamentos"
