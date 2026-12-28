@@ -10,8 +10,8 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>v0.6.0-lab · Portal · Calhegas Morais · StrataMesh</title>
-<meta name="description" content="StrataMesh CMN portal — authentication, wallet, Agora, Orchestrator.">
+<title>v0.6.0-lab · Portal · Spencer-Morais Node · StrataMesh</title>
+<meta name="description" content="StrataMesh SMN portal — authentication, wallet, Agora, Orchestrator.">
 <style>
 :root{--bg:#0a0a0b;--fg:#e8e6e3;--muted:#8a8780;--line:#1c1c1f;--line2:#2a2a2e;--accent:#c4a574;--ok:#9caf88;--card:#111113;--danger:#c47a7a}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -105,7 +105,7 @@ body.in-session .user-info{display:flex!important}
 </head>
 <body>
 <div class="header">
-  <h1>StrataMesh <span>CMN Portal</span></h1>
+  <h1>StrataMesh <span>SMN Portal</span></h1>
   <div class="user-info" id="userInfo">
     <span id="userEmail"></span>
     <span class="role-badge" id="userRole"></span>
@@ -115,7 +115,7 @@ body.in-session .user-info{display:flex!important}
 
 <div class="login-page" id="loginPage">
   <div class="login-box">
-    <div class="login-kicker">Calhegas Morais Node</div>
+    <div class="login-kicker">Spencer-Morais Node</div>
     <h2 id="formTitle">Sign in</h2>
     <p class="login-lead">Laboratory reference portal — not mainnet.</p>
     <input type="email" id="email" placeholder="Email" autocomplete="email">
@@ -312,9 +312,9 @@ body.in-session .user-info{display:flex!important}
 
   <div class="panel" id="panel-sandbox">
     <h3 id="bancadaPanelTitle">GNU Atelier · renderer</h3>
-    <p style="color:var(--muted);margin-bottom:12px;font-size:.85rem">GNU Atelier is the 3D renderer only. The full sandbox/dashboard (session, settings, objects owned) is sandbox.calhegasmorais.pt, /sandbox and /dashboard.</p>
+    <p style="color:var(--muted);margin-bottom:12px;font-size:.85rem">GNU Atelier is the 3D renderer only. The full sandbox/dashboard (session, settings, objects owned) is node.spencer-morais.pt/sandbox, /sandbox and /dashboard.</p>
     <p style="margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center">
-      <a id="goSandbox" href="https://sandbox.calhegasmorais.pt/en/sandbox" onclick="try{var t=localStorage.getItem('sm_token')||localStorage.getItem('token')||''; var e=localStorage.getItem('sm_email')||''; if(t){ var u='https://sandbox.calhegasmorais.pt/en/sandbox#cmn='+encodeURIComponent(t); if(e) u+='&acct='+encodeURIComponent(e); this.href=u; }}catch(_){}" style="display:inline-block;padding:.55rem 1rem;background:var(--accent);color:#0a0a0b;border-radius:4px;text-decoration:none;font-weight:600;font-size:.85rem">Go to sandbox</a>
+      <a id="goSandbox" href="https://node.spencer-morais.pt/sandbox/en/sandbox" onclick="try{var t=localStorage.getItem('sm_token')||localStorage.getItem('token')||''; var e=localStorage.getItem('sm_email')||''; if(t){ var u='https://sandbox.calhegasmorais.pt/en/sandbox#cmn='+encodeURIComponent(t); if(e) u+='&acct='+encodeURIComponent(e); this.href=u; }}catch(_){}" style="display:inline-block;padding:.55rem 1rem;background:var(--accent);color:#0a0a0b;border-radius:4px;text-decoration:none;font-weight:600;font-size:.85rem">Go to sandbox</a>
       <a href="/sandbox" style="color:var(--accent);font-size:.8rem">/sandbox</a>
     </p>
         <div id="bancadaStage" style="position:relative;width:100%;height:min(78vh,740px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#07111c;margin-bottom:1rem">
