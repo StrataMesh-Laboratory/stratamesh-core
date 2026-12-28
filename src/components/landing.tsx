@@ -219,7 +219,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
           {pt ? "Laboratório · Lisboa, Portugal" : "Laboratory · Lisbon, Portugal"}
         </p>
         <h1 className="serif mb-4 text-[clamp(2.2rem,6vw,3.1rem)] leading-[1.12] font-normal tracking-tight">
-          Calhegas Morais
+          Spencer-Morais Node
         </h1>
         <p className="mx-auto max-w-lg text-[1.08rem] text-muted">
           {pt ? (
@@ -230,7 +230,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
             </>
           ) : (
             <>
-              Public door of the <strong className="font-medium text-fg">Calhegas Morais Fog Node</strong> — a{" "}
+              Public door of the <strong className="font-medium text-fg">Spencer-Morais Node</strong> — a{" "}
               <strong className="font-medium text-fg">StrataMesh</strong> Fog that instantiates the native{" "}
               <G id="so">Web3 metaverse OS</G> and other OS on the <G id="trd">DLT</G>.
             </>
@@ -276,7 +276,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
               ? [
                   ["01", "Rede", "O que é a StrataMesh e para que serve", "#rede"],
                   ["02", "Valor", "STRATA, contributo e a Ágora", "#valor"],
-                  ["03", "Este nó", "O que o Calhegas Morais faz na rede", "#no"],
+                  ["03", "Este nó", "O que o Spencer-Morais Node faz na rede", "#no"],
                   ["04", "Participantes", "Pessoas e agentes computacionais", "#quem"],
                   ["05", "Arquitectura", "Camadas holónicas, mundo aberto e CLP", "#arquitectura"],
                   ["06–07", "Estado e entrada", "Laboratório e como aceder ao portal", "#estado"],
@@ -284,7 +284,7 @@ export function Landing({ lang }: { lang: "pt" | "en" }) {
               : [
                   ["01", "Network", "What StrataMesh is and what it is for", "#rede"],
                   ["02", "Value", "STRATA, contribution and the Agora", "#valor"],
-                  ["03", "This node", "What Calhegas Morais does on the network", "#no"],
+                  ["03", "This node", "What Spencer-Morais Node does on the network", "#no"],
                   ["04", "Participants", "People and computational agents", "#quem"],
                   ["05", "Architecture", "Holonic layers, open world and CLP", "#arquitectura"],
                   ["06–07", "Status and entry", "Laboratory and how to enter the portal", "#estado"],

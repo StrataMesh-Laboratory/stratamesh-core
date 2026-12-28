@@ -566,7 +566,7 @@ function page(s) {
   const mon = s.monetary || {};
   const up = s.upstream || {};
   const upLine = Object.keys(up).map((k) => k + ':' + (up[k] ? 'ok' : '—')).join(' · ');
-  return `<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estado · ${s.name_pt||s.name||'CMN'}</title>
+  return `<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estado · ${s.name_pt||s.name||'SMN'}</title>
 <style>
 :root{--bg:#0a0a0b;--fg:#e8e6e3;--muted:#8a8780;--line:#1c1c1f;--acc:#c4a574;--card:#111113}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}main{max-width:40rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
 h1{font-size:1.25rem;font-weight:600;margin:0 0 .5rem}p,li{color:var(--muted)}a{color:var(--acc)}code{color:var(--fg)}
@@ -580,7 +580,7 @@ pre{background:var(--card);padding:1rem;overflow:auto;font-size:.72rem;border:1p
 </style></head>
 <body><main>
 <p class="badge">LAB · prerelease · not mainnet</p>
-<h1>${s.name_pt||s.name||'Calhegas Morais'} · ${s.node_id||''}</h1>
+<h1>${s.name_pt||s.name||'Spencer-Morais Node'} · ${s.node_id||''}</h1>
 <p class="badge">v<code>${s.version||''}</code> · fase ${s.phase||''} — ${s.phase_name||''} · ${s.status||''}</p>
 <p class="muted">${s.timestamp||''} · fonte ${s.source||''}</p>
 <p class="muted">Upstream ${sum.upstream_ok||0}/${sum.upstream_total||11} · ${upLine}</p>
@@ -815,7 +815,7 @@ async function buildLiveStatus(env, opts) {
 
   return {
     node_id: 'FOG-NODE-PT-CM-001',
-    name: 'Calhegas Morais',
+    name: 'Spencer-Morais Node',
     name_pt: 'Nó de Névoa Spencer-Morais',
     operator: 'André Manuel Calhegas Morais',
     location: { lat: 38.7169, lon: -9.1427, label: 'Lisbon, Portugal', locality_pt: 'Lisboa, Portugal' },
@@ -987,7 +987,7 @@ async function buildLiveStatus(env, opts) {
     },
     holonic_path: foundation && foundation.path,
     links: {
-      site: 'https://calhegasmorais.pt/',
+      site: 'https://node.spencer-morais.pt/',
       portal: 'https://calhegasmorais.pt/dashboard',
       tdra: 'https://stratamesh-orchestrator.stratamesh.workers.dev/tdra',
       monetary: 'https://stratamesh-token.stratamesh.workers.dev/monetary',

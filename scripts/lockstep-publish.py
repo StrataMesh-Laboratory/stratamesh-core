@@ -309,8 +309,8 @@ def publish_live(email: str, token: str, spa: Path | None) -> dict:
     arch = L.extract_arch(landing)
     rows = L.extract_holon_rows(diagrams)
     titles = {
-        "pt": "Pilha holónica — Nó Calhegas Morais",
-        "en": "Holonic stack — Calhegas Morais Node",
+        "pt": "Pilha holónica — Spencer-Morais Node",
+        "en": "Holonic stack — Spencer-Morais Node",
     }
     for lang, keys in (("pt", L.D1_KEYS_PT), ("en", L.D1_KEYS_EN)):
         src_key = keys[0]

@@ -36,7 +36,7 @@ function copy(lang) {
   const en = isEn(lang);
   return {
     en,
-    node: en ? "Calhegas Morais Node" : "Nó Calhegas Morais",
+    node: en ? "Spencer-Morais Node" : "Spencer-Morais Node",
     brand: "AMCM ENI · StrataMesh",
     fog: "FOG-NODE-PT-CM-001",
     orch: en
@@ -50,7 +50,7 @@ function copy(lang) {
       : "Se não solicitou isto, ignore a mensagem. O código caduca em 10 minutos.",
     valid: en ? "Valid 10 minutes · one use" : "Válido 10 minutos · uma utilização",
     portal: "https://calhegasmorais.pt/dashboard",
-    site: "https://calhegasmorais.pt/",
+    site: "https://node.spencer-morais.pt/",
   };
 }
 
@@ -141,8 +141,8 @@ function eniMail(opts) {
   if (code && (kind === "2fa" || kind === "staff_2fa" || kind === "register")) {
     inner += `<tr><td style="padding:0 0 8px;color:${T.muted};font-size:15px;line-height:1.6;">${
       c.en
-        ? "Use this code to complete sign-in on the Calhegas Morais Node."
-        : "Use este código para concluir a sessão no Nó Calhegas Morais."
+        ? "Use this code to complete sign-in on the Spencer-Morais Node."
+        : "Use este código para concluir a sessão no Spencer-Morais Node."
     }</td></tr>`;
     inner += codeBlock(code);
     inner += `<tr><td style="padding:0 0 16px;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${T.muted};">${c.valid}</td></tr>`;
@@ -180,7 +180,7 @@ function eniMail(opts) {
         </td></tr>
         <tr><td style="padding:18px 28px 22px;border-top:1px solid ${T.line};font-size:12px;line-height:1.55;color:${T.muted};">
           <div style="color:${T.fg};margin-bottom:6px;">${c.orch}</div>
-          <a href="${c.site}" style="color:${T.accent};text-decoration:none;">calhegasmorais.pt</a>
+          <a href="${c.site}" style="color:${T.accent};text-decoration:none;">node.spencer-morais.pt</a>
           · <a href="https://eni.calhegasmorais.pt/" style="color:${T.accent};text-decoration:none;">eni.calhegasmorais.pt</a><br/>
           <span style="color:${T.muted};">${DEFAULT_FROM}</span>
           <div style="margin-top:10px;font-size:11px;color:${T.muted};">${c.footer}</div>
