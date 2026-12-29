@@ -8,7 +8,7 @@ changes=[]
 for f in src.rglob('*'):
  if not f.is_file():continue
  rel=f.relative_to(src)
- if rel.parts[0]=='functions' or rel.name in ('_routes.json','_redirects','_headers','.gitkeep') or rel.suffix.lower() not in ('.html','.js','.json','.png','.ico','.svg','.webmanifest','.jpg','.mp4','.txt','.css'):continue
+ if rel.parts[0]=='functions' or rel.name in ('_routes.json','_redirects','_headers','.gitkeep') or (rel.suffix.lower() not in ('.html','.js','.json','.png','.ico','.svg','.webmanifest','.jpg','.mp4','.txt','.css') and str(rel)!='sitemap.xml'):continue
  o=dst/rel;o.parent.mkdir(parents=True,exist_ok=True);b=f.read_bytes();s=None
  if rel.suffix in ('.html','.js','.json','.webmanifest') and rel.parts[0]!='vendor':
   s=b.decode('utf-8');old=s
