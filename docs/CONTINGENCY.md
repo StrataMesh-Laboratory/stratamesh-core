@@ -1,12 +1,12 @@
 # Contingency — Fog · Edge · host · Node · Workers · Python
 
-One public origin. Several insides. Nothing grabs the apex except **Pages**.
+The diagram describes the earlier proposed fallback layout, not a proven current failover path. The current public surface is <https://node.spencer-morais.pt/>; private AUTH, middleware fallback and persistent standby require separate authorised verification. No route changes are authorised by this note.
 
 ```
 Internet
   └─ Pages          HTML (home, sandbox, dashboard)
-       └─ Python :8790   auth/API fallback standard   mw.calhegasmorais.pt
-            └─ Node :8791    peer                       auth.calhegasmorais.pt
+       └─ Python :8790   historical auth/API fallback
+            └─ Node :8791    historical peer
                  └─ Workers     /api only, under rails cap
                       └─ workerd :8788   edge|fog runtime (not apex)
                            └─ Fog :8787  Mac reference — never public origin

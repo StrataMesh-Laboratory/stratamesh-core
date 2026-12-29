@@ -41,7 +41,7 @@ No commercial activity or payment solicitation is presented as an activity of th
 |------|------|
 | ISM | Institutional operator designation in latent mode; no claimed legal personality or commercial status |
 | FOG-NODE-PT-CM-001 | Spencer-Morais Node — non-commercial laboratory infrastructure |
-| EDGE-GROK-CMN-001 | lab automation edge (external assistant `grok@calhegasmorais.pt`) — not the Fog Node |
+| EDGE-GROK-CMN-001 | lab automation edge (external assistant; underlying registration unchanged) — not the Fog Node |
 
 ---
 

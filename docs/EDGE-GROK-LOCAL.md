@@ -1,6 +1,6 @@
 # EDGE-GROK local grounding (background, spare capacity)
 
-This local process **is** `EDGE-GROK-CMN-001` in the live lab mesh (**n=2** with Mac Fog `FOG-NODE-PT-CM-001`). Adversarial LAB **P1**, cut **v0.6.0-lab**. Public `fog.calhegasmorais.pt/health` may still JSON `n=1` `origin=session` `mac_live=false` (session-origin flag — not lab n=1).
+The prior two-host lab observation associated local process `EDGE-GROK-CMN-001` with Mac Fog `FOG-NODE-PT-CM-001` (Adversarial LAB P1, cut v0.6.0-lab). The historical `n=1`, `origin=session`, `mac_live=false` observation is not the same as a current membership measurement. Current public [status](https://node.spencer-morais.pt/status/) and [origin observation](https://node.spencer-morais.pt/api-fog/v1/origin) must not be interpreted as proof of a functioning primary tunnel or two live members.
 
 
 Local executables under the Grok session filesystem ground `EDGE-GROK-CMN-001` without contending with primary work.

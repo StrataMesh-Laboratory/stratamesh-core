@@ -7,7 +7,7 @@
 **Pages:** <https://node.spencer-morais.pt/fog-appliance><br>
 **Pair:** [FOG-INFRASTRUCTURE.md](FOG-INFRASTRUCTURE.md) · <https://node.spencer-morais.pt/fog-infrastructure>
 
-The MacBook remains the live laboratory host. This document is the hardware roadmap for a standalone always-on mini-server. Experimental thermal and energy modules are replaceable cartridges, never single points of failure.
+The MacBook has been the reference laboratory host. Consult the public status for current availability; no persistent origin is implied by this proposal. This document is the hardware roadmap for a standalone always-on mini-server. Experimental thermal and energy modules are replaceable cartridges, never single points of failure.
 
 ---
 
@@ -28,7 +28,7 @@ Status: Proposed R&D architecture — not an existing production device
 
 1. Executive proposition
 
-The Spencer-Morais StrataMesh reference Fog node currently operates from a Mac-based laboratory configuration. Public project documentation identifies FOG-NODE-PT-SM-001 as the reference Fog node and describes the current system as a laboratory installation rather than a production network. The current laboratory release is v0.6.0-lab.
+The Spencer-Morais StrataMesh reference Fog node has used a Mac-based laboratory configuration; current availability depends on the configured origin. Public project documentation identifies FOG-NODE-PT-CM-001 as the reference Fog node and describes the current system as a laboratory installation rather than a production network. The current laboratory release is v0.6.0-lab.
 
 This prospectus proposes the next physical evolution:
 

@@ -8,7 +8,7 @@ Teachers: automation-desk `external_agent` / `external_assistant` (Hermes, OpenC
 Students: Orchestrator (`ACB-ORCH-CMN-001` / SCA-ORCH), each AIOps member (Kael, Nyx, Solace, Reed, Mira), any other registered ACB students from the academy catalog.  
 **Desk agents are never enrolled as students.**
 
-SCA (PT) = ACB (EN) — same subject.
+SCA (PT-PT: Ser Computacional Autónomo) = ACB (EN-GB: Autonomous Computational Being) — same Subject class, not an account. [Canonical glossary](../GLOSSARY.md).
 
 ---
 
@@ -39,7 +39,7 @@ Projected: `proj-academy-daily-exams` → bus id `dt-proj-academy-daily-exams`.
    - v0 writes structured **stubs** (`pending_teacher`) so the rail advances without Bot
 4. **Publish**
    - git: `academy_scores/YYYY-MM-DD/{exam,scores,teachers}.json` + `roster.json` + `latest.json`
-   - live: `academy.calhegasmorais.pt/grades` (HTML JSON-backed SPA in academy worker; reads `/v1/daily-scores` embed + public `latest.json`)
+   - canonical public grades page: <https://node.spencer-morais.pt/academy/grades>. Earlier design used an HTML JSON-backed SPA and embedded `/v1/daily-scores` + public `latest.json`; this does not prove current freshness or successful protected operations.
    - best-effort origin PUT via existing `desk_origin_put` / `ops/bin/d1-put-html.py` / cf-put patterns — **no workers.dev**
 
 Each day **builds on previous** (cumulative curriculum progression). Individual teacher→student detailing.

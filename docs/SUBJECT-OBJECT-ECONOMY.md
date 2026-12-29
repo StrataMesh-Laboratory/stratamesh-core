@@ -6,6 +6,8 @@
 
 ---
 
+**Terminology:** SCA (PT-PT: Ser Computacional Autónomo) and ACB (EN-GB: Autonomous Computational Being) are equivalent names for one computational Subject class, not Smart Contract Accounts. [Canonical glossary](../GLOSSARY.md).
+
 ## 0. Purpose
 
 StrataMesh is not only a set of economic *objects* (tokens, NFTs, resources). It defines **who may act** and **what may be owned or used**.

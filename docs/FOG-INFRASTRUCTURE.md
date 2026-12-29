@@ -2,7 +2,7 @@
 
 **Status:** R&D / laboratory architecture — not an existing production hut.  
 **No public date.** Pair of [FOG-APPLIANCE.md](FOG-APPLIANCE.md).  
-**Reference:** FOG-NODE-PT-SM-001 · ~2 m × 2 m infrastructure hut.<br>
+**Reference:** FOG-NODE-PT-CM-001 · ~2 m × 2 m infrastructure hut.<br>
 **Spine:** [FOG-STACK.md](FOG-STACK.md)  
 **Pages:** <https://node.spencer-morais.pt/fog-infrastructure>
 

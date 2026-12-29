@@ -1,7 +1,6 @@
 # Contrato de ontologia — STRATA NFT (1.0.0-object-economy)
 
-Live (lab): Fog ledger `GET /object/:id` and `GET /object/list` on the python hop (`:8790`) and custom domains (`fog.calhegasmorais.pt`, `mw.calhegasmorais.pt`).  
-Not on workers.dev subdomains — custom domain and Fog hop only. STRATA economic mint stays reserved until `oracle_live`.
+Historical lab interface: Fog ledger `GET /object/:id` and `GET /object/list` on the Python hop (`:8790`). The current public reference portal is <https://node.spencer-morais.pt/>; protected object operations and the underlying origin require authorised migration and end-to-end verification. Do not treat earlier endpoints as current public services. STRATA economic mint stays reserved until `oracle_live`.
 
 ## Equação
 

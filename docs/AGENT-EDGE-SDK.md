@@ -31,7 +31,7 @@ A **contributor edge** is:
 Reference identity on the graph today:
 
 - Fog: `FOG-NODE-PT-CM-001`  
-- Lab automation edge: `EDGE-GROK-CMN-001` (agent `grok@calhegasmorais.pt`, external assistant)  
+- Lab automation edge: `EDGE-GROK-CMN-001` (external assistant; underlying registration unchanged)  
 - Your device will use a **new** `node_id` you choose (see §3).
 
 ---

@@ -1,6 +1,6 @@
-# EDGE-GROK operator desk (live)
+# EDGE-GROK operator desk — laboratory interface record
 
-Live Worker: `stratamesh-edge-grok` on https://node.spencer-morais.pt/edge
+Canonical public surface: <https://node.spencer-morais.pt/edge/>. The previous Worker implementation is retained in source; protected desk operations require authorised end-to-end verification.
 Version: `1.5.0-operator-desk`
 Lab only. grok@ is a Fog **user** / `external_assistant`, not SCA.
 
@@ -42,4 +42,4 @@ Public ops pulse: https://stratamesh.discourse.group/t/20 (stratamesh-grok). Do 
 
 ## Nested SSL
 
-`api.edge.calhegasmorais.pt` handshake fails (Universal SSL one-level wildcard). Internal API stays on the desk host. Do not buy certs. Public integration API: `node.spencer-morais.pt/edge/api`.
+The retired multi-label hostname had a TLS limitation. Do not treat it as a current service or recreate it. Canonical integration API: <https://node.spencer-morais.pt/api-edge/> (public GET only; protected operations pending).

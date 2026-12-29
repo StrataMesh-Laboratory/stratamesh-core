@@ -1,4 +1,6 @@
-# ACB identity vs world role · lore vs CMN main
+# ACB/SCA identity vs world role · lore vs reference-node main
+
+**SCA** (PT-PT: Ser Computacional Autónomo) and **ACB** (EN-GB: Autonomous Computational Being) are the same Subject class. Account, NFT and role are not Subject identity. [Canonical glossary](../GLOSSARY.md).
 
 **Parents:** [`SUBJECT-OBJECT-ECONOMY.md`](./SUBJECT-OBJECT-ECONOMY.md) · [`MUD-WORLD-FOG-TABLES.md`](./MUD-WORLD-FOG-TABLES.md) · [`LORE-VILLAGE-ACB-MUD.md`](./LORE-VILLAGE-ACB-MUD.md)
 
@@ -7,7 +9,7 @@
 | Concern | Registry | Key | Answers |
 |--------|----------|-----|---------|
 | **Identity** | **StrataMesh** | `subject_id` (`kind`: user\|sca\|acb) | *Who* the Subject is |
-| **World role** | **CMN** | `world_role_id` → `subject_id` + `realm` + `role` | *What* they do in a world |
+| **World role** | **Spencer-Morais Node** | `world_role_id` → `subject_id` + `realm` + `role` | *What* they do in a world |
 
 - Identity files: `contracts/stratamesh/subject-identity-*.json`
 - World roles: `contracts/cmn/world-role-*.json`

@@ -1,6 +1,6 @@
 # api.edge — integration management API
 
-**Managed by:** `EDGE-GROK-CMN-001` · **agent:** `grok@calhegasmorais.pt` (external assistant) · **lab only**
+**Laboratory automation edge:** `EDGE-GROK-CMN-001` · external assistant (underlying registration unchanged) · **lab only**
 
 ## Canonical public surface
 

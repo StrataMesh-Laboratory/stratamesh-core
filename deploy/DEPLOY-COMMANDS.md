@@ -1,4 +1,6 @@
-# Deploy Status Worker — Commands
+# Deploy Status Worker — historical commands
+
+**Current public status:** <https://node.spencer-morais.pt/status/> · JSON <https://node.spencer-morais.pt/status/status>. The procedures below describe the earlier standalone Worker/origin arrangement and are retained for technical reference only. They are not current production deployment instructions; do not activate or recreate the former route.
 
 ## Option A — Cloudflare Dashboard (fastest)
 1. Go to https://dash.cloudflare.com → Workers & Pages → Create application → Create Worker
@@ -22,4 +24,4 @@ Upload `../status/index.html` and `../status/status.json` to the web root or `/s
 ## After deploy
 curl https://<worker-subdomain>.workers.dev/status
 # or
-curl https://status.calhegasmorais.pt/status
+curl https://node.spencer-morais.pt/status/status

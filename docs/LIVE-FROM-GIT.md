@@ -1,6 +1,6 @@
-# Live from git
+# Live from git — historical publication procedure
 
-Apex `calhegasmorais.pt/*` is `stratamesh-spa`. Home HTML is **D1** `site_content_chunks`, not the file in git.
+The sole current public reference is <https://node.spencer-morais.pt/>. See [verified public transition](REFERENCE-NODE-NOMENCLATURE.md#verified-public-transition-29-december-2026-utc) and the [public migration source](https://github.com/StrataMesh-Laboratory/stratamesh-core/tree/rebrand/spencer-morais-public-surface/deploy/node-public-migration). The prior apex used `stratamesh-spa` and **D1** `site_content_chunks`. This is a historical deployment procedure, not authority to write D1 or deploy; do not execute it for the current node.
 
 `.github/workflows/live-from-git.yml` on `main`:
 

@@ -30,7 +30,7 @@ A coordenação normativa do CLP opera através de uma matriz de dupla referênc
 |-----------|--------|
 | UI CLP | `frontend/clp.html` · rota site `/clp` |
 | Portal | painel **CLP** no dashboard autenticado |
-| Nó de referência | FOG-NODE-PT-SM-001 · 38,7169° N · 9,1427° W (Lisboa) |
+| Nó de referência | FOG-NODE-PT-CM-001 · 38,7169° N · 9,1427° W (Lisboa) |
 | PPC (matriz inercial) | Almendres, Carnac, Menga, Newgrange, Stonehenge |
 | Kernel UI | v1.1 (cliente); sincronização global via matriz PPC |
 

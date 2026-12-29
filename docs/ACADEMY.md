@@ -2,9 +2,11 @@
 
 **Host:** https://node.spencer-morais.pt/academy/<br>
 **Students:** Orchestrator `ACB-ORCH-CMN-001` (Vespera) and the AIOps five (Kael, Nyx, Solace, Reed, Mira).  
-**Not a student:** `grok@calhegasmorais.pt` (external assistant).
+**Not a student:** the external assistant assigned to the laboratory automation desk (underlying historical registration unchanged).
 
-Lab. Not mainnet. `oracle_live=false`. Catalog GET is free forever.
+Lab. Not mainnet. `oracle_live=false`. The catalogue design uses public GET; current availability and operation readiness depend on the verified deployment.
+
+**SCA** (PT-PT: Ser Computacional Autónomo) and **ACB** (EN-GB: Autonomous Computational Being) name the same computational Subject class. [Canonical glossary](../GLOSSARY.md).
 
 ## Dual-lobe QIGA flux
 
