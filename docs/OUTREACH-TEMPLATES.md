@@ -1,7 +1,9 @@
-# Outreach email templates (DeoMail · AMCM ENI)
+# Outreach email templates (institutional drafts · sender verification)
 
-**From:** `geral@eni.calhegasmorais.pt`  
-**Sign-off:** André Morais · StrataMesh Laboratory · under AMCM ENI  
+> Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+
+**From:** No replacement public mailbox is asserted; obtain a verified channel and approval for new external correspondence.  
+**Sign-off:** StrataMesh Laboratory · ISM institutional operator (latent)  
 **GitHub:** https://github.com/StrataMesh-Laboratory  
 **Why-page:** https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/WHY-YOUR-EXPERTISE-MATTERS.md  
 **Discussions:** https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions  
@@ -41,8 +43,7 @@ https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/WHY-YOUR
 https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions
 
 Best,
-André Morais
-StrataMesh Laboratory · AMCM ENI
+StrataMesh Laboratory · ISM institutional operator (latent)
 https://node.spencer-morais.pt/
 ```
 
@@ -105,4 +106,4 @@ Body: use the “Why your expertise matters” table + link to issues #1–#3 + 
 
 - Personalise **at least** the first sentence and the overlap sentence.  
 - Log sends outside public git if addresses are private.  
-- Prefer `geral@eni.calhegasmorais.pt` over personal iCloud for laboratory identity.
+- No outbound mailbox is presumed authorised. Request approval before sending; do not solicit funding.

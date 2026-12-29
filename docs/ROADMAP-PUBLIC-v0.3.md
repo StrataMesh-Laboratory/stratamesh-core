@@ -141,7 +141,7 @@ SPA allowed as NFT-kind + operator agreement object; “multi-operator SPA econo
 - Sustained multi-operator run (time + peer diversity)  
 - No critical invariant break under observed attack/chaos  
 - Security review of wire + mint/burn + auth boundaries  
-- Explicit operator decision (AMCM ENI + lab governance)  
+- Explicit operator decision (ISM institutional decision + lab governance; non-commercial latent posture)  
 
 ### Stage 3 — MAINNET (eventual)
 

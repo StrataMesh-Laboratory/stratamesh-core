@@ -7,13 +7,13 @@ Canonical public designation: **Spencer-Morais Node (SMN)**.
 - **Persisted protocol identifier:** `FOG-NODE-PT-CM-001` (historical PT-CM-001). The institutional display name has changed; no new protocol identifier has been minted or substituted.
 - Legacy designation: Calhegas Morais Node (CMN), retained only in authentic historical evidence and explicit compatibility references.
 
-The display name is not an automatic migration of protocol identities, persistent data, keys, signatures, proofs, account names, origin authority, or the operator's legal identity (AMCM ENI). Preserve registered contact addresses until the responsible owner confirms their replacements.
+The display name is not an automatic migration of protocol identities, persistent data, keys, signatures, proofs, account names, origin authority, or any historical legal identity or account registration. ISM is the institutional operator designation in latent mode; no legal person or commercial operator is asserted. The current public telephone is Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). Historical registration addresses are not public contacts and remain unchanged in underlying systems.
 
 ## Verified public transition (29 December 2026 UTC)
 
 The canonical Node router now serves the original public frontend with the Casa matte visual system; 105 exact assets and 176 allowlisted static aliases include all nine original published OS textures. The OS runtime itself is not activated. Public service navigation, Edge/Fog specifications, status and other verified GET routes use the canonical host rather than the retired public DNS domain.
 
-- [Status](https://node.spencer-morais.pt/status/), [Edge](https://node.spencer-morais.pt/edge/), [Fog API](https://node.spencer-morais.pt/api-fog/), [Impact Fund](https://node.spencer-morais.pt/fund/), [ENI](https://node.spencer-morais.pt/eni/), [payment instructions](https://node.spencer-morais.pt/pagamentos).
+- [Status](https://node.spencer-morais.pt/status/), [Edge](https://node.spencer-morais.pt/edge/), [Fog API](https://node.spencer-morais.pt/api-fog/), [Impact Fund](https://node.spencer-morais.pt/fund/); historical operator and payment routes are not current ISM contact or beneficiary representations.
 - [Edge OpenAPI](https://node.spencer-morais.pt/api-edge/openapi.json), [Fog OpenAPI](https://node.spencer-morais.pt/api-fog/openapi.json): public GET routes and pending upstream operations are explicitly distinguished.
 - [Edge mesh observation](https://node.spencer-morais.pt/api-edge/v1/mesh), [Fog mesh observation](https://node.spencer-morais.pt/api-fog/v1/mesh), [primary origin observation](https://node.spencer-morais.pt/api-fog/v1/origin) now use the configured canonical tunnel and pure service bindings. Real observation on 29 December 00:46 UTC: Edge, Gossip and both API health handlers responded HTTP 200; primary Fog tunnel returned HTTP 530. Configured topology is not operational membership. No standby lease, private AUTH or mutation endpoint was activated by these reads.
 

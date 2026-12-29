@@ -10,7 +10,7 @@ As of 2026-08-26, `node.spencer-morais.pt/fog` has no DNS record; the public pul
 
 **Limits:** A Grok sandbox process is **not** 24/7. When the session ends, only the **last published snapshot** remains in Worker KV until the next ingest.
 
-**Operator:** André Manuel Calhegas Morais  
+**Institutional operator:** ISM (institutional operator, latent; non-commercial project)  
 **Node id:** FOG-NODE-PT-CM-001  
 **Marker:** `version: 0.2.1-lab-temp` · `source: Grok managed temporary Fog…`
 

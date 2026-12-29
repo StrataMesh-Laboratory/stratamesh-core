@@ -1,7 +1,9 @@
 # Pre-testnet outreach playbook
 
+> Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+
 **Style:** open-source protocol contributor recruitment — **not** crypto spam.  
-**Channels:** personal email from **AMCM ENI** (`@eni.calhegasmorais.pt`) · GitHub **Discussions** (public) · optional Sponsors messages where available.  
+**Channels:** GitHub **Discussions** (public); new outbound contact and any statement of institutional financial solicitation require verification.  
 **Hard limit:** GitHub has **no** cold direct-message API to arbitrary users. “DM” = email + Discussion invitation + replies on threads the person already joined.
 
 ---
@@ -63,7 +65,7 @@ See template B in [OUTREACH-TEMPLATES.md](./OUTREACH-TEMPLATES.md).
 
 ## DeoMail / ENI
 
-**From:** `geral@eni.calhegasmorais.pt` (AMCM ENI professional identity)  
+**From:** No replacement public mailbox is asserted; obtain verification for new external correspondence.  
 **CC policy:** none on cold outreach; operator may BCC private ops log  
 **Rate:** prefer batches of 5–15 personalised/day over 100 identical blasts  
 **Compliance:** personal relevance required; stop on unsubscribe/no-interest
@@ -80,7 +82,7 @@ Templates: [OUTREACH-TEMPLATES.md](./OUTREACH-TEMPLATES.md)
 | Discussions → Ideas / General | Architecture conversation |
 | Issues `track:*` | Concrete problems |
 | Impact Fund | Funding without “what’s the token?” first |
-| Sponsors | Optional recurring |
+| Sponsors | Existing registrations not portrayed as ISM’s own offer |
 
 ---
 

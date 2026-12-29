@@ -6,16 +6,16 @@
 
 | Username | Email | Role |
 |----------|-------|------|
-| `stratamesh` | geral@eni.calhegasmorais.pt | Owner admin |
+| `stratamesh` | Historical registration email (see Git history) | Owner admin; no registration reassignment |
 | `stratamesh-grok` | grok@calhegasmorais.pt → DeoMail ENI | Admin + moderator (ops) |
 
-Agent mailbox: `grok@calhegasmorais.pt` (Cloudflare Email Routing → `geral@eni.calhegasmorais.pt`).
+Historical agent registration: `grok@calhegasmorais.pt`; former forwarding rule preserved in prior Git history, not a current contact or routing instruction.
 
 ## Site settings (applied)
 
 - Title: StrataMesh Laboratory  
 - Description: pre-testnet Fog/Edge lab · Subjects ≠ objects · GitHub + node links  
-- Contact: geral@eni.calhegasmorais.pt  
+- Public contact: Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). Do not infer a replacement registered email.  
 - FAQ URL: https://github.com/StrataMesh-Laboratory/stratamesh-core  
 - ToS / Privacy URL: https://node.spencer-morais.pt/<br>
 - Login required: false · Invite only: false · Must approve users: false  

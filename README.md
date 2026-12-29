@@ -1,5 +1,7 @@
 ## Introduction to the StrataMesh Core
 
+> ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+
 Welcome to the StrataMesh Core documentation. This section covers the release details, mesh configuration, and initial setup instructions.
 
 ### Release Information

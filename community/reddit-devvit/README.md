@@ -41,4 +41,4 @@ devvit upload
 # Install from developers.reddit.com on r/StrataMesh_DLT
 ```
 
-Lab only · not mainnet · AMCM ENI
+Lab only · not mainnet · ISM institutional operator (latent; non-commercial)

@@ -5,7 +5,7 @@
 
 **Goal:** Run StrataMesh Fog node 24/7 at **€0** (subject to Oracle Free eligibility), expose it safely via **Cloudflare Tunnel** (no open inbound ports), keep public site/status on **Cloudflare Workers**.
 
-**Operator:** André Manuel Calhegas Morais · FOG-NODE-PT-CM-001
+**Institutional operator:** ISM (institutional operator, latent; non-commercial project) · FOG-NODE-PT-CM-001
 
 ---
 
