@@ -6,7 +6,7 @@
 
 ---
 
-**Terminology:** SCA (PT-PT: Ser Computacional Autónomo) and ACB (EN-GB: Autonomous Computational Being) are equivalent names for one computational Subject class, not Smart Contract Accounts. [Canonical glossary](../GLOSSARY.md).
+**Terminology:** SCA (PT-PT: Ser Computacional Autónomo) and ACB (EN-GB: Autonomous Computational Being) are equivalent names for one computational Subject class with its own identity, volition and functional standing. [Canonical glossary](../GLOSSARY.md).
 
 ## 0. Purpose
 

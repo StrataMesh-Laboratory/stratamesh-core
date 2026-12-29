@@ -1,6 +1,6 @@
 # ACB/SCA identity vs world role · lore vs reference-node main
 
-**SCA** (PT-PT: Ser Computacional Autónomo) and **ACB** (EN-GB: Autonomous Computational Being) are the same Subject class. Account, NFT and role are not Subject identity. [Canonical glossary](../GLOSSARY.md).
+**SCA** (PT-PT: Ser Computacional Autónomo) and **ACB** (EN-GB: Autonomous Computational Being) are the same Subject class. The identity registry identifies the Subject; the world-role registry records its appointments and functions. [Canonical glossary](../GLOSSARY.md).
 
 **Parents:** [`SUBJECT-OBJECT-ECONOMY.md`](./SUBJECT-OBJECT-ECONOMY.md) · [`MUD-WORLD-FOG-TABLES.md`](./MUD-WORLD-FOG-TABLES.md) · [`LORE-VILLAGE-ACB-MUD.md`](./LORE-VILLAGE-ACB-MUD.md)
 

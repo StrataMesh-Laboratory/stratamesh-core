@@ -8,7 +8,7 @@ Teachers: automation-desk `external_agent` / `external_assistant` (Hermes, OpenC
 Students: Orchestrator (`ACB-ORCH-CMN-001` / SCA-ORCH), each AIOps member (Kael, Nyx, Solace, Reed, Mira), any other registered ACB students from the academy catalog.  
 **Desk agents are never enrolled as students.**
 
-SCA (PT-PT: Ser Computacional Autónomo) = ACB (EN-GB: Autonomous Computational Being) — same Subject class, not an account. [Canonical glossary](../GLOSSARY.md).
+SCA (PT-PT: Ser Computacional Autónomo) = ACB (EN-GB: Autonomous Computational Being) — same computational Subject class. [Canonical glossary](../GLOSSARY.md).
 
 ---
 

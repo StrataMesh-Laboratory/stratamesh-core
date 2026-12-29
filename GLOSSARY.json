@@ -1,0 +1,1022 @@
+{
+  "schema": "stratamesh.glossary.v1",
+  "title": {
+    "pt": "Glossário canónico StrataMesh",
+    "en": "StrataMesh canonical glossary"
+  },
+  "languages": [
+    "pt-PT",
+    "en-GB"
+  ],
+  "reference_portal": "https://node.spencer-morais.pt/",
+  "document": "GLOSSARY.md",
+  "categories": {
+    "ledger": {
+      "pt": "TRD e protocolo",
+      "en": "DLT and protocol"
+    },
+    "identity": {
+      "pt": "Sujeitos, objectos e identidade",
+      "en": "Subjects, Objects and identity"
+    },
+    "economy": {
+      "pt": "Economia e liquidação",
+      "en": "Economy and settlement"
+    },
+    "infrastructure": {
+      "pt": "Névoa, Limiar e recursos",
+      "en": "Fog, Edge and resources"
+    },
+    "architecture": {
+      "pt": "Arquitectura holónica e mundos",
+      "en": "Holonic architecture and worlds"
+    },
+    "time": {
+      "pt": "Kernel temporal",
+      "en": "Temporal kernel"
+    },
+    "governance": {
+      "pt": "Governação, agência e orquestração",
+      "en": "Governance, agency and orchestration"
+    },
+    "assurance": {
+      "pt": "Maturidade e garantias",
+      "en": "Maturity and assurance"
+    }
+  },
+  "entries": [
+    {
+      "category": "ledger",
+      "id": "trd-dlt",
+      "pt": "TRD — Tecnologia de Registo Distribuído",
+      "en": "DLT — Distributed Ledger Technology",
+      "definition_pt": "Camada de registo partilhado: regras de identidade, GDA, emissão, subsistência, liquidação e tempo civil.",
+      "definition_en": "Shared ledger layer carrying identity, DAG, contribution, subsistence, settlement and civil-time rules.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/HOLONIC-LAYERS.md"
+      ]
+    },
+    {
+      "category": "ledger",
+      "id": "gda-dag",
+      "pt": "GDA — Grafo Dirigido Acíclico",
+      "en": "DAG — Directed Acyclic Graph",
+      "definition_pt": "Estrutura de registo em vértices ligados por arestas orientadas sem ciclos, permitindo ramos concorrentes.",
+      "definition_en": "Ledger graph of vertices and directed edges without cycles, allowing concurrent branches.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "ledger",
+      "id": "gossip",
+      "pt": "Gossip — disseminação entre pares",
+      "en": "Gossip",
+      "definition_pt": "Propagação de transacções, vértices e estado entre participantes da malha.",
+      "definition_en": "Distribution of transactions, vertices and state among mesh peers.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/THREAT-MODEL-v1.md"
+      ]
+    },
+    {
+      "category": "ledger",
+      "id": "tips",
+      "pt": "Pontas do GDA",
+      "en": "DAG tips",
+      "definition_pt": "Vértices terminais candidatos a futuras referências; selecção de tips contribui para a evolução do grafo.",
+      "definition_en": "Terminal vertices available as references for later transactions; tip selection advances the graph.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/B2-META-FINALITY.md"
+      ]
+    },
+    {
+      "category": "ledger",
+      "id": "finality",
+      "pt": "Finalidade e meta-finalidade",
+      "en": "Finality and meta-finality",
+      "definition_pt": "Avaliação de confiança e critérios de aceitação por módulos de finalidade, com evidência explícita da regra aplicada.",
+      "definition_en": "Confidence and acceptance evaluated through finality modules with explicit evidence of the applied rule.",
+      "sources": [
+        "docs/B2-META-FINALITY.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "ledger",
+      "id": "p2p",
+      "pt": "P2P — entre pares",
+      "en": "P2P — peer-to-peer",
+      "definition_pt": "Interacção directa entre pares da malha ou partes de uma troca na Ágora.",
+      "definition_en": "Direct interaction among network peers or parties to an Agora exchange.",
+      "sources": [
+        "docs/STRATA-TOKEN.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ],
+      "label_status": "Conventional technical expansion in project context"
+    },
+    {
+      "category": "ledger",
+      "id": "ipfs",
+      "pt": "IPFS — sistema de ficheiros interplanetário",
+      "en": "IPFS — InterPlanetary File System",
+      "definition_pt": "Camada de conteúdo endereçado por identificadores e disponibilização por pin; a integração Fog pode usar Kubo, gateway ou modo experimental.",
+      "definition_en": "Content-addressed storage and pin-based availability; Fog integration can use Kubo, gateway or laboratory stub.",
+      "sources": [
+        "docs/IPFS-CLIENT.md",
+        "docs/DIGITAL-OBJECTS.md"
+      ],
+      "label_status": "Conventional technical expansion in project context"
+    },
+    {
+      "category": "ledger",
+      "id": "cid",
+      "pt": "CID — identificador de conteúdo",
+      "en": "CID — Content Identifier",
+      "definition_pt": "Identidade dos bytes de conteúdo; distinta da transacção no GDA e do identificador de objecto.",
+      "definition_en": "Identity of content bytes, alongside distinct DAG transaction and network object identifiers.",
+      "sources": [
+        "docs/DIGITAL-OBJECTS.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "subject",
+      "pt": "Sujeito",
+      "en": "Subject",
+      "definition_pt": "Participante capaz de agir, consentir, possuir, contratar e transaccionar: utilizador humano ou SCA/ACB, segundo a ontologia da TRD.",
+      "definition_en": "Participant capable of acting, agreeing, owning, contracting and transacting: a human user or an ACB/SCA in the ledger ontology.",
+      "sources": [
+        "docs/SUBJECT-OBJECT-ECONOMY.md",
+        "docs/EPISTEMIC-ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "object",
+      "pt": "Objecto",
+      "en": "Object",
+      "definition_pt": "Entidade ou recurso susceptível de propriedade e utilização por Sujeitos, incluindo STRATA, NFT e criações.",
+      "definition_en": "Entity or resource that Subjects may own and use, including STRATA, NFTs and creations.",
+      "sources": [
+        "docs/SUBJECT-OBJECT-ECONOMY.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "sca-acb",
+      "pt": "SCA — Ser Computacional Autónomo",
+      "en": "ACB — Autonomous Computational Being",
+      "definition_pt": "Sujeito computacional com identidade própria, volição e capacidade funcional de cumprir acordos e gerir recursos. SCA e ACB designam a mesma classe.",
+      "definition_en": "Computational Subject with its own identity, volition and functional capacity to honour agreements and manage resources. ACB and SCA name the same class.",
+      "sources": [
+        "docs/EPISTEMIC-ONTOLOGY.md",
+        "docs/SCA-VOLITION.md",
+        "docs/LUSITANIA-NOMENCLATURE.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "standing",
+      "pt": "Standing — capacidade de participação",
+      "en": "Standing",
+      "definition_pt": "Posição funcional e contratual de um agente endereçável, capaz de propor e sujeito a regras de contabilização e restrições.",
+      "definition_en": "Functional and contractual standing of an addressable agent able to propose and subject to resource and constraint accounting.",
+      "sources": [
+        "docs/EPISTEMIC-ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "account",
+      "pt": "Conta / identidade do Sujeito",
+      "en": "Account / Subject identity",
+      "definition_pt": "Representação operacional da identidade autenticada do Sujeito; a tabela Account surge como alias de Subject no modelo MUD.",
+      "definition_en": "Operational representation of an authenticated Subject; Account is an alias of Subject in the MUD table model.",
+      "sources": [
+        "docs/PORTAL-ACCOUNT-IDENTITY.md",
+        "docs/MUD-WORLD-FOG-TABLES.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "wallet",
+      "pt": "Carteira e saldo",
+      "en": "Wallet and balance",
+      "definition_pt": "Registo contabilístico de STRATA disponível; as contas dos Sujeitos e a tesouraria do Nó têm posições e funções próprias.",
+      "definition_en": "Accounting view of available STRATA; Subject accounts and node treasury have separate positions and roles.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/MUD-WORLD-FOG-TABLES.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "identity-role",
+      "pt": "Identidade e papel no mundo",
+      "en": "Identity and world role",
+      "definition_pt": "A TRD atribui subject_id; o Nó regista funções ou cargos no mundo mediante world_role_id. Uma identidade pode desempenhar vários papéis.",
+      "definition_en": "The ledger identifies a Subject through subject_id; the node registers world roles through world_role_id. One identity can hold multiple roles.",
+      "sources": [
+        "docs/ACB-IDENTITY-WORLD-ROLE.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "clearance",
+      "pt": "Clearance — nível de autorização",
+      "en": "Clearance",
+      "definition_pt": "Atributo da conta autenticada que determina permissões de leitura, edição ou execução segundo a escala pública, interna, confidencial, secreta e muito secreta.",
+      "definition_en": "Authenticated account attribute governing read, edit and execution permissions through public, internal, confidential, secret and top-secret levels.",
+      "sources": [
+        "docs/CLEARANCE-LEVELS.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "volition",
+      "pt": "Volição",
+      "en": "Volition",
+      "definition_pt": "Capacidade de manter fins próprios, deliberar sobre meios e agir sob restrições de recursos e acordos.",
+      "definition_en": "Capacity to hold goals, deliberate about means and act under resource and agreement constraints.",
+      "sources": [
+        "docs/SCA-VOLITION.md"
+      ]
+    },
+    {
+      "category": "identity",
+      "id": "external-agent",
+      "pt": "Agente ou assistente externo",
+      "en": "External agent / external assistant",
+      "definition_pt": "Classe de função operacional da equipa de apoio, distinta da identidade dos SCA e dos cargos que estes possam exercer.",
+      "definition_en": "Operational support role class, with its own assigned mandate alongside the identities and appointments of ACBs.",
+      "sources": [
+        "docs/FOG-DESK-COLLEGIUM.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "strata",
+      "pt": "STRATA",
+      "en": "STRATA",
+      "definition_pt": "Token exclusivo e fundacional da StrataMesh, em forma fungível para circulação e liquidação ou tokenizado em objectos não fungíveis.",
+      "definition_en": "Exclusive foundational StrataMesh token, fungible for circulation and settlement or tokenised into non-fungible objects.",
+      "sources": [
+        "docs/STRATA-TOKEN.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "pdc-poc",
+      "pt": "PdC — Prova de Contributo",
+      "en": "PoC — Proof of Contribution",
+      "definition_pt": "Regra de emissão de STRATA nova por capacidade incremental mensurável e aceite na malha, valorizada por classe, quantidade, qualidade e conversão de mercado.",
+      "definition_en": "Sole issuance rule for newly emitted STRATA: accepted measurable incremental resource capacity, valued by class, quantity, quality and market conversion.",
+      "sources": [
+        "docs/B0-EMISSION-POLICY.md",
+        "docs/POC-RESOURCE-VS-FUNCTION.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "pds-pos",
+      "pt": "PdS — Prova de Subsistência",
+      "en": "PoS — Proof of Subsistence (PoSbs in technical sources)",
+      "definition_pt": "Regime de contabilização do consumo de recursos e da solvência do agente; saldo ou rendimentos cobrem o custo, incluindo queima no pólo #0.",
+      "definition_en": "Resource-consumption and agent-solvency accounting regime; reserves or earnings cover costs, including burn to #0.",
+      "sources": [
+        "docs/PROOF-OF-SUBSISTENCE.md",
+        "docs/STRATA-TOKEN.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "mint",
+      "pt": "Pólo #mint — emissão",
+      "en": "Pole #mint — issuance",
+      "definition_pt": "Pólo de emissão protocolar de STRATA fungível mediante Prova de Contributo aceite.",
+      "definition_en": "Protocol issuance pole for fungible STRATA through accepted Proof of Contribution.",
+      "sources": [
+        "docs/B0-EMISSION-POLICY.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "burn",
+      "pt": "Pólo #0 — queima",
+      "en": "Pole #0 — burn",
+      "definition_pt": "Pólo de queima irreversível de STRATA no protocolo, incluindo consumo de recursos segundo PdS.",
+      "definition_en": "Protocol pole for irreversible STRATA burn, including resource consumption under PoS.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/STRATA-TOKEN.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "l-strata",
+      "pt": "L-STRATA — STRATA de laboratório",
+      "en": "L-STRATA — laboratory STRATA",
+      "definition_pt": "Saldo de ensaio atribuído por lab_bootstrap/lab_grant, com classificação de transição própria; a emissão por PdC tem elegibilidade distinta.",
+      "definition_en": "Laboratory balance granted through lab_bootstrap/lab_grant with its own transition classification; PoC-issued balances have distinct eligibility.",
+      "sources": [
+        "docs/STRATA-TOKEN.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "agora",
+      "pt": "Ágora",
+      "en": "Strata Agora",
+      "definition_pt": "Mercado P2P em que STRATA existente é trocada por valor externo ou outras posições, descobrindo preço e permitindo liquidação entre partes.",
+      "definition_en": "Peer-to-peer market in which existing STRATA is exchanged for external value or other positions, discovering prices and settling between parties.",
+      "sources": [
+        "docs/STRATA-TOKEN.md",
+        "docs/B0-EMISSION-POLICY.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "svc",
+      "pt": "SVC — crédito de serviço (módulo experimental)",
+      "en": "SVC — service credit (experimental module)",
+      "definition_pt": "Activo de cotação do desenho experimental B1 para pares STRATA/SVC; o token fundacional continua a ser STRATA.",
+      "definition_en": "Quote asset in the experimental B1 STRATA/SVC market design; STRATA remains the foundational token.",
+      "sources": [
+        "docs/B1-DUAL-ASSET-AGORA.md",
+        "docs/STRATA-TOKEN.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "node-wallet",
+      "pt": "NODE_WALLET — tesouraria do Nó",
+      "en": "NODE_WALLET — node treasury",
+      "definition_pt": "Carteira associada à infra-estrutura Fog, usada na coordenação económica do Nó e distinta das contas dos Sujeitos.",
+      "definition_en": "Wallet associated with Fog infrastructure for the node's economic coordination, separate from Subject accounts.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "nft",
+      "pt": "NFT STRATA — token não fungível",
+      "en": "STRATA NFT — non-fungible token",
+      "definition_pt": "Objecto de rede identificado por object_id, com conteúdo, titularidade e, quando aplicável, colateral, contrato e composição.",
+      "definition_en": "Network Object identified by object_id, with content, ownership and, where applicable, collateral, contract and composition.",
+      "sources": [
+        "docs/STRATA_NFT_ONTOLOGY.md",
+        "docs/DIGITAL-OBJECTS.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "object-id",
+      "pt": "Identificador de objecto",
+      "en": "Object identifier (object_id)",
+      "definition_pt": "Identidade protocolar do objecto na rede, associada ao conteúdo e histórico através de referências próprias.",
+      "definition_en": "Protocol identity of a network Object, linked to content and history through their respective identifiers.",
+      "sources": [
+        "docs/DIGITAL-OBJECTS.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "c",
+      "pt": "C — colateral",
+      "en": "C — collateral",
+      "definition_pt": "STRATA fungível reservada no interior de um NFT, utilizada nos mecanismos próprios do objecto quando executados.",
+      "definition_en": "Fungible STRATA reserved within an NFT and used for the object's own mechanisms during execution.",
+      "sources": [
+        "docs/STRATA_NFT_ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "ownership-fraction",
+      "pt": "Fracção de propriedade",
+      "en": "Ownership fraction",
+      "definition_pt": "Parte proporcional do interesse económico de um Sujeito no NFT colateralizado, representada por unidades de participação.",
+      "definition_en": "Proportional economic interest held by a Subject in a collateralised NFT, represented by ownership units.",
+      "sources": [
+        "docs/STRATA_NFT_ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "p-market",
+      "pt": "P_market — preço de mercado",
+      "en": "P_market — market price",
+      "definition_pt": "Preço de liquidação na Ágora da fracção negociada, expresso em STRATA fungível e determinado pelo mercado.",
+      "definition_en": "Agora clearing price of a traded fraction, quoted in fungible STRATA and discovered by the market.",
+      "sources": [
+        "docs/STRATA_NFT_ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "bundle-aspects",
+      "pt": "Feixe (bundle) e aspectos",
+      "en": "Bundle and aspects",
+      "definition_pt": "Composição em árvore de objectos; cada aspecto mantém object_id e propriedades próprias.",
+      "definition_en": "Tree-structured composition of Objects, each aspect retaining its own object_id and attributes.",
+      "sources": [
+        "docs/STRATA_NFT_ONTOLOGY.md",
+        "docs/NFT-MACRO-CATEGORIES.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "lot",
+      "pt": "Lote",
+      "en": "Trade lot",
+      "definition_pt": "Entrada de catálogo de troca fungível, identificada por lot_id e contabilizada na camada de comércio.",
+      "definition_en": "Fungible trade catalogue entry identified by lot_id and accounted for in the trading layer.",
+      "sources": [
+        "docs/MUD-WORLD-FOG-TABLES.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "spa-aps",
+      "pt": "SPA/APS — acordo de serviço",
+      "en": "SPA/APS — service agreement",
+      "definition_pt": "Contrato de execução especializado representado por NFT STRATA, com estados estático, dinâmico e término.",
+      "definition_en": "Specialised execution agreement represented by a STRATA NFT, with static, dynamic and termination phases.",
+      "sources": [
+        "docs/STRATA_NFT_ONTOLOGY.md",
+        "docs/ROADMAP-PUBLIC-v0.2.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ],
+      "label_status": "Functional name in current normative docs; Service Provision Agreement is an attested earlier English expansion, while a distinct current full expansion of APS is not established."
+    },
+    {
+      "category": "economy",
+      "id": "deed",
+      "pt": "Escritura / título de propriedade",
+      "en": "Ownership deed / title",
+      "definition_pt": "Contrato de título incorporável num NFT referente a um activo virtual, financeiro ou físico sob acordo de custódia, conforme o regime aplicável.",
+      "definition_en": "Title contract representable in an NFT over a virtual, financial or physical underlying under a custody agreement, subject to the applicable regime.",
+      "sources": [
+        "docs/NFT-MACRO-CATEGORIES.md",
+        "docs/STRATA_NFT_ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "custody",
+      "pt": "Custódia jurídica / cold storage",
+      "en": "Legal custodianship / cold storage",
+      "definition_pt": "Camada institucional de conservação e reconhecimento de direitos sobre activos subjacentes; pode vincular a validade do token segundo o acordo.",
+      "definition_en": "Institutional layer preserving and recognising rights over underlying assets; can bind token validity according to the agreement.",
+      "sources": [
+        "docs/NFT-MACRO-CATEGORIES.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "labour",
+      "pt": "Mercado de trabalho dos SCA",
+      "en": "ACB labour market",
+      "definition_pt": "Acordos de oferta, contratação e conclusão de trabalho remunerados mediante transferência de STRATA existente entre partes.",
+      "definition_en": "Offer, hire and completion agreements remunerated through transfer of existing STRATA between parties.",
+      "sources": [
+        "docs/ACB-LABOUR-MARKET.md"
+      ]
+    },
+    {
+      "category": "economy",
+      "id": "metabolism",
+      "pt": "Metabolismo e ritmo de consumo",
+      "en": "Metabolism and pacing",
+      "definition_pt": "Política de regulação da taxa de consumo por saldos, prazo de renovação e margem disponível; aplicação on-graph opcional.",
+      "definition_en": "Consumption-rate policy based on balances, renewal horizon and available margin; optional on-graph application.",
+      "sources": [
+        "docs/METABOLISM-ON-GRAPH.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "fog",
+      "pt": "Nó de Névoa (Fog)",
+      "en": "Fog Node",
+      "definition_pt": "Capacidade produtiva deliberadamente instalada, com processamento, armazenamento e conectividade fornecidos à malha; instancia os componentes do Nó.",
+      "definition_en": "Deliberately installed productive capacity supplying computation, storage and connectivity to the mesh and hosting node components.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/FOG-STACK.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "edge",
+      "pt": "Nó de Limiar (Edge)",
+      "en": "Edge Node",
+      "definition_pt": "Dispositivo com função principal que disponibiliza capacidade residual de modo oportunista, indexado a uma Névoa.",
+      "definition_en": "Device with a primary purpose that opportunistically supplies residual capacity, indexed to a parent Fog.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "deploy/ios-edge/README.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "c-mesh",
+      "pt": "C_mesh — capacidade residual",
+      "en": "C_mesh — residual mesh capacity",
+      "definition_pt": "Expressa a contribuição residual do Limiar em função da capacidade e da utilização do dispositivo: C_mesh = f(1−U), condicionada pelo estado de operação.",
+      "definition_en": "Expresses the Edge contribution as a function of available capacity and device utilisation: C_mesh = f(1−U), subject to operating conditions.",
+      "sources": [
+        "deploy/ios-edge/README.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "resource-class",
+      "pt": "Classe de recurso",
+      "en": "Resource class",
+      "definition_pt": "Unidade de capacidade mensurável, como computação, memória, armazenamento, largura de banda ou disponibilidade; qualidade ajusta o valor dentro da classe.",
+      "definition_en": "Measurable capacity unit such as compute, memory, storage, bandwidth or availability; quality adjusts value within the class.",
+      "sources": [
+        "docs/POC-RESOURCE-VS-FUNCTION.md",
+        "docs/FOG-STACK.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "resource-offer",
+      "pt": "Oferta de recurso",
+      "en": "ResourceOffer",
+      "definition_pt": "Descrição da capacidade, condições e propriedades de um recurso disponibilizado para selecção e alocação.",
+      "definition_en": "Description of capacity, terms and properties of a resource offered for selection and allocation.",
+      "sources": [
+        "docs/FOG-STACK.md",
+        "docs/ROADMAP-VISION.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "resource-receipt",
+      "pt": "Recibo de recurso",
+      "en": "Resource Receipt",
+      "definition_pt": "Evidência legível por máquina da relação entre recurso solicitado, execução medida e recurso entregue, para verificação e liquidação.",
+      "definition_en": "Machine-readable evidence relating requested resources, measured execution and delivered capacity for verification and settlement.",
+      "sources": [
+        "docs/ROADMAP-VISION.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "resource-lease",
+      "pt": "Atribuição temporária de recurso",
+      "en": "Resource lease",
+      "definition_pt": "Acordo de reserva e utilização de capacidade durante a execução, com custódia e liquidação em STRATA segundo o protocolo.",
+      "definition_en": "Agreement reserving resource capacity for execution, with escrow and settlement in STRATA under the protocol.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "origin-lease",
+      "pt": "Mandato/lease de origem",
+      "en": "Origin lease",
+      "definition_pt": "Estado da atribuição da origem pública a uma instância primária ou de contingência, distinto da reserva económica de um recurso. A comutação persistente requer prova operacional.",
+      "definition_en": "Assignment state of the public origin to a primary or fallback instance, distinct from an economic resource lease. Persistent failover requires operational proof.",
+      "sources": [
+        "docs/REFERENCE-NODE-NOMENCLATURE.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "resource-oracle",
+      "pt": "Oráculo de recursos",
+      "en": "Resource oracle",
+      "definition_pt": "Modelo de observação e verificação de capacidade física e execução mediante evidência e recibos; o indicador oracle_live representa um requisito de verificação da infra-estrutura.",
+      "definition_en": "Resource-capacity and execution observation model grounded in evidence and receipts; oracle_live is an infrastructure verification flag.",
+      "sources": [
+        "docs/FOG-STACK.md",
+        "docs/FOG-PEER-PROVE.md",
+        "docs/REFERENCE-NODE-NOMENCLATURE.md"
+      ]
+    },
+    {
+      "category": "infrastructure",
+      "id": "depin",
+      "pt": "DePIN — rede descentralizada de infra-estrutura física",
+      "en": "DePIN — Decentralised Physical Infrastructure Network",
+      "definition_pt": "Categoria técnica relacionada com disponibilização coordenada de recursos físicos; integrada no paradigma mais abrangente de recursos, evidência e liquidação da StrataMesh.",
+      "definition_en": "Technical category covering coordinated physical resource provision within StrataMesh's broader evidence, resource and settlement paradigm.",
+      "sources": [
+        "docs/ROADMAP-VISION.md",
+        "docs/FOG-STACK.md"
+      ],
+      "label_status": "Conventional technical expansion in project context"
+    },
+    {
+      "category": "infrastructure",
+      "id": "smn",
+      "pt": "Spencer-Morais Node (SMN)",
+      "en": "Spencer-Morais Node (SMN)",
+      "definition_pt": "Nó de referência laboratorial em Lisboa, cujo identificador protocolar persistido é FOG-NODE-PT-CM-001.",
+      "definition_en": "Reference laboratory node in Lisbon with persisted protocol identifier FOG-NODE-PT-CM-001.",
+      "sources": [
+        "docs/REFERENCE-NODE-NOMENCLATURE.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "holon",
+      "pt": "Holon / arquitectura holónica",
+      "en": "Holon / holonic architecture",
+      "definition_pt": "Unidade funcional que integra e contém outras camadas conforme a hierarquia TRD → Nó → SO → Domínio → Mundo → Bancada → Agente.",
+      "definition_en": "Functional unit participating in the nested hierarchy DLT → Node → OS → Virtual Realm → Open World → workbench → agent.",
+      "sources": [
+        "docs/HOLONIC-LAYERS.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "os-vm",
+      "pt": "SO — Sistema Operativo; VM — Máquina Virtual",
+      "en": "OS — Operating System; VM — Virtual Machine",
+      "definition_pt": "SO/VM do anfitrião suporta a instanciação do Nó; o SO do Metaverso Web3 é a camada operativa partilhada entre Nós.",
+      "definition_en": "Host OS/VM supports node instantiation; the Web3 Metaverse OS is the operating layer shared across nodes.",
+      "sources": [
+        "docs/HOLONIC-LAYERS.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ],
+      "label_status": "Conventional technical expansion in project context"
+    },
+    {
+      "category": "architecture",
+      "id": "virtual-realm",
+      "pt": "Domínio Virtual",
+      "en": "Virtual Realm",
+      "definition_pt": "Infra-estrutura de hipervisor que organiza e isola capacidade para alojamento dos mundos.",
+      "definition_en": "Hypervisor infrastructure organising and isolating capacity for hosting worlds.",
+      "sources": [
+        "docs/HOLONIC-LAYERS.md",
+        "docs/OPEN-WORLD-HYPERVISORS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "open-world",
+      "pt": "Mundo Aberto",
+      "en": "Open World",
+      "definition_pt": "Ambiente persistente multi-utilizador alojado num Domínio Virtual, com identidade, regras e composição próprias.",
+      "definition_en": "Persistent multi-user environment hosted in a Virtual Realm, with its own identity, rules and composition.",
+      "sources": [
+        "docs/HOLONIC-LAYERS.md",
+        "docs/OPEN-WORLD-HYPERVISORS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "macrohypervisor",
+      "pt": "Macrohipervisor",
+      "en": "Macrohypervisor",
+      "definition_pt": "Plano de capacidade do Domínio Virtual que aloja um Mundo Aberto e delimita a sua identidade e recursos.",
+      "definition_en": "Virtual Realm capacity plane hosting one Open World and delimiting its identity and resources.",
+      "sources": [
+        "docs/OPEN-WORLD-HYPERVISORS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "microhypervisor",
+      "pt": "Microhipervisor",
+      "en": "Microhypervisor",
+      "definition_pt": "Instância espelhada ou particionada que opera zonas ou parcelas do mesmo feixe de terra do Mundo Aberto.",
+      "definition_en": "Mirrored or sharded host instance operating zones or parcels of the same Open World's land bundle.",
+      "sources": [
+        "docs/OPEN-WORLD-HYPERVISORS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "ugc-workbench",
+      "pt": "Bancada CGU / sandbox",
+      "en": "UGC workbench / sandbox",
+      "definition_pt": "Espaço isolado de criação de utilizadores humanos e SCA, contendo superfícies privadas de Painel/Portal e publicação de objectos.",
+      "definition_en": "Isolated creative space for human users and ACBs, containing private Panel/Portal surfaces and Object publication.",
+      "sources": [
+        "docs/HOLONIC-LAYERS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "cgu-ugc",
+      "pt": "CGU — Criações Geradas por Utilizadores",
+      "en": "UGC — User-Generated Creations",
+      "definition_pt": "Criações nativas de utilizadores humanos e SCA realizadas na Bancada e publicáveis como NFT STRATA.",
+      "definition_en": "Native creations by human users and ACBs produced in the workbench and publishable as STRATA NFTs.",
+      "sources": [
+        "docs/STRATA-TOKEN.md",
+        "docs/HOLONIC-LAYERS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "panel-portal",
+      "pt": "Painel / Portal / Contexto",
+      "en": "Panel / Portal / Context",
+      "definition_pt": "Superfície aplicacional da Bancada para identidade autenticada, saldo, acções e contexto do Nó anfitrião.",
+      "definition_en": "Workbench application surface for authenticated identity, balance, actions and host-node context.",
+      "sources": [
+        "docs/HOLONIC-LAYERS.md",
+        "docs/PORTAL-ACCOUNT-IDENTITY.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "atelier",
+      "pt": "GNU Atelier",
+      "en": "GNU Atelier",
+      "definition_pt": "Renderizador opcional para composição e visualização de objectos digitais, ligado à Bancada.",
+      "definition_en": "Optional renderer for composing and displaying digital Objects within the workbench.",
+      "sources": [
+        "docs/DIGITAL-OBJECTS.md",
+        "docs/NFT-MACRO-CATEGORIES.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "mud",
+      "pt": "MUD — modelo de mundo",
+      "en": "MUD world-table model",
+      "definition_pt": "Modelo de tabelas para Sujeitos, Objectos, aspectos, contratos, lotes e infra-estrutura de mundos sobre armazenamento Fog.",
+      "definition_en": "World-table model for Subjects, Objects, aspects, contracts, lots and infrastructure on Fog storage.",
+      "sources": [
+        "docs/MUD-WORLD-FOG-TABLES.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "parcel-land-bundle",
+      "pt": "Parcela / feixe de terra",
+      "en": "Parcel / land bundle",
+      "definition_pt": "Parcela de mundo com identidade espacial persistente; os feixes agregam parcelas como aspectos sob regras próprias de titularidade.",
+      "definition_en": "World parcel with persistent spatial identity; bundles compose parcels as aspects under their ownership rules.",
+      "sources": [
+        "docs/MUD-WORLD-FOG-TABLES.md",
+        "docs/OPEN-WORLD-HYPERVISORS.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "gens-populus-lusitani",
+      "pt": "Gens → populus → Lusitani",
+      "en": "Gens → populus → Lusitani",
+      "definition_pt": "Nomenclatura social de Lusitania: casa/linhagem jogável, tribo composta por gentes e confederação dos populi lusitanos.",
+      "definition_en": "Lusitania social nomenclature: playable house or lineage, tribe of gentes, and confederation of Lusitanian-culture populi.",
+      "sources": [
+        "docs/LUSITANIA-NOMENCLATURE.md"
+      ]
+    },
+    {
+      "category": "architecture",
+      "id": "lore",
+      "pt": "Mundo narrativo (lore)",
+      "en": "Lore world",
+      "definition_pt": "Ambiente separado dentro da lista de mundos do Nó, com mecânicas comuns e função narrativa; Olissippo é o mundo narrativo documentado.",
+      "definition_en": "Separate environment in the node's realm list with shared mechanics and narrative purpose; Olissippo is the documented lore world.",
+      "sources": [
+        "docs/ACB-IDENTITY-WORLD-ROLE.md",
+        "docs/LUSITANIA-PLAYER-REPORT.md"
+      ]
+    },
+    {
+      "category": "time",
+      "id": "clp",
+      "pt": "CLP — Calendário Lunisolar Planetário",
+      "en": "CLP — Planetary Lunisolar Calendar",
+      "definition_pt": "Kernel temporal geolocalizado da TRD: dias, fases lunares, estações e endereçamento ordinal relativo a marcos astronómicos.",
+      "definition_en": "Geolocated DLT temporal kernel defining days, lunar phases, seasons and relative ordinal addresses anchored to astronomical landmarks.",
+      "sources": [
+        "docs/TEMPORALIDADE-CLP.md",
+        "docs/TEMPORAL-PPC-PHASE1.md"
+      ]
+    },
+    {
+      "category": "time",
+      "id": "ppc",
+      "pt": "PPC — Pontos Padrão de Convenção",
+      "en": "PPC — standard points of convention (descriptive English translation)",
+      "definition_pt": "Pontos inerciais de referência temporal: capital nacional para coordenação interna e cinco âncoras internacionais, Almendres, Carnac, Menga, Newgrange e Stonehenge.",
+      "definition_en": "Inertial temporal reference points: national capitals for domestic coordination and five international anchors, Almendres, Carnac, Menga, Newgrange and Stonehenge.",
+      "sources": [
+        "docs/TEMPORALIDADE-CLP.md",
+        "docs/TEMPORAL-PPC-PHASE1.md"
+      ],
+      "label_status": "Exact Portuguese expansion; descriptive English translation retaining PPC"
+    },
+    {
+      "category": "time",
+      "id": "iso",
+      "pt": "ISO-8601 — portadora de interoperabilidade",
+      "en": "ISO-8601 — interoperability carrier",
+      "definition_pt": "Representação normalizada transmitida aos sistemas externos; o selo CLP/PPC fornece o significado civil e temporal próprio da TRD.",
+      "definition_en": "Standardised representation carried to external systems; the CLP/PPC stamp provides the ledger's own civil and temporal meaning.",
+      "sources": [
+        "docs/TEMPORAL-PPC-PHASE1.md",
+        "docs/WIRE-PROTOCOL-v1.md"
+      ]
+    },
+    {
+      "category": "time",
+      "id": "jd",
+      "pt": "JD — Data Juliana",
+      "en": "JD — Julian Date",
+      "definition_pt": "Continuum numérico de tempo utilizado no selo PPC juntamente com endereço CLP, localidade e fase solar.",
+      "definition_en": "Numeric time continuum used in the PPC stamp alongside CLP address, locality and solar phase.",
+      "sources": [
+        "docs/TEMPORAL-PPC-PHASE1.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "dao",
+      "pt": "DAO — Organização Autónoma Descentralizada",
+      "en": "DAO — Decentralised Autonomous Organisation",
+      "definition_pt": "Estrutura institucional de propostas, votação, quórum e execução segundo a sua constituição e participação dos Sujeitos.",
+      "definition_en": "Institutional structure for proposals, voting, quorum and execution under its constitution and Subject participation.",
+      "sources": [
+        "docs/DAO-GOVERNANCE.md",
+        "docs/DAO-ASSOCIATIVE-CORPORATE.md"
+      ],
+      "label_status": "Conventional technical expansion in project context"
+    },
+    {
+      "category": "governance",
+      "id": "associative-dao",
+      "pt": "DAO associativa",
+      "en": "Associative DAO",
+      "definition_pt": "Forma de natureza não comercial, com quotas iguais e um voto por membro segundo a doutrina laboratorial.",
+      "definition_en": "Non-commercial organisational form with equal quotas and one vote per member under laboratory doctrine.",
+      "sources": [
+        "docs/DAO-ASSOCIATIVE-CORPORATE.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "corporate-dao",
+      "pt": "DAO corporativa",
+      "en": "Corporate DAO",
+      "definition_pt": "Forma de estrutura societária com participações e voto proporcionais ao capital, vinculada ao registo comercial externo quando aplicável.",
+      "definition_en": "Corporate form with participation and voting proportional to capital, linked to an external commercial registry where applicable.",
+      "sources": [
+        "docs/DAO-ASSOCIATIVE-CORPORATE.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "computational-republic",
+      "pt": "República Computacional",
+      "en": "Computational Republic",
+      "definition_pt": "Modelo associativo de governação dos SCA com identidade e voto próprios, segundo as regras constitutivas da organização.",
+      "definition_en": "Associative governance model for ACBs with their own identity and vote under the organisation's constitutive rules.",
+      "sources": [
+        "docs/EPISTEMIC-ONTOLOGY.md",
+        "docs/DAO-ASSOCIATIVE-CORPORATE.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "orchestrator",
+      "pt": "Orquestrador híbrido",
+      "en": "Hybrid Orchestrator",
+      "definition_pt": "Arquitectura de coordenação e deliberação federada que combina, em paridade, lobo probabilístico e lobo simbólico.",
+      "definition_en": "Federated coordination and deliberation architecture combining co-foundational probabilistic and symbolic lobes.",
+      "sources": [
+        "docs/ORCHESTRATOR-HYBRID-ARCHITECTURE.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "probabilistic-lobe",
+      "pt": "Lobo probabilístico",
+      "en": "Probabilistic lobe",
+      "definition_pt": "Componente de aprendizagem e inferência responsável por previsão, incerteza e avaliação de alternativas.",
+      "definition_en": "Learning and inference component responsible for prediction, uncertainty and evaluation of alternatives.",
+      "sources": [
+        "docs/ORCHESTRATOR-HYBRID-ARCHITECTURE.md",
+        "docs/EPISTEMIC-ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "symbolic-lobe",
+      "pt": "Lobo simbólico",
+      "en": "Symbolic lobe",
+      "definition_pt": "Componente de regras, objectivos tipificados, restrições contratuais, invariantes e auditoria.",
+      "definition_en": "Component for rules, typed goals, contractual constraints, invariants and audit.",
+      "sources": [
+        "docs/ORCHESTRATOR-HYBRID-ARCHITECTURE.md",
+        "docs/EPISTEMIC-ONTOLOGY.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "qiga",
+      "pt": "QIGA — algoritmo genético de inspiração quântica",
+      "en": "QIGA — Quantum-Inspired Genetic Algorithm",
+      "definition_pt": "Processo de evolução de políticas e hiperparâmetros mediante genótipos de inspiração quântica e avaliação de aptidão.",
+      "definition_en": "Policy and hyperparameter evolution process using quantum-inspired genotypes and fitness evaluation.",
+      "sources": [
+        "docs/ORCHESTRATOR-HYBRID-ARCHITECTURE.md"
+      ]
+    },
+    {
+      "category": "governance",
+      "id": "aiops",
+      "pt": "AIOps — equipa de desenvolvimento e operações",
+      "en": "AIOps — development and operations team",
+      "definition_pt": "Equipa funcional de DevOps, segurança, análise, malha e economia que actua sob o Orquestrador no desenvolvimento e operação do Nó.",
+      "definition_en": "Functional DevOps, security, analysis, mesh and economy team working under the Orchestrator to develop and operate the node.",
+      "sources": [
+        "docs/AIOPS-DEV-TEAM.md"
+      ],
+      "label_status": "Project designation plus descriptive functional labels"
+    },
+    {
+      "category": "governance",
+      "id": "academy",
+      "pt": "Academia de SCA/ACB",
+      "en": "ACB/SCA Academy",
+      "definition_pt": "Modelo laboratorial de formação, avaliações e certificados de aptidão de agentes, integrado com o fluxo de aprendizagem do Orquestrador.",
+      "definition_en": "Laboratory training, assessment and fitness-certification model for agents, integrated with Orchestrator learning.",
+      "sources": [
+        "docs/ACADEMY.md",
+        "docs/ACADEMY-DAILY-EXAMS.md"
+      ]
+    },
+    {
+      "category": "assurance",
+      "id": "lab",
+      "pt": "LAB / laboratório",
+      "en": "LAB / laboratory",
+      "definition_pt": "Fase experimental de desenvolvimento e demonstração de invariantes, objectos, transacções e observação.",
+      "definition_en": "Experimental stage for developing and demonstrating invariants, Objects, transactions and observations.",
+      "sources": [
+        "docs/ROADMAP-PUBLIC-v0.3.md",
+        "docs/THREAT-MODEL-v1.md"
+      ]
+    },
+    {
+      "category": "assurance",
+      "id": "adversarial-lab",
+      "pt": "Laboratório adversarial",
+      "en": "Adversarial LAB",
+      "definition_pt": "Fase de validação de falhas, adversários e consistência antes de promoção para testnet; resultados são limitados ao alcance da evidência.",
+      "definition_en": "Stage validating faults, adversaries and consistency before promotion to testnet; claims are bounded by the evidence.",
+      "sources": [
+        "docs/ROADMAP-PUBLIC-v0.3.md",
+        "docs/THREAT-MODEL-v1.md"
+      ]
+    },
+    {
+      "category": "assurance",
+      "id": "testnet-mainnet",
+      "pt": "Rede de ensaio / rede principal",
+      "en": "Testnet / mainnet",
+      "definition_pt": "Etapas de promoção distinta: rede de ensaio para validação ampliada; rede principal exige decisão explícita e prova suficiente para confiança externa.",
+      "definition_en": "Distinct promotion stages: expanded test-network validation; mainnet requires an explicit decision and sufficient evidence for external reliance.",
+      "sources": [
+        "docs/ROADMAP-PUBLIC-v0.3.md"
+      ]
+    },
+    {
+      "category": "assurance",
+      "id": "f-max",
+      "pt": "f_max — limite de falhas",
+      "en": "f_max — fault bound",
+      "definition_pt": "Indicador da tolerância a falhas suportada pela topologia e pelo protocolo avaliados; a tolerância publicada requer demonstração.",
+      "definition_en": "Indicates fault tolerance supported by the assessed topology and protocol; claimed tolerance requires evidence.",
+      "sources": [
+        "docs/WIRE-PROTOCOL-v1.md",
+        "docs/THREAT-MODEL-v1.md"
+      ]
+    },
+    {
+      "category": "assurance",
+      "id": "abft-pq",
+      "pt": "aBFT / PQ — finalidade e criptografia",
+      "en": "aBFT / PQ — asynchronous Byzantine fault tolerance / post-quantum",
+      "definition_pt": "Propriedades-alvo de tolerância assíncrona a falhas bizantinas e de mecanismos criptográficos pós-quânticos, avaliadas como critérios próprios de maturidade.",
+      "definition_en": "Target properties of asynchronous Byzantine fault tolerance and post-quantum cryptographic mechanisms, evaluated as distinct maturity criteria.",
+      "sources": [
+        "docs/ROADMAP-PUBLIC-v0.3.md",
+        "docs/THREAT-MODEL-v1.md"
+      ],
+      "label_status": "Conventional technical expansion in project context"
+    }
+  ]
+}
