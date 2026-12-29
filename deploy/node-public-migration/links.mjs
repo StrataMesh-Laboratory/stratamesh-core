@@ -23,5 +23,14 @@ export const serviceRoutes=Object.freeze({
  '/academy/health':['ACADEMY','/health'], '/academy/grades':['ACADEMY','/grades'], '/academy/v1/catalog':['ACADEMY','/v1/catalog'], '/academy/v1/formations':['ACADEMY','/v1/formations'], '/academy/SPEC.txt':['ACADEMY','/SPEC.txt'], '/academy/openapi.json':['ACADEMY','/openapi.json'],
  '/sandbox/health':['SANDBOX','/health'], '/sandbox/contract':['SANDBOX','/contract'],
  '/pagamentos':['ENI_PAY','/pagamentos'], '/pagamentos/':['ENI_PAY','/pagamentos'], '/pay':['ENI_PAY','/pagamentos'], '/pay/':['ENI_PAY','/pagamentos'],
- '/terms':['SPA_PUBLIC','/terms'], '/termos':['SPA_PUBLIC','/termos'], '/en/terms':['SPA_PUBLIC','/en/terms']
+ '/terms':['SPA_PUBLIC','/terms'], '/termos':['SPA_PUBLIC','/termos'], '/en/terms':['SPA_PUBLIC','/en/terms'],
+ '/api/auth/terms':['SPA_PUBLIC','/api/auth/terms'], '/auth/api/auth/terms':['SPA_PUBLIC','/api/auth/terms'], '/api/auth/methods':['SPA_PUBLIC','/api/auth/methods'], '/auth/api/auth/methods':['SPA_PUBLIC','/api/auth/methods'],
+ // Actual deployed SPA proxy bindings and documented public GET endpoints only.
+ ...Object.fromEntries(['/health','/monetary','/supply','/tokenisation/kinds','/architecture','/ontology/nft'].flatMap(p=>[['/api/v1/token'+p,['SPA_PUBLIC','/api/v1/token'+p]],['/token'+p,['SPA_PUBLIC','/api/v1/token'+p]]])),
+ '/api/v1/agora/health':['SPA_PUBLIC','/api/v1/agora/health'], '/agora/health':['SPA_PUBLIC','/api/v1/agora/health'], '/api/v1/agora/agora/rate':['SPA_PUBLIC','/api/v1/agora/rate'], '/api/v1/agora/rate':['SPA_PUBLIC','/api/v1/agora/rate'], '/agora/rate':['SPA_PUBLIC','/api/v1/agora/rate'],
+ '/api/v1/dao/proposals':['SPA_PUBLIC','/api/v1/dao/proposals'], '/api/v1/dao/dao/list':['SPA_PUBLIC','/api/v1/dao/list'], '/api/v1/dao/list':['SPA_PUBLIC','/api/v1/dao/list'], '/dao/proposals':['SPA_PUBLIC','/api/v1/dao/proposals'], '/dao/health':['SPA_PUBLIC','/api/v1/dao/health'],
+ '/api/v1/acb/health':['SPA_PUBLIC','/api/v1/acb/health'], '/api/v1/acb/acb/team':['SPA_PUBLIC','/api/v1/acb/team'], '/api/v1/acb/acb/status':['SPA_PUBLIC','/api/v1/acb/status'], '/api/v1/acb/list':['SPA_PUBLIC','/api/v1/acb/list'], '/acb/health':['SPA_PUBLIC','/api/v1/acb/health'],
+ ...Object.fromEntries(['/health','/camadas','/eventos','/syscalls','/contratos','/caminho'].flatMap(p=>[['/holons'+p,['HOLONS',p]],['/api/v1/holons'+p,['HOLONS',p]]])),
+ ...Object.fromEntries(['/health','/v1/meta','/v1/catalog','/v1/register-schema','/v1/integrations','/v1/va/instructions.txt','/openapi.txt','/openapi.json','/README','/llms.txt','/instructions.txt','/v1/mesh'].map(p=>['/api-edge'+p,['EDGE_API',p]])),
+ ...Object.fromEntries(['/','/health','/SPEC.txt','/v1/install','/v1/install-guide','/v1/meta','/openapi.json','/openapi.txt','/README','/llms.txt'].map(p=>['/api-fog'+p,['FOG_API',p]]))
 });

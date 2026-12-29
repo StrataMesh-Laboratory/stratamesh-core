@@ -4,7 +4,7 @@ import { nodePublicAssets } from './public-assets.mjs';
 const ROOT='https://node.spencer-morais.pt';
 const OLD_REGISTRY='https://github.com/StrataMesh-Laboratory/calhegas-morais-node';
 const NEW_REGISTRY='https://github.com/StrataMesh-Laboratory/spencer-morais-node';
-const JSON_PATHS=new Set(['/status/','/aiops/','/academy/','/gossip/']);
+const JSON_PATHS=new Set(['/status/','/aiops/','/academy/','/gossip/','/api-edge/']);
 const MAX_JSON=128*1024;
 const SIGNED=['Signature','Signature-Input','Content-Digest','Digest','X-Signature','X-Content-Signature'];
 function isObject(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)}
@@ -24,6 +24,14 @@ export function publicJson(path,j){
   put(j,'mandate','Continuous development and operations of the Calhegas Morais Fog Node — not health-check theatre','Continuous development and operations of the Spencer-Morais Node — not health-check theatre');
  }else if(path==='/academy/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('academy')){put(j,'host','https://academy.calhegasmorais.pt',ROOT+'/academy')}
  else if(path==='/gossip/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('gossip')){if(replaceExact(j,'host','gossip.calhegasmorais.pt','node.spencer-morais.pt')){j.base_path='/gossip';j.public_url=ROOT+'/gossip/';changed=true}}
+ else if(path==='/api-edge/'&&j.service==='stratamesh-edge-api'){
+  const edgeBase='https://api-edge.calhegasmorais.pt', fogBase='https://api-fog.calhegasmorais.pt';
+  put(j,'preferred_host',edgeBase,ROOT+'/api-edge');put(j.managed_by,'desk','https://edge.calhegasmorais.pt',ROOT+'/edge/');
+  put(j.sister,'api_fog',fogBase,ROOT+'/api-fog/');put(j.sister,'install',fogBase+'/v1/install',ROOT+'/api-fog/v1/install');put(j.sister,'spec',fogBase+'/SPEC.txt',ROOT+'/api-fog/SPEC.txt');put(j.policy,'fog_installer',fogBase,ROOT+'/api-fog/');
+  put(j.register,'guide',edgeBase+'/v1/install-guide',ROOT+'/api-edge/v1/install-guide');put(j.register,'schema',edgeBase+'/v1/register-schema',ROOT+'/api-edge/v1/register-schema');put(j.personal_va,'instructions',edgeBase+'/v1/va/instructions.txt',ROOT+'/api-edge/v1/va/instructions.txt');
+  if(Array.isArray(j.bot_fetch_order))for(let i=0;i<j.bot_fetch_order.length;i++){const value=j.bot_fetch_order[i];if(typeof value==='string'&&value.startsWith(edgeBase)&&Object.hasOwn(serviceRoutes,'/api-edge'+value.slice(edgeBase.length))){j.bot_fetch_order[i]=ROOT+'/api-edge'+value.slice(edgeBase.length);changed=true}}
+  if(isObject(j.links))for(const [k,value] of Object.entries(j.links)){if(['integrations','va_me','desk_mail'].includes(k))continue;if(typeof value==='string'&&value.startsWith(edgeBase)&&Object.hasOwn(serviceRoutes,'/api-edge'+value.slice(edgeBase.length))){j.links[k]=ROOT+'/api-edge'+value.slice(edgeBase.length);changed=true}else if(value===fogBase+'/v1/install'){j.links[k]=ROOT+'/api-fog/v1/install';changed=true}}
+ }
  return changed;
 }
 function eligible(req,u){return u.hostname==='node.spencer-morais.pt'&&u.protocol==='https:'&&!u.search&&!req.headers.has('Range')&&['GET','HEAD'].includes(req.method)&&(Object.hasOwn(rewrites,u.pathname)||JSON_PATHS.has(u.pathname));}
