@@ -51,7 +51,7 @@ Aliases (internal only): *stirps*, *dynasty* / `player_dynasty_*`. Player copy s
 | **chefe** | Local head / claim-holder role | Portuguese *chefe* (from Latin *caput*); player-facing PT. Not Classical *princeps* as default UI. | loan (PT/Latin) |
 | **mordomo** / **steward** | Absentee delegate; may tick gens eligibility; **not** automatic heir | PT *mordomo* (household steward; Latin *maior domus* path); EN *steward*. | loan |
 | **quay** / **cais** | Trade venue (lore ≡ main stakes) | EN quay / PT cais — coastal emporium pattern (Punic + Atlantic). | mixed (contact) |
-| **ACB** / **SCA** | Autonomous computational being (EN / PT) | Product ontology, not ancient. ACB ≠ NFT. | modern (product) |
+| **ACB** / **SCA** | Autonomous Computational Being (EN-GB) / Ser Computacional Autónomo (PT-PT) | The same computational Subject class, not a Smart Contract Account, wallet or NFT. See [canonical glossary](../GLOSSARY.md). Product ontology, not ancient. | modern (product) |
 | **STRATA** | Owned digital objects / lots | Product ontology. | modern (product) |
 | **oath_kin** | Gens-level alliance edge (marriage guest-right) | Internal edge id; player gloss: oath / guest-right between gentes. | reconstructed (pattern) |
 | **enemy_of** | First-class enmity edge (inherits on succession) | Internal edge id. | modern (mechanic) |
