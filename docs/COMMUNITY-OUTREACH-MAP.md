@@ -95,4 +95,4 @@ See [CONTRIBUTOR-TRACKS.md](./CONTRIBUTOR-TRACKS.md).
 4. Review PRs against lab honesty (not mainnet claims).  
 5. Update this map when a community’s relevance shifts after evidence.
 
-*StrataMesh Laboratory · ISM institutional operator (latent; non-commercial laboratory) · FOG-NODE-PT-SM-001*
+*StrataMesh Laboratory · ISM institutional operator (latent; non-commercial laboratory) · FOG-NODE-PT-CM-001*
