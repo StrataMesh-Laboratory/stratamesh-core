@@ -1,10 +1,12 @@
-# Community channels — Discourse · GitHub · Node · Hub
+# Community channels — GitHub · Node · Hub
+
+[Public portal](https://node.spencer-morais.pt/) · [Canonical glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md) · [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) · [GitHub Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions).
 
 > Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
 
 **Institutional operator:** ISM (institutional operator, latent; non-commercial project) · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-CM-001<br>
 **Tone:** open-source protocol lab, not crypto hype.  
-**Status:** Discourse **live** · GitHub org **live** · Hugging Face Hub **live (catalog)** · Reddit discontinued (ban) · Discord not primary
+**Status:** GitHub Issues and Core Discussions are enabled · public node portal is canonical · Hugging Face Hub is a catalogue of means · the former discussion forum is historical only.
 
 ---
 
@@ -12,9 +14,10 @@
 
 | Channel | Role | URL | Status |
 |---------|------|-----|--------|
-| **Discourse forum** | Public discussion, architecture, contributors | https://stratamesh.discourse.group | **Live** |
+| **GitHub Issues** | Technical questions, issues, contribution tracks | https://github.com/StrataMesh-Laboratory/stratamesh-core/issues | Enabled |
 | **GitHub org** | Code, issues, PRs, releases | https://github.com/StrataMesh-Laboratory | **Live** |
-| **GitHub Discussions** | Optional async (code-adjacent) | https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions | Live |
+| **GitHub Discussions** | Design discussion, community conversation | https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions | Enabled |
+| **Canonical glossary** | Public terminology (SCA/ACB, Subject/Object) | https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md | Current |
 | **Hugging Face Hub** | Catalog of means (not a subject) | https://huggingface.co/stratamesh | **Live (catalog)** |
 | **Reference node** | Public FOG node surface | https://node.spencer-morais.pt | **Live** |
 | **Status** | Pulse / health JSON | https://node.spencer-morais.pt/status | **Live** |
@@ -25,7 +28,7 @@
 | Surface | Owns |
 |---------|------|
 | **GitHub** | Source of truth for code, CI, issues, PRs, roadmaps |
-| **Discourse** | Human discussion, design critique, onboarding narrative |
+| **GitHub Discussions** | Public discussion and design critique |
 | **Hugging Face Hub** | Objects / means: dataset card, private desk model card, static org Space, Xet bucket catalog |
 | **node.spencer-morais.pt** | Public node, portal, status, fund UI |
 
@@ -33,31 +36,9 @@ Hub inference is a **separate prepaid meter** (HOLD). See [HUB.md](./HUB.md) and
 
 ---
 
-## Discourse — StrataMesh Laboratory
+## Historical discussion archive
 
-- **URL:** https://stratamesh.discourse.group  
-- **Auth:** Discourse ID (email / social)  
-- **Staff:** `@stratamesh` (owner) · `@stratamesh-grok` (ops / automation)  
-- **Public contact:** Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218); underlying historical account registrations unchanged.
-
-### Categories
-| Category | Purpose |
-|----------|---------|
-| Announcements | Official lab notices (staff) |
-| Architecture | DAG, finality, protocol design |
-| Network & Fog | Nodes, gossip, multi-host |
-| Agents & SCA | Roles, clearance |
-| Economy & PoC | Lab economics (conceptual only) |
-| Contributors | Onboarding, Impact Fund, grants |
-| Meta | Forum + cross-links |
-| General / Site Feedback | Catch-all |
-
-### Pinned
-- Welcome — StrataMesh Laboratory (pre-testnet)  
-- Guidelines  
-- Canonical channels — GitHub, node, fund, Hub  
-
-Setup runbook: [DISCOURSE-SETUP.md](./DISCOURSE-SETUP.md)
+The previously used [Discourse forum](https://stratamesh.discourse.group) is a legacy discussion archive only. Its existing posts, historical registrations and older terms/privacy materials are not the current node's authority, registration route, public contact or legal representation. Do not use it to register a node, submit personal information, post new announcements or request service. For technical contribution use GitHub; for current institutional contact use Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). No underlying account registration or routing is altered by this documentation.
 
 ---
 
@@ -71,7 +52,7 @@ Setup runbook: [DISCOURSE-SETUP.md](./DISCOURSE-SETUP.md)
 | [stratamesh-impact-fund](https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund) | Fund app |
 | [.github](https://github.com/StrataMesh-Laboratory/.github) | Org profile / templates |
 
-**Contributor path:** issue/PR on GitHub → discussion on Discourse when needed → Fund metrics from GitHub evidence.
+**Contributor path:** issue/PR on GitHub → Core Discussions when needed → public contribution evidence from GitHub. Do not publish personal registration data in Issues or Discussions.
 
 ---
 
@@ -108,7 +89,7 @@ Full map: [HUB.md](./HUB.md).
 |---------|------|
 | Reddit `r/StrataMesh_DLT` | Banned — live splash 2026-08-28 “community is banned”. redditrequest removed by filters. Do not post. Do not recreate under alt accounts. |
 | X Communities | Not creatable for this use case |
-| Discord as primary | Optional later; Discourse is the forum of record |
+| Discord | Not a canonical public channel |
 | HF Inference / bucket pull | Metered or huge; HOLD / never on Fog |
 
 ---
@@ -120,4 +101,4 @@ Full map: [HUB.md](./HUB.md).
 3. No financial advice; no guaranteed returns.  
 4. Prefer commits, tests, and public status over slogans.
 
-*Last updated: 2026-08-28 — Hub catalog linked under metabolic stasis.*
+*Current public-channel designation: 29 December 2026. Historical Hub catalogue and account material is retained for reference.*
