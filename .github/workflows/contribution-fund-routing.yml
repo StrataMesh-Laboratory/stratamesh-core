@@ -38,7 +38,7 @@ jobs:
             const MARKER = '<!-- stratamesh-fund-router -->';
             const CANON = 'https://node.spencer-morais.pt/fund';
             const SPONSORS = 'https://github.com/sponsors/amcmorais';
-            const PAGAMENTOS = 'https://calhegasmorais.pt/pagamentos';
+            const PAGAMENTOS = 'https://node.spencer-morais.pt/pagamentos';
             const IMPACT = 'StrataMesh-Laboratory/stratamesh-impact-fund';
 
             const event = context.eventName;
@@ -102,7 +102,7 @@ jobs:
               || text.includes('impact-challenge')
               || (issueish.title || '').toLowerCase().includes('[challenge]');
             const sponsorsHit = text.includes('github.com/sponsors/amcmorais');
-            const pagamentosHit = text.includes('calhegasmorais.pt/pagamentos');
+            const pagamentosHit = text.includes('node.spencer-morais.pt/pagamentos') || text.includes('calhegasmorais.pt/pagamentos');
 
             if (fundHit) await ensureLabel('impact-challenge');
 

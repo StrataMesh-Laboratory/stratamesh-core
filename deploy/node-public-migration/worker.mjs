@@ -19,6 +19,7 @@ export function publicJson(path,j){
   put(j,'name_pt','Nó de Névoa Calhegas Morais','Nó de Névoa Spencer-Morais');
   put(j.foundation.node,'name','Calhegas Morais Node','Spencer-Morais Node');
   put(j.links,'site','https://calhegasmorais.pt/',ROOT+'/');
+  put(j.links,'portal','https://calhegasmorais.pt/dashboard',ROOT+'/dashboard/');
   put(j.links,'node_registry',OLD_REGISTRY,NEW_REGISTRY);
  }else if(path==='/aiops/'&&typeof j.service==='string'&&j.service.toLowerCase().includes('aiops')){
   put(j,'mandate','Continuous development and operations of the Calhegas Morais Fog Node — not health-check theatre','Continuous development and operations of the Spencer-Morais Node — not health-check theatre');
