@@ -8,7 +8,7 @@ Welcome to the StrataMesh Core documentation. This section covers the release de
 
 - **Release Version:** v0.6.0-lab
 - **Status:** Adversarial learning phase P1
-- **Reference Fog Node:** Spencer-Morais Node (SMN), canonical ID `FOG-NODE-PT-SM-001`
+- **Reference Fog Node:** Spencer-Morais Node (SMN), canonical ID `FOG-NODE-PT-CM-001`
 - **Access Note:** The documented public health endpoint is `https://node.spencer-morais.pt/fog/health`; historical session-origin evidence used `n=1` `origin=session` `mac_live=false`. Please do not treat it as `mac_live=true`.
 - **Further Documentation:** For detailed instructions and setup, please refer to the [Fog Node kit](deploy/fog-node/README.md).
 
