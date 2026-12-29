@@ -20,8 +20,8 @@
 If the edge is down, it disappears from `/api/v1/gossip/peers` (anti-stub).
 
 ```bash
-curl -s https://calhegasmorais.pt/api/v1/gossip/peers | jq .
-curl -s https://edge.calhegasmorais.pt/status | jq .
+curl -s https://node.spencer-morais.pt/gossip/peers | jq .
+# PENDING canonical endpoint; do not execute: curl -s /status | jq .
 ```
 
 ## Capabilities (v1.0.0-edge-grok)

@@ -61,7 +61,7 @@ The ideal contributor often sits at an **intersection** (few people have all six
 |-----------|--------|----------|
 | **Impact challenges** (Issues + metrics) | [node.spencer-morais.pt/fund/challenges](https://node.spencer-morais.pt/fund/challenges) | Grantors + grantees |
 | **GitHub Sponsors** | [@amcmorais](https://github.com/sponsors/amcmorais) · org pending staff | Recurring / one-time |
-| **ENI /pagamentos** | [calhegasmorais.pt/pagamentos](https://calhegasmorais.pt/pagamentos) | EUR rail (AMCM ENI) |
+| **ENI /pagamentos** | [node.spencer-morais.pt/pagamentos](https://node.spencer-morais.pt/pagamentos) | EUR rail (AMCM ENI) |
 | **Evidence on GitHub** | PRs, commits, reviews | Fund statistics layer |
 | **Recognition** | Labels `track:*`, good first issue | Discoverability |
 

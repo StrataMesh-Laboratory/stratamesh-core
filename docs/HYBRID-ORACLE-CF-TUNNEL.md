@@ -166,7 +166,7 @@ Point tunnel at `8788` if you enable Caddy.
 Health:
 ```bash
 curl -s http://127.0.0.1:8787/health
-curl -s https://fog.calhegasmorais.pt/health    # via tunnel
+curl -s https://node.spencer-morais.pt/api-fog/v1/origin    # public observation; negative result is valid, not a standby or signed runtime proof
 curl -s https://stratamesh-status.stratamesh.workers.dev/status
 ```
 

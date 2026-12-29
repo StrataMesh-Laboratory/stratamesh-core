@@ -32,9 +32,9 @@ Lab-honest replacements applied on Cloudflare Workers. Fake multi-host theatre r
 ## Verify
 
 ```bash
-curl -s https://calhegasmorais.pt/api/v1/gossip/peers | jq .
-curl -s https://status.calhegasmorais.pt/health | jq .version
-curl -s https://calhegasmorais.pt/api/v1/dag/tips | head
-curl -s https://calhegasmorais.pt/api/v1/poc/status | head
-curl -s https://calhegasmorais.pt/api/v1/acb/roster | head
+curl -s https://node.spencer-morais.pt/gossip/peers | jq .
+curl -s https://node.spencer-morais.pt/status/health | jq .version
+# PENDING canonical endpoint; do not execute: curl -s /api/v1/dag/tips | head
+# PENDING canonical endpoint; do not execute: curl -s /api/v1/poc/status | head
+# PENDING canonical endpoint; do not execute: curl -s /api/v1/acb/roster | head
 ```

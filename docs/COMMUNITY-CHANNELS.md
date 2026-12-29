@@ -17,8 +17,8 @@
 | **Reference node** | Public FOG node surface | https://node.spencer-morais.pt | **Live** |
 | **Status** | Pulse / health JSON | https://node.spencer-morais.pt/status | **Live** |
 | **Impact Fund** | Contributor grants (GitHub evidence) | https://node.spencer-morais.pt/fund | Lab V0 |
-| **ENI** | Legal entity | https://eni.calhegasmorais.pt | Live |
-| Contact | Professional | `geral@eni.calhegasmorais.pt` | Live |
+| **ENI** | Legal entity | https://node.spencer-morais.pt/eni/ | Live |
+| Contact | Professional | `geral@eni.calhegasmorais.pt` | Registered historical address; current delivery unverified |
 
 ### Division of labour
 | Surface | Owns |
@@ -98,7 +98,7 @@ Full map: [HUB.md](./HUB.md).
 | https://node.spencer-morais.pt | SPA / portal |
 | https://node.spencer-morais.pt/status | Operational pulse |
 | https://node.spencer-morais.pt/fund | Impact Fund V0 |
-| https://eni.calhegasmorais.pt | AMCM ENI |
+| https://node.spencer-morais.pt/eni/ | AMCM ENI |
 
 ---
 

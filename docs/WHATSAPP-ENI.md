@@ -5,7 +5,7 @@
 **Worker:** `stratamesh-whatsapp` · https://stratamesh-whatsapp.stratamesh.workers.dev  
 
 ## Já operacional
-- Página https://eni.calhegasmorais.pt/ — contacto WA + botão flutuante
+- Página https://node.spencer-morais.pt/eni/ — contacto WA + botão flutuante
 - `/whatsapp` no worker ENI → redirect wa.me
 - Worker API: `/health`, `/link`, `/status`, `/send`, `/webhook`
 - Inbound webhook → Orquestrador `/chat` (`channel: whatsapp`) → resposta automática quando Cloud API estiver configurada

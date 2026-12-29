@@ -71,12 +71,12 @@ Do **not** reuse `EDGE-GROK-CMN-001` or `FOG-NODE-PT-CM-001`.
 ### 4.1 Read mesh state
 
 ```bash
-curl -sS https://edge.calhegasmorais.pt/health
-curl -sS https://edge.calhegasmorais.pt/status
-curl -sS https://edge.calhegasmorais.pt/?format=json
-curl -sS https://status.calhegasmorais.pt/
-curl -sS https://calhegasmorais.pt/api/v1/gossip/peers
-curl -sS https://aiops.calhegasmorais.pt/actions
+curl -sS https://node.spencer-morais.pt/edge/health
+# PENDING canonical endpoint; do not execute: curl -sS /status
+# PENDING canonical endpoint; do not execute: curl -sS /?format=json
+curl -sS https://node.spencer-morais.pt/status/
+curl -sS https://node.spencer-morais.pt/gossip/peers
+# PENDING canonical endpoint; do not execute: curl -sS /actions
 ```
 
 ### 4.2 Semantics
@@ -181,12 +181,12 @@ echo $! > state/heartbeat.pid
 ### Step E — Verify
 
 ```bash
-curl -sS https://edge.calhegasmorais.pt/health | head
+curl -sS https://node.spencer-morais.pt/edge/health | head
 cat state/last_heartbeat.json
-curl -sS https://calhegasmorais.pt/api/v1/gossip/peers
+curl -sS https://node.spencer-morais.pt/gossip/peers
 ```
 
-Expect Fog + EDGE-GROK on gossip; your local node appears in **local state**, not necessarily on gossip until it has a public health URL.
+Configured peers are Fog + EDGE-GROK; confirm actual observations before declaring health. your local node appears in **local state**, not necessarily on gossip until it has a public health URL.
 
 ---
 
@@ -319,12 +319,12 @@ Never invent successful probes or gossip membership.
 ### Reference check (from a networked environment)
 
 ```bash
-curl -sS https://edge.calhegasmorais.pt/health
-curl -sS https://status.calhegasmorais.pt/
-curl -sS https://calhegasmorais.pt/api/v1/gossip/peers
+curl -sS https://node.spencer-morais.pt/edge/health
+curl -sS https://node.spencer-morais.pt/status/
+curl -sS https://node.spencer-morais.pt/gossip/peers
 ```
 
-Expected: `EDGE-GROK-CMN-001` live; `FOG-NODE-PT-CM-001` operational; mesh count ≥ 1.
+Use observed health, not configured topology; on 29 December 2026, Edge/Gossip returned HTTP 200 and the primary Fog tunnel returned HTTP 530. The Node origin endpoint reports negative evidence when the Fog is unavailable.
 
 ### Accepted example
 

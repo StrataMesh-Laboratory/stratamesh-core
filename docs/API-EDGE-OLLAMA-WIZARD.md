@@ -90,8 +90,8 @@ Env: `API_EDGE_BASE` (preferred) or `API_EDGE_ORIGIN` → `https://node.spencer-
 Live contract check (any host with egress):
 
 ```bash
-curl -sS https://api-edge.calhegasmorais.pt/health   # expect version 1.5.0-wizard, oracle_live=false
-curl -sS https://api-edge.calhegasmorais.pt/v1/wizard
+curl -sS https://node.spencer-morais.pt/api-edge/health   # expect version 1.5.0-wizard, oracle_live=false
+# PENDING canonical endpoint; do not execute: curl -sS /v1/wizard
 ```
 
 On Mac wake: `git pull`, confirm health, then `--both` for native Ollama proof.

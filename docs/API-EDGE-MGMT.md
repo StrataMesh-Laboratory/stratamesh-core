@@ -2,30 +2,21 @@
 
 **Managed by:** `EDGE-GROK-CMN-001` · **agent:** `grok@calhegasmorais.pt` (external assistant) · **lab only**
 
-## Hosts
+## Canonical public surface
 
-| Host | Status |
-|------|--------|
-| https://api.edge.calhegasmorais.pt | DNS + route (propagate) |
-| https://node.spencer-morais.pt/edge/api | Alias (propagate) |
-| https://stratamesh-edge-api.stratamesh.workers.dev | **Live now** |
+<https://node.spencer-morais.pt/api-edge/> — public GET only, verified 29 December 2026. Do not call the retired domain or workers.dev. Registration, deletion, wizard mutations, per-integration lookup, personal VA and desk remain pending authorized migration. The full upstream operation definitions remain in the canonical [OpenAPI document](https://node.spencer-morais.pt/api-edge/openapi.json), including the explicit pending extension.
 
-## Endpoints
+| Method | Path | Canonical status |
+|--------|------|------------------|
+| GET | `/health`, `/v1/meta`, `/v1/catalog` | Public read |
+| GET | `/v1/integrations` | Public registry read |
+| GET | `/openapi.json`, `/llms.txt`, `/SPEC.txt` | Public documentation |
+| GET | `/v1/mesh` | Observed upstream health, not readiness |
+| POST | `/v1/integrations` | Pending canonical registration |
+| GET/DELETE | `/v1/integrations/{id}` | Pending |
+| GET/POST | `/v1/wizard/*` | Pending |
 
-| Method | Path | Purpose |
-|--------|------|---------|
-| GET | `/health` | Liveness + manager identity |
-| GET | `/v1/meta` | EDGE-GROK management metadata |
-| GET | `/v1/integrations` | List seed + registered integrations |
-| POST | `/v1/integrations` | Lab registration (**no secrets**) |
-| GET | `/v1/integrations/{id}` | Fetch one |
-| DELETE | `/v1/integrations/{id}` | Remove non-seed registration |
-| GET | `/v1/catalog` | Automation catalog for agents |
-| GET | `/openapi.json` | OpenAPI |
-| GET | `/llms.txt` | LLM/crawler guide |
-| GET/POST | `/v1/wizard/*` | Smart wizard contract (local Ollama on Fog/EDGE host; Worker never calls Ollama) — see `API-EDGE-OLLAMA-WIZARD.md` |
-
-## POST body (register)
+## Historical POST body (register — pending)
 
 ```json
 {
@@ -44,16 +35,16 @@ Rejected fields matching `secret|password|private_key|api_key|token` (except doc
 ## Policy
 
 - Public read
-- Write = lab catalog only (`registered_lab`, `mesh_member: false`)
+- Historical write contract = lab catalog only (`registered_lab`, `mesh_member: false`)
 - Mesh listing still requires fog health-check of public `/health`
 - KV TTL 90 days for voluntary registrations
 - Desk UI: https://node.spencer-morais.pt/edge/
 
-## Example
+## Public read example
 
 ```bash
-curl -sS https://stratamesh-edge-api.stratamesh.workers.dev/v1/integrations | jq .
-curl -sS -X POST https://stratamesh-edge-api.stratamesh.workers.dev/v1/integrations \
-  -H "Content-Type: application/json" \
-  -d '{"id":"contrib-demo","name":"Demo observer","type":"contributor_edge","node_id":"EDGE-CONTRIB-DEMO"}'
+curl -sS https://node.spencer-morais.pt/api-edge/openapi.json
+curl -sS https://node.spencer-morais.pt/api-edge/v1/integrations | jq .
 ```
+
+Submission and all other mutations remain pending: do not infer authorization or availability from the historical body schema.

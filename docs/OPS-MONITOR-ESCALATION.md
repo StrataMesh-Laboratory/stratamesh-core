@@ -47,8 +47,8 @@ Local processes run while the session host is up (idle priority). **24/7 truth**
 ## Quick verify
 
 ```bash
-curl -s https://edge.calhegasmorais.pt/health
-curl -s https://calhegasmorais.pt/api/v1/gossip/peers | jq .count
+curl -s https://node.spencer-morais.pt/edge/health
+curl -s https://node.spencer-morais.pt/gossip/peers | jq .count
 bash artifacts/ops-monitor/bin/monitor-status
 bash artifacts/edge-grok/bin/edge-status
 ```
