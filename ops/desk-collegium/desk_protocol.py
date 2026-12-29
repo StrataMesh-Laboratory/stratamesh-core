@@ -27,8 +27,13 @@ def check(state: dict | None = None) -> dict:
         open_tasks = state.get("open_tasks") or []
         # anti_vapour signal: too many propose with no specialty handler path
         specs = {t.get("specialty") for t in open_tasks}
-        if len(open_tasks) > 40:
-            violations.append("anti_vapour: open_tasks>40 (capacity flood)")
+        # Standing referrals are parked by desk_ops until evidence clears them.
+        # Keep every referral visible and check all other laws on all open tasks.
+        active_tasks = [t for t in open_tasks if not (
+            t.get("status") == "refer" and t.get("standing_refer") is True
+        )]
+        if len(active_tasks) > 40:
+            violations.append("anti_vapour: active_open_tasks>40 (capacity flood)")
         # no_sca: owners must not claim sca
         for t in open_tasks:
             own = str(t.get("owner") or "").lower()
@@ -75,6 +80,9 @@ def check(state: dict | None = None) -> dict:
         "laws": len(laws),
         "law_ids": sorted(law_ids),
         "violations": violations,
+        "open_tasks": len(open_tasks) if state is not None else None,
+        "active_open_tasks": len(active_tasks) if state is not None else None,
+        "parked_standing_referrals": len(open_tasks) - len(active_tasks) if state is not None else None,
     }
 
 

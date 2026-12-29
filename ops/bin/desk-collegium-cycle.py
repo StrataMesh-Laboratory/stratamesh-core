@@ -31,6 +31,8 @@ def main() -> int:
         report["ok"] = False
     rc, out = run([sys.executable, "ops/desk-collegium/desk_actions.py", "status"])
     report["steps"].append({"step": "actions.status", "rc": rc})
+    if rc != 0:
+        report["ok"] = False
     (OUT / "desk-actions-status.txt").write_text(out)
     rc, out = run([sys.executable, "ops/desk-collegium/desk_connectors.py", "list"])
     report["steps"].append({"step": "connectors.list", "rc": rc})

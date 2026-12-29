@@ -1,5 +1,5 @@
 # Fog desk collegium — protocol + Actions plug-in (labor only; no CF PUT).
-# Also validates/refreshes committed lab progress JSON for fund.calhegasmorais.pt
+# Also validates/refreshes committed lab progress JSON for the Spencer-Morais Node fund feed
 # (Worker fetches raw GitHub — no 6th CF cron).
 name: desk-collegium
 
@@ -30,8 +30,11 @@ jobs:
     timeout-minutes: 8
     env:
       DESK_TICK_OUT: ${{ github.workspace }}/artifacts
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Desk capacity policy regression
+        run: python3 -m unittest discover -s ops/desk-collegium -p test_desk_protocol_capacity.py -v
       - name: desk-collegium cycle
         run: python3 ops/bin/desk-collegium-cycle.py
       - name: Lab progress snapshot (fund feed)
