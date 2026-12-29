@@ -1,6 +1,8 @@
 # EDGE-GROK Actions package
 
-**Purpose:** all *laborious* desk/dev automation runs on **public GitHub-hosted Linux** (net **$0**). **Execute** of git + live + Discourse stays **on Grok**.
+The former forum publication portion is historical only. Current technical discussion is [Core Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions) and issues are [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues). Existing workflow definitions and schedules are unchanged; no former forum post is authorised by this document.
+
+**Purpose:** all *laborious* desk/dev automation runs on **public GitHub-hosted Linux** (net **$0**). Earlier execution split assigned git/live and legacy forum publishing to Grok; the forum route is no longer a current public channel.
 
 ```bash
 # Grok only (Q-gated). Actions never runs this:
@@ -24,7 +26,7 @@ flowchart LR
     Ex["desk-execute.py --from-pack"]
     Git[Git Data commit]
     Live[CF PUT /content]
-    Disc[Discourse t/20]
+    Disc[Historical forum draft; do not post]
   end
   Tick -->|artifact desk-tick| Prep
   Drift --> Prep
@@ -38,11 +40,11 @@ flowchart LR
 |---|---|
 | `/health` canary + Fog honesty | `commit_files` Git Data API |
 | GraphQL remaining + circuit | CF `PUT /scripts/{id}/content` |
-| live SHA vs git drift | Discourse reply t/20 |
+| live SHA vs git drift | GitHub evidence; historical forum reply no longer a current channel |
 | 5-cron inventory | Fog + cloudflared process |
 | protocol / process-gossip / metabolism tests | Judgment, P0 narrative |
 | secrets-guard on PRs | SuperGrok chat |
-| Discourse **draft** + execute recipe on #52 | |
+| Archive-only forum draft + execute recipe on #52 (do not publish forum draft) | |
 | origin-archive tarball | |
 
 `desk-publish` from Actions is **prepare only**. If `GITHUB_ACTIONS` is set, `desk-execute.py` exits 2.
@@ -84,7 +86,7 @@ Prepare crons are `5 3,8,11,17,20,22` (five minutes after tick).
 | `gitlive-drift.yml` | hashes |
 | `worker-inventory.yml` | cron cap 5 |
 | `secrets-guard.yml` | PR leak scan |
-| `release-lab.yml` | dispatch GitHub prerelease (tag only; Discourse still Grok) |
+| `release-lab.yml` | dispatch GitHub prerelease (tag only; former forum path historical) |
 | `mesh-health.yml` | reusable desk-tick |
 | `wrangler-action-hold.yml` | `--version` only |
 | `gha-fail-watch.yml` | failed Actions log + #52 notify; Grok fixes |
@@ -99,7 +101,7 @@ python3 ops/bin/desk-execute.py --live --scripts stratamesh-token,stratamesh-gos
 
 Q-gate: live GraphQL remaining known, `hour_spent < 1.25× hourly_cap`, remaining ≥ 500. Fail closed. Allow-list from `worker-allow.json` only.
 
-If Discourse has no API key (Free plan), execute HOLDs the post and prints the draft — Grok session client still owns t/20.
+Former forum drafts remain historical records only; do not post them or request new forum authentication.
 
 ## Secrets
 
@@ -107,7 +109,7 @@ If Discourse has no API key (Free plan), execute HOLDs the post and prints the d
 |---|---|---|
 | `GOD_API` / `CLOUDFLARE_EMAIL` | Actions **and** Grok `/tmp` | tick/prepare GraphQL+GET content; Grok PUT |
 | `GH_PAT` | Grok `/tmp/gh_pat` only | Git Data execute |
-| `DISCOURSE_API_KEY` | Grok `/tmp/discourse_api` only | t/20 execute; not required |
+| Historical forum credential | Previous private configuration | Not a current public publishing mandate |
 
 Do not put SuperGrok, DeoMail, Dropbox, or Reddit in Actions.
 

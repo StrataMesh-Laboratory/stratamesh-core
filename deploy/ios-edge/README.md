@@ -11,4 +11,4 @@ An Edge has a primary job (this iPhone, this iPad). Residual capacity only: C_me
 PWA: https://node.spencer-morais.pt/edge/api/app/
 Native: deploy/ios-edge/StrataMeshEdge/ (Xcode 15+)
 
-Ask Discourse for an EDGE-NODE- / EDGE-GROK- id. When CF Workers are in daily stasis, HTML stays on Pages; Edge heartbeats back off.
+Node identifiers and installer bootstrap require an authorised, currently verified registration procedure; the former discussion forum is historical only, not a registration route. Use [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) for public technical questions without submitting private registration details. Earlier laboratory design used HTML fallback and paced Edge heartbeats; no current protected registration or heartbeat operation is asserted. [Public portal](https://node.spencer-morais.pt/) · [Canonical glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md) · [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) · [GitHub Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions).

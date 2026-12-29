@@ -13,7 +13,7 @@ This amends [FOG-DESK-COLLEGIUM.md](./FOG-DESK-COLLEGIUM.md). If a task fits two
 | **STRATAGROK** (`grok@`) | Eisenhower rank, meters, Git Data API lead, **escalation surface** (not routine prompter), multi-surface facts | Local Mac GUI click-storms, Fog TUI `g`, routine next-step prompts | André (`g`/2FA); agents self-queue |
 | **Hermes** | Collegium bus, desk coordination, wizard FAQ, messaging orchestration, propose/constrain cadence | Large code patches, CF Worker deploy, origin-take | OpenCode (code); OpenClaw (local loops); STRATAGROK (git lead) |
 | **OpenCode** | Code/tests/refactors in-repo, failing-test fix, patch review drafts | Channel fan-out, metabol decide(), Mac `g` | STRATAGROK/Fog Assistant to land git+live; Hermes for bus |
-| **OpenClaw** | Local automation loops, ws tooling, machine-side claw tasks on Fog Mac | Protocol design, Assistant prompts, public Discourse | Hermes (coord); OpenCode (if code change needed) |
+| **OpenClaw** | Local automation loops, ws tooling, machine-side claw tasks on Fog Mac | Protocol design, Assistant prompts, unsolicited public posting | Hermes (coord); OpenCode (if code change needed) |
 | **CMN FOG ASSISTANT** | Fog/core **git+live**: hops, Pages HTML, auth/mw (one Act; self-queue when idle) | EDGE thread, Bot multitask | Self-queue from projected/bus; Bot feeds only if empty AND no self-queue |
 | **SMN EDGE ASSISTANT** | EDGE **GET consume-only** (one Act; self-queue GETs) | Fog/core write / origin-take | Self-queue; Bot feeds only if empty AND no self-queue |
 | **André** | Human gates: Fog TUI `g`/`s`/`b`, 2FA, captcha, Renovate majors on invariants, Oracle password | Routine desk loops | Desk after gate |

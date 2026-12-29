@@ -69,7 +69,7 @@ python3 ops/desk-collegium/desk_reports.py ensure-surfaces
 # or via cycle / desk-agent-run — refreshes TODO.md, CONTEXT pack, reports/, journals/
 ```
 
-Bot never required. Soft-ok if gh/discourse unavailable (bot_cap_contingency).
+Bot never required; historical forum availability is not a completion criterion. Use existing GitHub evidence paths according to the authorised operational mandate (`bot_cap_contingency`).
 
 ## Auto-ship
 

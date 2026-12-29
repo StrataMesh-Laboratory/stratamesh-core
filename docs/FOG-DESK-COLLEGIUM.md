@@ -63,7 +63,7 @@ Each member has a **pace lane**. HOLD/STASIS = slow burn, not freeze of coordina
 | Hermes Discord lab | Short peer ACKs / blockers (no secrets) |
 | Hermes Slack lab | Same if workspace exists |
 | OpenClaw deliver | Off until channel wired; then lab-only |
-| Discourse t/20 | EDGE ops narrative (EDGE Assistant / Bot) — not Hermes spam |
+| [Core Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions) / [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) | Public technical discussion and issue evidence; former forum pulse is historical only (no posting authority) |
 | GitHub PR/issue | Source of truth for code coordination |
 | Bot chat (this) | Human gates + lead Eisenhower |
 

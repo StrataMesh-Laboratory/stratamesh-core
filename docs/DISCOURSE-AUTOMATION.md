@@ -1,38 +1,7 @@
-# Discourse automation (Free plan session path)
+# Former forum automation — historical procedure
 
-**Forum:** https://stratamesh.discourse.group  
-**Bot user:** `stratamesh-grok` (`grok@calhegasmorais.pt`) — admin via session  
-**No Admin API keys** (Pro-gated). Uses Discourse ID password + CSRF cookie jar.
+**Archived for historical reference; not current public authority or an active registration/contact route.** Earlier forum automation and its t/20 publication workflow are archived. No current posting or login is authorised by this record.
 
-## Local tooling
+Current public channels: [Public portal](https://node.spencer-morais.pt/) · [Canonical glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md) · [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) · [GitHub Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions). Institutional contact: Casa Spencer-Morais [+351 308 800 218](tel:+351308800218). Do not use the former forum or former operator mail routes for new public registration, support or announcements, and do not post private information on GitHub.
 
-```
-artifacts/discourse-bot/
-  bin/discourse_client.py
-  templates/ops-pulse.md
-  state/
-```
-
-```bash
-python3 bin/discourse_client.py login
-python3 bin/discourse_client.py announce "Title" templates/ops-pulse.md 5
-python3 bin/discourse_client.py reply 20 "markdown body or path"
-```
-
-Category ids (public): Announcements=5, General=4, Meta=11, …
-
-## Flow
-
-1. CSRF + password login on `id.discourse.com`
-2. Hit `/auth/discourse_id` for forum SSO cookies
-3. Forum CSRF → `POST /posts.json` (create/reply) or `PUT /posts/{id}.json`
-
-See also [OPS-EMAIL-AGENT-SOP.md](./OPS-EMAIL-AGENT-SOP.md) for magic-link recovery if password session fails.
-
-## Proven
-
-- Topic: https://stratamesh.discourse.group/t/edge-grok-ops-pulse-mesh-api-edge-discovery-lab/20
-
-## Bot routine note (v0.6.0-lab)
-
-When updating `discourse-lab-ops-pulse` / t/20 automation prompts, set current version to **v0.6.0-lab**. Do not embed secrets. Announce body: `docs/DISCOURSE-v0.6.0-lab.md`. Free plan = browser/session (no Admin API key).
+The original procedure remains intact at the [pinned historical Git revision](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/a9cde07b0c3abb47b84c8e2538bbaf916408da75/docs/DISCOURSE-AUTOMATION.md). The historical identity, registration, mail-routing and automation details are preserved there as evidence; this documentation does not alter accounts, secrets, routing, schedules, runtime or permissions. Any current private operation requires separately verified authority and current configuration.

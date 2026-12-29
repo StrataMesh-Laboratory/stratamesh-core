@@ -1,6 +1,8 @@
 # OPS — 24h Development Cron (Orchestrator × AIOps × Grok)
 
-**Scope:** Spencer-Morais Node (`FOG-NODE-PT-CM-001`) + StrataMesh Laboratory (org, core, forum, site).<br>
+**Historical operational plan:** public forum and former mail instructions are superseded. No authority for any live operation is implied; current runtime and mandate require verification. [Public portal](https://node.spencer-morais.pt/) · [Canonical glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md) · [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) · [GitHub Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions).
+
+**Scope:** Spencer-Morais Node (`FOG-NODE-PT-CM-001`) + StrataMesh Laboratory (org, core, canonical site).<br>
 **Cadence:** Daily (Europe/Lisbon).  
 **Actors:** Grok (this automation) · Orchestrator · AIOps Dev Team · `@stratamesh-grok` (mail/session fallback).
 
@@ -28,8 +30,8 @@ Provide these **in the automation prompt / session secrets**, never in public gi
 | **CF API token** (`cfat_…`) + account id | Workers, D1, R2, DNS, Email Routing, purge |
 | **R2** access key + S3 endpoint | Object storage / static assets |
 | **GitHub PAT** | Org `StrataMesh-Laboratory` + legacy paths as needed |
-| **DeoMail Grok API** | Inbox for `geral@eni…` / forwarded `grok@` |
-| **Discourse** | Password/session via [OPS-EMAIL-AGENT-SOP](./OPS-EMAIL-AGENT-SOP.md) |
+| Private mailbox / session | Authorised account configuration only; former operator mail routes are historical, not public contacts |
+| Former forum | Historical archive; no current login/posting authority |
 
 Cloudflare agent MCP/skills (from https://developers.cloudflare.com/agent-setup/prompt.md) apply to Cursor/Claude/Codex agents. **This cron uses the HTTP API + token** already issued for the account.
 
@@ -41,9 +43,9 @@ Cloudflare agent MCP/skills (from https://developers.cloudflare.com/agent-setup/
 1. `GET https://node.spencer-morais.pt/status/` — pulse, phase, lab flag.<br>
 2. `GET https://node.spencer-morais.pt/aiops/` — latest cycle, agent reports (devops, security, analysis, mesh, …).<br>
 3. Orchestrator health (public chat/status endpoints).  
-4. Sample critical routes: apex, `/dashboard`, fund, ENI, API health.  
+4. Sample critical routes: canonical portal, `/dashboard`, fund and verified public API health.  
 5. GitHub: open issues/PRs on `StrataMesh-Laboratory/stratamesh-core` (+ node/fund repos if time).  
-6. DeoMail: unread ops mail (Discourse admin, CF verify, security).
+6. Authorised private operational mailbox checks only where the current account and scope have been verified.
 
 ### Phase B — Delegate (Orchestrator + AIOps)
 1. Treat AIOps roster as the **dev team state** (mandate: continuous development of the Fog node — not health theatre).  
@@ -62,13 +64,13 @@ Pick **1–3** concrete actions max per day:
 |----------|----------|
 | P0 | Fix broken public 5xx / auth outage / quota-critical |
 | P1 | Close AIOps *warn/critical*; patch docs drift; D1/content fix |
-| P2 | Small worker/docs PR; Discourse hygiene; Fund/status consistency |
+| P2 | Small worker/docs PR; documentation and public-status consistency |
 | P3 | Expansion experiments (Matrix etc.) only if P0–P1 clear |
 
 Allowed actions under Free/lab:
 - Update D1 `site_content_chunks` / status copy  
 - Git commits/PRs to org repos  
-- Discourse session ops (pins, categories within Free caps)  
+- Public issue/PR work according to the existing GitHub mandate; no former forum publication
 - Worker secret/route hygiene **without** deleting production without explicit need  
 - DeoMail-driven session recovery via `grok@`
 
@@ -76,8 +78,8 @@ Allowed actions under Free/lab:
 
 ### Phase D — Report
 1. Short cycle note: what was sensed, delegated, done, blocked.  
-2. Optional: Discourse **Announcements** or **Meta** only for material changes.  
-3. Briefing path: existing ENI briefing automation remains separate; this cron is **dev execution**.
+2. For material public technical changes, link verified evidence via existing authorised GitHub issue/PR workflow; no former forum publication.  
+3. Any earlier private briefing automation remains separate and unchanged; this plan is **dev execution**.
 
 ---
 
@@ -88,12 +90,12 @@ AIOps (cycle reports)
     ↓ findings
 Grok 24h cron  ←→  Orchestrator (task ranking / SCA floor when available)
     ↓ patches
-GitHub + CF + Discourse + status surfaces
+GitHub + CF + canonical status surfaces
     ↓
 Next AIOps cycle validates
 ```
 
-`@stratamesh-grok` + `grok@calhegasmorais.pt` = automation identity for forum and mail-bound platforms.
+Historical agent account registrations are not current public contacts; any private operations require separately verified account authority.
 
 ---
 
@@ -113,7 +115,7 @@ The prompt must include live CF/GitHub/DeoMail credentials for that run (session
 | **StrataMesh 24h Dev Cycle** | Execute ranked dev/ops work with AIOps + Orchestrator | **09:00** Europe/Lisbon |
 | **CMN Fog Hourly Git+Live (#52)** | Intensive git+live REST ship | **hourly** |
 | **Watchdog P0 Mesh Escalate** | Cheap `/health`; HOLD unless P0 | **04:00** |
-| **Discourse lab ops pulse** | t/20 only | **18:00** |
+| Former forum ops pulse | Historical only; no posting authority | prior schedule 18:00 |
 
 Canonical prompts (no secrets): [`ops/GROK-AUTOMATIONS.md`](../ops/GROK-AUTOMATIONS.md). Vault: `/persistent/PRIVATE.gitignore/` (gitignored).
 

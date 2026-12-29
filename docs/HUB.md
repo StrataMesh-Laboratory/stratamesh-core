@@ -1,7 +1,7 @@
 # Hugging Face Hub — catalog of means
 
 **Lab only.** The Hub is a catalog of **objects / means**, not a subject and not an ACB.
-GitHub remains source of truth for code. Discourse remains discussion.
+GitHub remains source of truth for code. Public design discussion belongs in [Core Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions); technical issues in [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues). The former forum is historical only. [Public portal](https://node.spencer-morais.pt/) · [Canonical glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md) · [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) · [GitHub Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions).
 Static Hub commits and whoami / bucket **catalog** are live under metabolic stasis.
 **HF Inference Providers are HOLD** until the prepaid Free grant refills (`canPay=false`, period end 1st UTC, currently 2026-09-01T00:00:00Z).
 

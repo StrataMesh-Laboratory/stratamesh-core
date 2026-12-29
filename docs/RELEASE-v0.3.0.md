@@ -35,4 +35,4 @@ cd stratamesh-core
 python3 deploy/mac-fog/fog-bootstrap.py
 ```
 
-Request a node id on [Discourse](https://stratamesh.discourse.group) first if you are not already in the registry.
+Historical v0.3.0 registration instruction referred to the former discussion forum. It is now archive-only; obtain node identifiers through a verified authorised registration procedure. Use [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) for public technical questions without sharing private registration data. The original release wording is preserved in [historical Git history](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/a9cde07b0c3abb47b84c8e2538bbaf916408da75/docs/RELEASE-v0.3.0.md).

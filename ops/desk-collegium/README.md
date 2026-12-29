@@ -63,7 +63,7 @@ python3 ops/desk-collegium/desk_metrics.py show
 ```
 
 Cycle samples append to `$FOG_HOME/data/desk-metrics.jsonl` and alias `$FOG_HOME/data/last-cycle.jsonl`.
-Successful Act also refreshes committed `status/desk-lab-progress.json` (fund + Discourse metrics line).
+Earlier lab design refreshed committed `status/desk-lab-progress.json`; the former forum metrics line is historical only, not a current posting route.
 Target score ≥ 70. Empty FOG soft-exits 0 (first boot).
 
 ## Issues / challenges → GitHub
@@ -74,7 +74,7 @@ python3 ops/desk-collegium/desk_issues.py sync
 python3 ops/desk-collegium/desk_issues.py list
 ```
 
-Loop: Act → metrics JSON → GH issue URL → Discourse t/20 draft (HOLD soft-skip) → fund.calhegasmorais.pt `/api/v1/lab-progress`.
+Documented current public evidence path: Act → metrics JSON → GitHub issue/PR URL; [public contribution evidence](https://node.spencer-morais.pt/fund/) is the canonical reader-facing page. Earlier forum drafts and lab-progress API operations are historical/pending verification; no current protected publication or posting is authorised here.
 
 ## Actions + agent run
 

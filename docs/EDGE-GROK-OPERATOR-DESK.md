@@ -34,11 +34,11 @@ Runner: STRATAGROK desk. **No Worker crons**. Not internalized until Orchestrato
 |---|---|
 | Night Diagnostic FOG | `0 23 * * *` |
 | StrataMesh 24h Dev Cycle | `0 9 * * *` |
-| Discourse lab ops pulse | `0 18 * * *` writes **only** https://stratamesh.discourse.group/t/20 |
+| Former forum ops pulse | Historical `0 18 * * *` schedule, archive only; no current forum write authorised |
 | Watchdog P0 Mesh Escalate | `0 0-8 * * *` |
 | x.ai grok@ reset retry | `19 21 * * *` |
 
-Public ops pulse: https://stratamesh.discourse.group/t/20 (stratamesh-grok). Do not invent extra forum threads.
+Current public technical discussion: [Core Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions) and [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues); public status: <https://node.spencer-morais.pt/status/>. The previous forum pulse is an archive, not a live publishing or registration mandate. Existing automation schedules are not changed by this documentation.
 
 ## Nested SSL
 
