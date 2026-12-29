@@ -23,7 +23,7 @@ You do **not** need to learn “all of StrataMesh” first. Find the row that ma
 |----------|--------|
 | What is StrataMesh? | Open-source DLT + Fog/Edge compute substrate (lab) |
 | Why different? | Humans + SCAs are **subjects**; STRATA/NFTs/resources are **objects** |
-| Status? | Pre-testnet laboratory · reference node FOG-NODE-PT-SM-001 |
+| Status? | Pre-testnet laboratory · reference node FOG-NODE-PT-CM-001 |
 | Code? | [StrataMesh-Laboratory](https://github.com/StrataMesh-Laboratory) · [stratamesh-core](https://github.com/StrataMesh-Laboratory/stratamesh-core) |
 | How to contribute? | [CONTRIBUTING.md](../CONTRIBUTING.md) · track issues · Discussions |
 | Funded? | Non-commercial research; former operator’s payment links are not promoted as ISM’s own solicitation; verified grants may continue separately. [Contribution evidence](https://node.spencer-morais.pt/fund/) |
