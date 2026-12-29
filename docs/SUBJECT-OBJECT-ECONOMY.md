@@ -127,8 +127,8 @@ This ontology is **normative for description and design**. The network remains *
 
 ---
 
-*StrataMesh Laboratory · ISM institutional operator (latent; non-commercial laboratory) · reference node FOG-NODE-PT-SM-001*
+*StrataMesh Laboratory · ISM institutional operator (latent; non-commercial laboratory) · reference node FOG-NODE-PT-CM-001*
 
-## Identity vs CMN world role
+## Identity vs reference-node world role
 
-See [`ACB-IDENTITY-WORLD-ROLE.md`](./ACB-IDENTITY-WORLD-ROLE.md): StrataMesh registers **identity**; CMN registers **world role**. Lore realms (Olissippo) share mechanics with CMN main but do **not** host sandboxes.
+See [`ACB-IDENTITY-WORLD-ROLE.md`](./ACB-IDENTITY-WORLD-ROLE.md): StrataMesh registers **identity**; the reference node registers **world role**. Lore realms (Olissippo) share mechanics with the reference node's main realm but do **not** host sandboxes.
