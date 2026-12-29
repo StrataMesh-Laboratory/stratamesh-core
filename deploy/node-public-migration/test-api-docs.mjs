@@ -1,5 +1,6 @@
 import {projectDoc,projectOpenApi,rewriteDocText,canonicalDocLink} from './api-docs.mjs';
 import {serviceRoutes} from './links.mjs';
+import {meshPublicReadPaths} from './mesh-read.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 const samples='docs-source';
@@ -11,7 +12,7 @@ for(const base of ['/api-edge','/api-fog']){
   const r=projectDoc(base,p,src,p.endsWith('.json')?'application/json':'text/plain');assert(r);assert(!old.test(r),base+p);
   if(p!=='/SPEC.txt'){
    const a=JSON.parse(src),b=JSON.parse(r);assert.equal(b.servers[0].url,'https://node.spencer-morais.pt'+base);
-   for(const [path,ops] of Object.entries(b.paths)){assert.deepEqual(Object.keys(ops),['get']);assert(path==='/'||Object.hasOwn(serviceRoutes,base+path));}
+   for(const [path,ops] of Object.entries(b.paths)){assert.deepEqual(Object.keys(ops),['get']);assert(path==='/'||meshPublicReadPaths.has(base+path)||Object.hasOwn(serviceRoutes,base+path));}
    const total=Object.values(b.paths).flatMap(Object.keys).length+Object.values(b['x-upstream-operations-pending-migration']).flatMap(Object.keys).length;
    assert.equal(total,Object.values(a.paths).flatMap(Object.keys).length);
    assert.equal(b.info.contact.email,a.info.contact.email);

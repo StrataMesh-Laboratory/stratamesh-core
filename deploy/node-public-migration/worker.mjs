@@ -1,6 +1,7 @@
 import { rewrites, serviceRoutes } from './links.mjs';
 import { casaStyle } from './casa-style.mjs';
 import { nodePublicAssets } from './public-assets.mjs';
+import { nodeMeshRead } from './mesh-read.mjs';
 import { docTarget, projectDoc, canonicalDocLink, rewriteDocText, documentationBanner } from './api-docs.mjs';
 const ROOT='https://node.spencer-morais.pt';
 const OLD_REGISTRY='https://github.com/StrataMesh-Laboratory/calhegas-morais-node';
@@ -55,6 +56,7 @@ function htmlRewriter(path){
 export default {async fetch(req,env){
  const u=new URL(req.url);
  const asset=await nodePublicAssets(req,env);if(asset)return asset;
+ const mesh=await nodeMeshRead(req,env);if(mesh)return mesh;
  const doc=docTarget(u.pathname);
  const target=(u.hostname==='node.spencer-morais.pt'&&u.protocol==='https:'&&['GET','HEAD'].includes(req.method)&&!req.headers.has('Range'))?serviceRoutes[u.pathname]:undefined;
  if(target&&env[target[0]]){

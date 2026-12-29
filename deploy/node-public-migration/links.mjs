@@ -31,6 +31,6 @@ export const serviceRoutes=Object.freeze({
  '/api/v1/dao/proposals':['SPA_PUBLIC','/api/v1/dao/proposals'], '/api/v1/dao/dao/list':['SPA_PUBLIC','/api/v1/dao/list'], '/api/v1/dao/list':['SPA_PUBLIC','/api/v1/dao/list'], '/dao/proposals':['SPA_PUBLIC','/api/v1/dao/proposals'], '/dao/health':['SPA_PUBLIC','/api/v1/dao/health'],
  '/api/v1/acb/health':['SPA_PUBLIC','/api/v1/acb/health'], '/api/v1/acb/acb/team':['SPA_PUBLIC','/api/v1/acb/team'], '/api/v1/acb/acb/status':['SPA_PUBLIC','/api/v1/acb/status'], '/api/v1/acb/list':['SPA_PUBLIC','/api/v1/acb/list'], '/acb/health':['SPA_PUBLIC','/api/v1/acb/health'],
  ...Object.fromEntries(['/health','/camadas','/eventos','/syscalls','/contratos','/caminho'].flatMap(p=>[['/holons'+p,['HOLONS',p]],['/api/v1/holons'+p,['HOLONS',p]]])),
- ...Object.fromEntries(['/health','/v1/meta','/v1/catalog','/v1/register-schema','/v1/install','/v1/integrations','/v1/va/instructions.txt','/openapi.txt','/openapi.json','/README','/llms.txt','/instructions.txt','/v1/mesh'].map(p=>['/api-edge'+p,['EDGE_API',p]])),
+ ...Object.fromEntries(['/health','/v1/meta','/v1/catalog','/v1/register-schema','/v1/install','/v1/integrations','/v1/va/instructions.txt','/openapi.txt','/openapi.json','/README','/llms.txt','/instructions.txt'].map(p=>['/api-edge'+p,['EDGE_API',p]])),
  ...Object.fromEntries(['/','/health','/SPEC.txt','/v1/install','/v1/install-guide','/v1/manifest','/instructions.txt','/v1/meta','/openapi.json','/openapi.txt','/README','/llms.txt'].map(p=>['/api-fog'+p,['FOG_API',p]]))
 });

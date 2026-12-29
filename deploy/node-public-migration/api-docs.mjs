@@ -1,4 +1,5 @@
 import { serviceRoutes } from './links.mjs';
+import { meshPublicReadPaths } from './mesh-read.mjs';
 const ROOT='https://node.spencer-morais.pt';
 const LEGACY=Object.freeze({
  'api-edge.calhegasmorais.pt':'/api-edge','api.edge.calhegasmorais.pt':'/api-edge',
@@ -7,10 +8,10 @@ const LEGACY=Object.freeze({
  'calhegasmorais.pt':''
 });
 const BASES=new Set(['/api-edge/','/api-fog/','/edge/','/fog/','/gossip/','/','/favicon.ico','/favicon-32.png','/apple-touch-icon.png']);
-const PENDING=new Set(['/api-edge/v1/mesh','/api-fog/v1/mesh','/api-fog/v1/origin']);
+const PENDING=new Set();
 const METHODS=['get','head','post','put','patch','delete','options','trace'];
 const DOCS=new Set(['/openapi.json','/openapi.txt','/SPEC.txt','/instructions.txt','/llms.txt','/README','/v1/install','/v1/install-guide','/v1/manifest','/v1/catalog','/v1/register-schema','/v1/va/instructions.txt','/','/health','/v1/meta']);
-function canonicalRead(path){return !PENDING.has(path)&&(BASES.has(path)||Object.hasOwn(serviceRoutes,path));}
+function canonicalRead(path){return !PENDING.has(path)&&(BASES.has(path)||meshPublicReadPaths.has(path)||Object.hasOwn(serviceRoutes,path));}
 function statusFor(path){return canonicalRead(path)?'public GET/HEAD route':'pending migration; not callable';}
 function pathFor(host,path){const prefix=LEGACY[host];return prefix+(path==='/'?'/':path);}
 const pending=(path,method='')=>'[migration pending: '+(method?method+' ':'')+path+']';
@@ -37,7 +38,7 @@ export function rewriteDocText(input){
 }
 function mapStrings(x){if(typeof x==='string')return rewriteDocText(x);if(Array.isArray(x))return x.map(mapStrings);if(x&&typeof x==='object'){const y={};for(const [k,v] of Object.entries(x))y[k]=mapStrings(v);return y}return x}
 function banner(base){
- return 'CANONICAL MIGRATION — READ-ONLY PUBLIC SURFACE\n'+ROOT+base+'\nOnly the public GET/HEAD routes listed in the canonical OpenAPI document are available here. Registration, bootstrap, personal VA, desk, other writes and upstream-dependent probes remain pending; examples below describe the upstream contract, not executable instructions at this host. Do not send credentials or attempt pending operations. Original identities and definitions are retained.\n\n';
+ return 'CANONICAL MIGRATION — READ-ONLY PUBLIC SURFACE\n'+ROOT+base+'\nOnly the public GET/HEAD routes listed in the canonical OpenAPI document are available here. Registration, bootstrap, personal VA, desk, other writes remain pending; mesh health reflects observed upstream availability; examples below describe the upstream contract, not executable instructions at this host. Do not send credentials or attempt pending operations. Original identities and definitions are retained.\n\n';
 }
 export function projectOpenApi(base,j){
  if(!j||typeof j!=='object'||!/^3\./.test(j.openapi||'')||!j.paths||typeof j.paths!=='object')return null;
@@ -61,7 +62,7 @@ function replacePendingFields(base,path,j){
  if(base==='/api-edge'){
   if(path==='/'&&x.service==='stratamesh-edge-api'){
    if(x.register){x.register.url=null;x.register.migration_status='pending';x.register.path='/v1/integrations'}
-   if(x.links){x.links.integrations=ROOT+'/api-edge/v1/integrations';x.links.va_me=null;x.links.desk_mail=null;x.links.mesh=null}
+   if(x.links){x.links.integrations=ROOT+'/api-edge/v1/integrations';x.links.va_me=null;x.links.desk_mail=null;x.links.mesh=ROOT+'/api-edge/v1/mesh'}
   }
   if(path==='/v1/register-schema'&&x.method==='POST'){x.url=null;x.path='/v1/integrations';x.migration_status='pending'}
   if(path==='/v1/install-guide'||path==='/v1/install'){if(typeof x.curl==='string')x.curl='Migration pending: POST /v1/integrations (upstream example only). '+x.curl}
@@ -72,7 +73,7 @@ function replacePendingFields(base,path,j){
    if(Object.hasOwn(endpoints,'aliases'))endpoints.aliases=[];
    endpoints.migration_status='pending';endpoints.operation_paths=['/v1/bootstrap/challenge','/v1/bootstrap/verify','/v1/bootstrap/session'];
   }
-  if(path==='/'&&x.links){x.links.mesh=null;x.links.origin=null}
+  if(path==='/'&&x.links){x.links.mesh=ROOT+'/api-fog/v1/mesh';x.links.origin=ROOT+'/api-fog/v1/origin'}
  }
  x.canonical_migration={status:'partial',public_read:ROOT+base+'/',pending_operations_not_callable:true};
  return x;
