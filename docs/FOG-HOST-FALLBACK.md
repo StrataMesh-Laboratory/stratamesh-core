@@ -1,7 +1,7 @@
 # Fog host fallback ladder (Oracle optional / non-blocking)
 
 **Lab cut:** v0.6.0-lab · **n=2** Adversarial P1 · `oracle_live=false` until a **real remote Fog host** exists.
-**Operator:** André Manuel Calhegas Morais · FOG-NODE-PT-CM-001
+**Institutional operator:** ISM (institutional operator, latent; non-commercial project) · FOG-NODE-PT-CM-001
 **Purpose:** Keep desk Acts moving when Oracle Free Tier tenancy **grok90** is stuck (login/reset/Support). Oracle is **never** a hard gate for Mac Fog, MariaDB offload, EDGE pair work, or M-II planning.
 
 See also: [FOG-MARIADB-ADAPTER.md](./FOG-MARIADB-ADAPTER.md), [HYBRID-ORACLE-CF-TUNNEL.md](./HYBRID-ORACLE-CF-TUNNEL.md) (OPTIONAL), [P0-INV-TX-MULTIHOST.md](./P0-INV-TX-MULTIHOST.md), [EDGE-GROK-LOCAL.md](./EDGE-GROK-LOCAL.md).

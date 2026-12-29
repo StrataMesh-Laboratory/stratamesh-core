@@ -30,7 +30,7 @@ Standing is by **function and agreement**, not substrate (see `EPISTEMIC-ONTOLOG
 
 1. Orchestrator (`src/orchestrator/`) — bilateral bus, QIGA, symbolic constraints (lab Python).  
 2. AIOps Worker — edge-side **continuous ops loop** against live Workers/status.  
-3. Human operator (André Manuel Calhegas Morais) — escalations, host migration, irreversible policy.
+3. Authorised human institutional authority (ISM, latent mode) — escalations, host migration, irreversible policy.
 
 ## Not done by health shims
 

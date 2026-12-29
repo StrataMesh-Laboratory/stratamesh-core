@@ -1,4 +1,4 @@
-# Calhegas Morais Edge Nodes (synthetic IoT on Cloudflare)
+# Spencer-Morais Edge Nodes (synthetic IoT on Cloudflare)
 
 ## What is real
 Each Edge Node is a **separate Cloudflare Worker** (separate isolate / process space).
@@ -12,7 +12,7 @@ Capacity contributions are **real writes** to `stratamesh-poc` mesh pool (`/pool
 | EDGE-NODE-PT-CM-001 | stratamesh-edge-cmn-01 | env_gateway | environmental gateway |
 | EDGE-NODE-PT-CM-002 | stratamesh-edge-cmn-02 | storage_cache | storage/cache edge |
 
-Parent fog: **FOG-NODE-PT-CM-001** (Calhegas Morais)
+Parent fog: **FOG-NODE-PT-CM-001** (Spencer-Morais Node; registered ID unchanged)
 
 ## Endpoints (per edge)
 - `GET /health` — identity

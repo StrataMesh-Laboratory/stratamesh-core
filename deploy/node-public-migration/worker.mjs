@@ -3,6 +3,7 @@ import { casaStyle } from './casa-style.mjs';
 import { nodePublicAssets } from './public-assets.mjs';
 import { nodeMeshRead } from './mesh-read.mjs';
 import { docTarget, projectDoc, canonicalDocLink, rewriteDocText, documentationBanner } from './api-docs.mjs';
+import { projectPublicOperator, noncommercialPublicNotice, fundPublicRewriter } from './operator-public.mjs';
 const ROOT='https://node.spencer-morais.pt';
 const OLD_REGISTRY='https://github.com/StrataMesh-Laboratory/calhegas-morais-node';
 const NEW_REGISTRY='https://github.com/StrataMesh-Laboratory/spencer-morais-node';
@@ -23,6 +24,7 @@ export function publicJson(path,j){
   put(j.links,'site','https://calhegasmorais.pt/',ROOT+'/');
   put(j.links,'portal','https://calhegasmorais.pt/dashboard',ROOT+'/dashboard/');
   put(j.links,'node_registry',OLD_REGISTRY,NEW_REGISTRY);
+  if(projectPublicOperator(j))changed=true;
  }else if(path==='/aiops/'&&typeof j.service==='string'&&j.service.toLowerCase().includes('aiops')){
   put(j,'mandate','Continuous development and operations of the Calhegas Morais Fog Node — not health-check theatre','Continuous development and operations of the Spencer-Morais Node — not health-check theatre');
  }else if(path==='/academy/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('academy')){put(j,'host','https://academy.calhegasmorais.pt',ROOT+'/academy')}
@@ -55,10 +57,12 @@ function htmlRewriter(path){
 }
 export default {async fetch(req,env){
  const u=new URL(req.url);
+ const notice=noncommercialPublicNotice(req);if(notice)return notice;
  const asset=await nodePublicAssets(req,env);if(asset)return asset;
  const mesh=await nodeMeshRead(req,env);if(mesh)return mesh;
  const doc=docTarget(u.pathname);
- const target=(u.hostname==='node.spencer-morais.pt'&&u.protocol==='https:'&&['GET','HEAD'].includes(req.method)&&!req.headers.has('Range'))?serviceRoutes[u.pathname]:undefined;
+ const fundAlias=Object.hasOwn({'/fund':'/','/fund/':'/','/fund/en/':'/en','/fund/challenges/':'/challenges','/fund/contributors/':'/contributors'},u.pathname)?['FUND',{'/fund':'/','/fund/':'/','/fund/en/':'/en','/fund/challenges/':'/challenges','/fund/contributors/':'/contributors'}[u.pathname]]:undefined;
+ const target=(u.hostname==='node.spencer-morais.pt'&&u.protocol==='https:'&&['GET','HEAD'].includes(req.method)&&!req.headers.has('Range'))?(serviceRoutes[u.pathname]??fundAlias):undefined;
  if(target&&env[target[0]]){
   const dest=new URL(u);dest.pathname=target[1];const h=new Headers();for(const k of ['Accept','Accept-Language','User-Agent'])if(req.headers.has(k))h.set(k,req.headers.get(k));
   const forwarded=new Request(dest,{method:req.method,headers:h});const r=await env[target[0]].fetch(forwarded);
@@ -81,6 +85,7 @@ export default {async fetch(req,env){
   }
   const family=target[0]==='FUND'?'/fund/':target[0]==='EDGE'?'/edge/':null;
   if(r.status===200&&/^text\/html(?:\s*;|$)/i.test(r.headers.get('Content-Type')||'')&&!r.headers.has('Set-Cookie')&&!SIGNED.some(k=>r.headers.has(k))){const hh=headersFor(r);if(req.method==='HEAD')return new Response(null,{status:r.status,headers:hh});let rw=family?htmlRewriter(family):new HTMLRewriter().on('head',{element(e){e.append('<style id="csm-node-casa-style">'+casaStyle+'</style>',{html:true})}});if(doc)rw=rw.on('a[href]',{element(e){const h=canonicalDocLink(doc[0],e.getAttribute('href'));if(h===null){e.tagName='span';e.removeAttribute('href');e.append(' (migration pending)',{html:false})}else e.setAttribute('href',h)}}).on('body',{element(e){e.prepend('<p class="migration-notice">'+documentationBanner(doc[0]).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>',{html:true})}}).on('link[href]',{element(e){const h=canonicalDocLink(doc[0],e.getAttribute('href'));if(h===null)e.remove();else e.setAttribute('href',h)}}).on('h1',docTextRewriter(doc[0])).on('pre',docTextRewriter(doc[0],true));
+  if(target[0]==='FUND')rw=fundPublicRewriter(rw,{english:u.pathname.includes('/en')||u.searchParams.get('lang')==='en'});
   if(target[0]==='ENI_PAY')rw=rw.on('a[href="https://eni.calhegasmorais.pt/"]',{element(e){e.setAttribute('href',ROOT+'/eni/')}}).on('a[href="https://calhegasmorais.pt/"]',{element(e){e.setAttribute('href',ROOT+'/');e.setInnerContent('Spencer-Morais Node',{html:false})}});const b=rw.transform(r);return new Response(b.body,{status:r.status,headers:hh})}
   return r;
  }
@@ -95,5 +100,5 @@ export default {async fetch(req,env){
  }
  if(!Object.hasOwn(rewrites,u.pathname)||!/^text\/html(?:\s*;|$)/i.test(ct))return upstream;
  const h=headersFor(upstream);if(req.method==='HEAD')return new Response(null,{status:upstream.status,headers:h});
- const body=htmlRewriter(u.pathname).transform(upstream);return new Response(body.body,{status:upstream.status,headers:h});
+ const rw=htmlRewriter(u.pathname);const body=(u.pathname==='/fund/'?fundPublicRewriter(rw,{english:u.searchParams.get('lang')==='en'}):rw).transform(upstream);return new Response(body.body,{status:upstream.status,headers:h});
 }};

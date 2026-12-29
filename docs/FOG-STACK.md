@@ -91,7 +91,7 @@ The repository identifies the node as:
 
 FOG-NODE-PT-CM-001
 
-in Lisbon, with AMCM ENI as operator and the StrataMesh Laboratory as the associated laboratory. 
+in Lisbon, with ISM as the institutional operator designation in latent mode and the StrataMesh Laboratory as the associated laboratory. 
 
 ⸻
 

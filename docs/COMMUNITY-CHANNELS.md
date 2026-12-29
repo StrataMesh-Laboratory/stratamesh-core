@@ -1,6 +1,8 @@
 # Community channels — Discourse · GitHub · Node · Hub
 
-**Operator:** AMCM ENI · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-SM-001<br>
+> Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+
+**Institutional operator:** ISM (institutional operator, latent; non-commercial project) · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-SM-001<br>
 **Tone:** open-source protocol lab, not crypto hype.  
 **Status:** Discourse **live** · GitHub org **live** · Hugging Face Hub **live (catalog)** · Reddit discontinued (ban) · Discord not primary
 
@@ -18,7 +20,7 @@
 | **Status** | Pulse / health JSON | https://node.spencer-morais.pt/status | **Live** |
 | **Impact Fund** | Contributor grants (GitHub evidence) | https://node.spencer-morais.pt/fund | Lab V0 |
 | **ENI** | Legal entity | https://node.spencer-morais.pt/eni/ | Live |
-| Contact | Professional | `geral@eni.calhegasmorais.pt` | Registered historical address; current delivery unverified |
+| Contact | Institutional voice telephone | Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218) | Public contact; no active email asserted |
 
 ### Division of labour
 | Surface | Owns |
@@ -38,7 +40,7 @@ Hub inference is a **separate prepaid meter** (HOLD). See [HUB.md](./HUB.md) and
 - **URL:** https://stratamesh.discourse.group  
 - **Auth:** Discourse ID (email / social)  
 - **Staff:** `@stratamesh` (owner) · `@stratamesh-grok` (ops / automation)  
-- **Contact setting:** `geral@eni.calhegasmorais.pt`
+- **Public contact:** Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218); underlying historical account registrations unchanged.
 
 ### Categories
 | Category | Purpose |
@@ -98,7 +100,7 @@ Full map: [HUB.md](./HUB.md).
 | https://node.spencer-morais.pt | SPA / portal |
 | https://node.spencer-morais.pt/status | Operational pulse |
 | https://node.spencer-morais.pt/fund | Impact Fund V0 |
-| https://node.spencer-morais.pt/eni/ | AMCM ENI |
+| ISM institutional operator | Latent, non-commercial; no legal person represented. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218) |
 
 ---
 

@@ -1,5 +1,7 @@
 # Testnet Contributor Outreach Map
 
+> Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+
 **Status:** living · lab → testnet funnel  
 **Not:** “hire blockchain developers”  
 **Yes:** open computational substrate — P2P, edge, distributed systems, agents, decentralized compute, IoT, OS, simulation
@@ -59,9 +61,9 @@ The ideal contributor often sits at an **intersection** (few people have all six
 
 | Mechanism | Where | Audience |
 |-----------|--------|----------|
-| **Impact challenges** (Issues + metrics) | [node.spencer-morais.pt/fund/challenges](https://node.spencer-morais.pt/fund/challenges) | Grantors + grantees |
-| **GitHub Sponsors** | [@amcmorais](https://github.com/sponsors/amcmorais) · org pending staff | Recurring / one-time |
-| **ENI /pagamentos** | [node.spencer-morais.pt/pagamentos](https://node.spencer-morais.pt/pagamentos) | EUR rail (AMCM ENI) |
+| **Research challenges** (Issues + metrics) | [node.spencer-morais.pt/fund/challenges](https://node.spencer-morais.pt/fund/challenges) | Evidence only; no institutional grant offer impliedors + grantees |
+| **Historical GitHub Sponsors registration** | Existing beneficiary registration | Existing personal beneficiary registration is not an ISM solicitation |
+| **Historical beneficiary payment rail** | No current representation as ISM’s own rail | No representation of ISM as beneficiary; existing obligations unchanged |
 | **Evidence on GitHub** | PRs, commits, reviews | Fund statistics layer |
 | **Recognition** | Labels `track:*`, good first issue | Discoverability |
 
@@ -93,4 +95,4 @@ See [CONTRIBUTOR-TRACKS.md](./CONTRIBUTOR-TRACKS.md).
 4. Review PRs against lab honesty (not mainnet claims).  
 5. Update this map when a community’s relevance shifts after evidence.
 
-*StrataMesh Laboratory · under AMCM ENI · FOG-NODE-PT-SM-001*
+*StrataMesh Laboratory · ISM institutional operator (latent; non-commercial laboratory) · FOG-NODE-PT-SM-001*

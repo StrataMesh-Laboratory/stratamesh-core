@@ -2,7 +2,7 @@
 
 **Status:** proposed R&D architecture — not an existing production device.  
 **No public date.** Post-MacBook hardware track for FOG-NODE-PT-CM-001.  
-**Lab:** StrataMesh Laboratory · Lisbon · operator AMCM ENI · software today v0.6.0-lab.  
+**Lab:** StrataMesh Laboratory · Lisbon · institutional operator ISM (latent; non-commercial laboratory) · software today v0.6.0-lab.  
 **Spine:** [FOG-STACK.md](FOG-STACK.md)  
 **Pages:** <https://node.spencer-morais.pt/fog-appliance><br>
 **Pair:** [FOG-INFRASTRUCTURE.md](FOG-INFRASTRUCTURE.md) · <https://node.spencer-morais.pt/fog-infrastructure>
@@ -20,7 +20,7 @@ Technical Prospectus
 Proposed evolution of FOG-NODE-PT-CM-001 from temporary MacBook infrastructure to a low-cost, modular, measurable and energy-aware Fog appliance
 
 Location: Lisbon, Portugal
-Operator: Calhegas Morais / AMCM ENI
+Institutional operator: ISM (institutional operator, latent; non-commercial project)
 Project: StrataMesh Laboratory
 Status: Proposed R&D architecture — not an existing production device
 

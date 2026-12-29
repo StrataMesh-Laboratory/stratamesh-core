@@ -3,7 +3,7 @@
 Optional local MariaDB offload for **FOG-NODE-PT-CM-001** (`n=1`).
 Not a mesh. `oracle_live=false`. Not workers.dev, D1, KV, R2, RDS, or a paid DB.
 
-Operator: André Manuel Calhegas Morais. Fog substrate — desk review before merge.
+Institutional operator: ISM (institutional operator, latent; non-commercial project). Fog substrate — desk review before merge.
 
 ## Exclusive-off
 

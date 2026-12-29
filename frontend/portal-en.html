@@ -4383,7 +4383,7 @@ async function forgotPassword(){
           t('Paridade de laboratório', 'Laboratory peg') +
           ': <b style="color:var(--fg)">1 L-STRATA = €0.10</b> · 1 oz Wiener Philharmoniker = €4 080 = 40 800 L-STRATA.<br>' +
           t('Vendedor', 'Seller') + ' <code>' + esc(book.seller || 'FOG-NODE-PT-CM-001') + '</code> · ' +
-          esc(book.seller_eni || 'AMCM ENI') + ' · ' +
+          esc(book.seller_eni || '—') + ' · ' +
           t('L-STRATA não transita para a rede publicada.', 'L-STRATA does not transit to the published network.');
       }
       function row(L) {
@@ -4883,8 +4883,8 @@ async function forgotPassword(){
       return g;
     }
     var palette = [0xf3e2c4, 0xc48a3a, 0x8a4a24, 0xd4a017, 0x6b2e1c, 0xe8c4a0];
-    var names = ['NÓ', 'ÁGORA', 'CLP', 'ACB', 'FOG', 'ENI', 'STRATA', 'MESH'];
-    if (!PT) names = ['NODE', 'AGORA', 'CLP', 'ACB', 'FOG', 'ENI', 'STRATA', 'MESH'];
+    var names = ['NÓ', 'ÁGORA', 'CLP', 'ACB', 'FOG', 'ISM', 'STRATA', 'MESH'];
+    if (!PT) names = ['NODE', 'AGORA', 'CLP', 'ACB', 'FOG', 'ISM', 'STRATA', 'MESH'];
     for (var s = 0; s < 8; s++) {
       shop(-8.4, -6.2 + s * 1.7, Math.PI / 2, 1.55, 2.1 + (s % 3) * 0.35, palette[s % palette.length], names[s]);
       shop(8.4, -6.2 + s * 1.7, -Math.PI / 2, 1.55, 2.2 + ((s + 1) % 3) * 0.3, palette[(s + 2) % palette.length], names[(s + 4) % names.length]);

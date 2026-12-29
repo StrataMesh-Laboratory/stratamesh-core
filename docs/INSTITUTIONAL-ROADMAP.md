@@ -1,5 +1,7 @@
 # StrataMesh institutional roadmap (corrected Stage 0)
 
+> Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+
 **Status of this document:** formal naming map · lab / pre-testnet · not legal advice.
 
 ## Critical present-tense corrections
@@ -8,39 +10,37 @@
 
 There is **not yet** a Portuguese legal association called StrataMesh Laboratory.
 
-What exists today is a **one-person research/development initiative** using the name *StrataMesh Laboratory* as a project/research identity.
+What exists today is a **non-commercial research/development project** using *StrataMesh Laboratory* as its project identity. ISM is the institutional operator designation in latent mode, not a claimed legal person or commercial operator.
 
 A Portuguese *Associação Privada Sem Fins Lucrativos* requires **at least two founders** to be constituted; legal existence comes through registration. Until then, the name may be used as research identity **without** claiming association status.
 
 ### Fog Node infrastructure (today)
 
-The present Fog Node is **infrastructure belonging to AMCM ENI** (André Manuel Calhegas Morais — Empresário em Nome Individual), already registered in the relevant sense but **not yet fiscally activated for commercial activity**.
+The present Fog Node is laboratory infrastructure operated under the latent institutional designation **ISM**. No named legal person, sole trader or active commercial enterprise is represented by that designation.
 
 Correct representation:
 
-> **StrataMesh Fog Node — infrastructure of AMCM ENI**
+> **Spencer-Morais Node — StrataMesh laboratory infrastructure · ISM (latent)**
 
-Not: an independent commercial enterprise currently operating for income.
-
-Registration/identification and commencement of taxable business activity are **separate** matters. When activity begins, the fiscal position must be regularized appropriately.
+No commercial activity or payment solicitation is presented as an activity of the ISM designation; existing verified funding obligations are not changed. Historic registrations, property, tax and beneficiary records cannot be reassigned by documentation. Any future legal structure or fiscal activity requires explicit institutional determination.
 
 ---
 
-## STAGE 0 — Present: individual research initiative
+## STAGE 0 — Present: non-commercial research project
 
 **Research / protocol side**
 
 | Name | Status |
 |------|--------|
-| StrataMesh Laboratory | one natural person / individual research initiative |
+| StrataMesh Laboratory | non-commercial project identity |
 | Not yet | Associação Privada Sem Fins Lucrativos (needs ≥2 founders) |
 
 **Infrastructure side**
 
 | Name | Role |
 |------|------|
-| AMCM ENI | owns/controls initial StrataMesh infrastructure, including the Fog Node |
-| FOG-NODE-PT-CM-001 | StrataMesh Fog Node — infrastructure of AMCM ENI |
+| ISM | Institutional operator designation in latent mode; no claimed legal personality or commercial status |
+| FOG-NODE-PT-CM-001 | Spencer-Morais Node — non-commercial laboratory infrastructure |
 | EDGE-GROK-CMN-001 | lab automation edge (external assistant `grok@calhegasmorais.pt`) — not the Fog Node |
 
 ---
@@ -68,7 +68,7 @@ STRATAMESH LABORATORY (research identity → later APsFL)
    STRATAMESH DLT
         ▲
         │ infrastructure
-     AMCM ENI
+     ISM (latent institutional operator)
         └── StrataMesh Fog Node
 ```
 
@@ -78,7 +78,7 @@ Do **not** manufacture a second legal entity solely for the Fog Node at this sta
 
 ## STAGE 3 — First independent Fog Node legal persons
 
-Example (future): *Calhegas Morais Fog Node, Lda.* and other autonomous Portuguese operators.
+Example (future): independent Fog operators, subject to explicit decisions and applicable law; no entity or company is presently claimed.
 
 Founder infrastructure → multi-operator experimental network.
 
@@ -130,8 +130,8 @@ National cooperatives → continental federations → **STRATAMESH GLOBAL NETWOR
 
 ## Four legal layers (mature)
 
-1. **Research identity** — today natural person → PT APsFL → BE AISBL  
-2. **Infrastructure** — today AMCM ENI → independent Fog Node LPs → national groupings  
+1. **Research identity** — today project identity → PT APsFL → BE AISBL  
+2. **Infrastructure** — today latent ISM institutional designation → independent Fog Node LPs → national groupings  
 3. **Network federation** — PT ACE → EU AEIE → continental → CH Verein  
 4. **DLT** — StrataMesh protocol/network (need not be a corporation)
 
@@ -141,9 +141,9 @@ National cooperatives → continental federations → **STRATAMESH GLOBAL NETWOR
 
 | Phase | Laboratory | Infrastructure/network | Milestone |
 |-------|------------|------------------------|-----------|
-| **Now** | 1 natural person | AMCM ENI | Pre-testnet |
-| 1 | Portuguese APsFL | AMCM ENI Fog Node | Formal PT Laboratory |
-| 2 | APsFL | AMCM + test nodes | Testnet |
+| **Now** | Non-commercial project | ISM (latent institutional operator) | Pre-testnet |
+| 1 (conditional) | Portuguese APsFL | Reference Fog Node; legal structure undecided | Formal PT Laboratory |
+| 2 (conditional) | APsFL | Reference Fog laboratory + independent test nodes | Testnet |
 | 3 | APsFL | Independent Fog LPs | Multi-operator testnet |
 | 4 | APsFL | STRATAMESH PORTUGAL ACE | PT federation |
 | 5 | APsFL | ACE + nodes | PT mainnet |
@@ -157,7 +157,7 @@ National cooperatives → continental federations → **STRATAMESH GLOBAL NETWOR
 
 | Surface | Identity |
 |---------|----------|
-| https://node.spencer-morais.pt | Fog Node site (AMCM ENI infrastructure) |
+| https://node.spencer-morais.pt | Fog Node site (non-commercial laboratory infrastructure) |
 | https://node.spencer-morais.pt/edge | **EDGE-GROK** automation desk (lab edge, not Fog mirror) |
 | https://node.spencer-morais.pt/api-edge/ | Integration registry public read; canonical registration pending |
 | https://node.spencer-morais.pt/status | Fog status pulse |

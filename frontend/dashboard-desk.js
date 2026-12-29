@@ -128,7 +128,7 @@
           t('Paridade de laboratório', 'Laboratory peg') +
           ': <b style="color:var(--fg)">1 L-STRATA = €0.10</b> · 1 oz Wiener Philharmoniker = €4 080 = 40 800 L-STRATA.<br>' +
           t('Vendedor', 'Seller') + ' <code>' + esc(book.seller || 'FOG-NODE-PT-CM-001') + '</code> · ' +
-          esc(book.seller_eni || 'AMCM ENI') + ' · ' +
+          esc(book.seller_eni || '—') + ' · ' +
           t('L-STRATA não transita para a rede publicada.', 'L-STRATA does not transit to the published network.');
       }
       function row(L) {

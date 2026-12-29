@@ -1,7 +1,7 @@
 # SOP — Agent mailbox & email-session recovery (`grok@` → ENI root)
 
 **Status:** Operational (proven 2026-08-25 on Discourse Free + Cloudflare Email Routing + DeoMail)  
-**Purpose:** Complete privileged setup and day-2 ops when **API tokens are unavailable, Pro-gated, rate-limited, or temporarily broken**, using the lab agent identity under the AMCM ENI mail root.
+**Purpose:** Complete privileged setup and day-2 ops when **API tokens are unavailable, Pro-gated, rate-limited, or temporarily broken**, using historical lab account registrations. The public-contact change does not alter registered mail accounts, routing or existing authorised automation; do not infer a replacement mail root.
 
 Related: [AIOPS-HANDOFF-LOOP.md](./AIOPS-HANDOFF-LOOP.md) · [OPS-24H-DEV-CRON.md](./OPS-24H-DEV-CRON.md) · [DISCOURSE-SETUP.md](./DISCOURSE-SETUP.md)
 
@@ -11,7 +11,7 @@ Related: [AIOPS-HANDOFF-LOOP.md](./AIOPS-HANDOFF-LOOP.md) · [OPS-24H-DEV-CRON.m
 
 | Address | Role |
 |---------|------|
-| **`geral@eni.calhegasmorais.pt`** | **Root professional mailbox** (AMCM ENI). Hosted on **DeoMail**. Human + automation read via DeoMail API. |
+| Historical professional mailbox (identifier preserved in prior Git history) | Not a current public contact; no account or routing change authorised. |
 | **`grok@calhegasmorais.pt`** | **Agent / admin automation identity**. Not a separate legal person. Used for platform signups (Discourse staff, future SaaS). |
 | Routing | Cloudflare Email Routing on apex `calhegasmorais.pt`: **`grok@` → Worker `stratamesh-auth-recovery`** (`email()` → KV inbox). **Do not** forward to DeoMail (strict-DMARC senders such as x.ai were dropped on that hop). DeoMail free is already 1 domain / 1 mailbox (`eni` + `geral@eni`). |
 | `amcmorais@icloud.com` | Personal — **not** for lab agent automation or org-facing staff seats. |
@@ -200,4 +200,4 @@ artifacts/.grok/secrets/
 
 ## 9. One-line policy
 
-**`grok@calhegasmorais.pt` is the automation admin identity (CF Email Worker ingest); `geral@eni.calhegasmorais.pt` is the ENI mail root of record on DeoMail; recover grok@ from the Worker inbox when platform APIs are missing or down.**
+**Historical automation registration:** `grok@calhegasmorais.pt` is retained as a registration identifier, not a current public contact. The former mail root remains evidence in earlier revisions; no mailbox registration or underlying automation is changed by this documentation.

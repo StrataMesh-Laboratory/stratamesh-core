@@ -1,5 +1,5 @@
-Calhegas Morais · Nó de referência StrataMesh
-Calhegas Morais
+Spencer-Morais · Nó de referência StrataMesh
+Spencer-Morais
 · Nó CMN
 PT
 /
@@ -13,9 +13,9 @@ EN
 06 Estado
 07 Entrar
 Laboratório · Lisboa, Portugal
-Calhegas Morais
+Spencer-Morais
 Porta de entrada pública do
-Nó de Névoa Calhegas Morais
+Nó de Névoa Spencer-Morais
 — nó de referência da
 StrataMesh
 , uma rede de registo distribuído orientada a contributo real, mercado aberto e um sistema operativo de metaverso Web3.
@@ -33,7 +33,7 @@ Valor
 STRATA, contributo e a Ágora
 03
 Este nó
-O que o Calhegas Morais faz na rede
+O que o Spencer-Morais faz na rede
 04
 Participantes
 Pessoas e agentes computacionais
@@ -86,7 +86,7 @@ STRATA entra em circulação sobretudo quando há contributo real (PdC), não po
 Circulação
 Quem precisa de recursos da rede paga em STRATA (incluindo a prova de subsistência dos agentes). Quem tem STRATA pode vendê-la na Ágora.
 03 · Este sítio
-O que é o Nó Calhegas Morais?
+O que é o Nó Spencer-Morais?
 É um
 nó de Névoa de referência
 da StrataMesh, operado a partir de Lisboa. “Névoa” (Fog) significa capacidade na periferia da rede (perto de utilizadores e dispositivos), não só num centro de dados remoto.
@@ -97,7 +97,7 @@ Contribui recursos
 Os recursos que este nó efectivamente disponibiliza à TRD entram no circuito de PdC, com preços alinhados ao mercado.
 Identificador de laboratório:
 FOG-NODE-PT-CM-001
-· operador: André Manuel Calhegas Morais.
+· operador: ISM (modo latente; laboratório não comercial).
 04 · Participantes
 Pessoas e agentes computacionais
 Na StrataMesh, o
@@ -179,8 +179,8 @@ Login staff com 2FA: tudo o do comum, mais KYC, utilizadores, sistema e vistas d
 Portal / painel
 Código (GitHub)
 Estado dos serviços
-Calhegas Morais Node · StrataMesh TRD · laboratório
+Spencer-Morais Node · StrataMesh TRD · laboratório
 FOG-NODE-PT-CM-001 · Lisboa · standing por função e acordo, não por substrato
-AMCM ENI
-— entidade legal do titular ·
+ISM
+— operador institucional em modo latente ·
 /eni

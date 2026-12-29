@@ -1,0 +1,189 @@
+{
+  "utc": "2026-12-29T02:19:10.298202+00:00",
+  "version": "ee8e3b3a-1419-4b17-ad4e-aede30dd951f",
+  "deployment": "9a21e642-dbf1-4019-aa94-6da8a80877e8",
+  "records": [
+    {
+      "path": "/atelier-unix.js",
+      "status": 200,
+      "sha256": "e2f2ecd7af86dfe6e127b8fc54004067ae83e7954720a4e3a57b0de41233ff60",
+      "bytes": 20232
+    },
+    {
+      "path": "/clp.html",
+      "status": 200,
+      "sha256": "95121a4c61c91b3ef0fee88a238f70255326c97335896d0606aaee83782328a2",
+      "bytes": 33163
+    },
+    {
+      "path": "/dashboard-desk.js",
+      "status": 200,
+      "sha256": "3ccb1b308570614353a53f5f8e1da6010315f79650b6386896f02ab2c9d80ec4",
+      "bytes": 30232
+    },
+    {
+      "path": "/dashboard.html",
+      "status": 200,
+      "sha256": "ace30310c15753873a3b51f6f8c0201544dcef8a746c5aeacab8e0b0583a8efd",
+      "bytes": 330932
+    },
+    {
+      "path": "/en/dashboard.html",
+      "status": 200,
+      "sha256": "1f4b6b0557aa254bfdadf51f312b4908fd763253293131634c39984403b468b3",
+      "bytes": 309667
+    },
+    {
+      "path": "/en/index.html",
+      "status": 200,
+      "sha256": "e21283ffb74e30ea177f9e383fb49ba2e92e678382825c5d39ef0edbc344396f",
+      "bytes": 46606
+    },
+    {
+      "path": "/en/portal.html",
+      "status": 200,
+      "sha256": "829804dc9a334b2eee67a9c49b33c140e1a46dbc248856e6b07a5947f9ded329",
+      "bytes": 308673
+    },
+    {
+      "path": "/en/roadmap.html",
+      "status": 200,
+      "sha256": "509112428904ee8aa0abf9e1efe555a44bc387d99f7979d5410c6ffe74fa384c",
+      "bytes": 14517
+    },
+    {
+      "path": "/eni.html",
+      "status": 200,
+      "sha256": "16385b27a7dd28554b4cef94c916d34b48cd831ec8a2ed8b49923152e5187c13",
+      "bytes": 16019
+    },
+    {
+      "path": "/fog-appliance.html",
+      "status": 200,
+      "sha256": "753c1aaad00a157da05817806f9112dcd5d8477252917c9cad930c816fd2aa7c",
+      "bytes": 12419
+    },
+    {
+      "path": "/index.html",
+      "status": 200,
+      "sha256": "a408a073da53e9b9e7868bf9efaf54c1b2e881756b6dfa65823502d28b4c7986",
+      "bytes": 47931
+    },
+    {
+      "path": "/landing-en.html",
+      "status": 200,
+      "sha256": "3bbb232c38ac9d709cbfa77380f651380b98f7d509e0b2b2d041fed35161975d",
+      "bytes": 46953
+    },
+    {
+      "path": "/landing-pt.html",
+      "status": 200,
+      "sha256": "a408a073da53e9b9e7868bf9efaf54c1b2e881756b6dfa65823502d28b4c7986",
+      "bytes": 47931
+    },
+    {
+      "path": "/portal-en.html",
+      "status": 200,
+      "sha256": "829804dc9a334b2eee67a9c49b33c140e1a46dbc248856e6b07a5947f9ded329",
+      "bytes": 308673
+    },
+    {
+      "path": "/portal-pt.html",
+      "status": 200,
+      "sha256": "d5c1202210eb84ae1cce67fbea367231815190d71802d62b88e7064e495076af",
+      "bytes": 329242
+    },
+    {
+      "path": "/portal.html",
+      "status": 200,
+      "sha256": "010ed24333558bdae213640e704ce445fa86802ad5625c67ee3e4f35ea94404b",
+      "bytes": 171347
+    },
+    {
+      "path": "/pt/index.html",
+      "status": 200,
+      "sha256": "a408a073da53e9b9e7868bf9efaf54c1b2e881756b6dfa65823502d28b4c7986",
+      "bytes": 47931
+    },
+    {
+      "path": "/roadmap-en.html",
+      "status": 200,
+      "sha256": "08eb11f141be66d1a8108dc14475d875deeb6a85353e09ee9a1dd5f6022025ab",
+      "bytes": 15833
+    },
+    {
+      "path": "/roadmap-pt.html",
+      "status": 200,
+      "sha256": "47e049f778855df12016acc3cbea7bc6ded88f5b6835efe362813c31d1f635e1",
+      "bytes": 16846
+    },
+    {
+      "path": "/roadmap.html",
+      "status": 200,
+      "sha256": "47e049f778855df12016acc3cbea7bc6ded88f5b6835efe362813c31d1f635e1",
+      "bytes": 16846
+    },
+    {
+      "path": "/transcrito-pt.txt",
+      "status": 200,
+      "sha256": "1bc594e3d29cca4b594290b7d6fa818c83242ba8ccdebbc2790e2b7a477c5970",
+      "bytes": 6628
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "phone": true
+    },
+    {
+      "path": "/en/",
+      "status": 200,
+      "phone": true
+    },
+    {
+      "path": "/pt/",
+      "status": 200,
+      "phone": true
+    },
+    {
+      "path": "/eni/",
+      "status": 200,
+      "phone": true
+    },
+    {
+      "path": "/status/",
+      "status": 200,
+      "operator": "ISM",
+      "node_id": "FOG-NODE-PT-CM-001"
+    },
+    {
+      "path": "/fund/",
+      "status": 200,
+      "bytes": 15031,
+      "sha256": "4395822484901b11f025118428752827a5e1a2278f999f06dc54120f6dd4e9e1"
+    },
+    {
+      "path": "/fund/challenges",
+      "status": 200,
+      "bytes": 19155,
+      "sha256": "c3bdad4f9957d089a01b370975a4ba515426cf48323f61a51523c3339dd2eb7c"
+    },
+    {
+      "path": "/fund/contributors",
+      "status": 200,
+      "bytes": 12076,
+      "sha256": "cc1e10eb0e0ff7e74bd8104ea7f65e59339bd116bb21c566bfa1a819c6a2411f"
+    },
+    {
+      "path": "/pagamentos",
+      "status": 503,
+      "bytes": 2620,
+      "sha256": "35f4f990539c159c214ebee3977f7a41757408531a6db6bbf7f4cf0ffc869da7"
+    },
+    {
+      "path": "/terms",
+      "status": 503,
+      "bytes": 2568,
+      "sha256": "fd8d12f910c6877b830cb351ff378e841e935136b46cefff609c0ce6c835ff84"
+    }
+  ]
+}
