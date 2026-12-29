@@ -5,7 +5,7 @@ Canonical public designation: **Spencer-Morais Node (SMN)**.
 - Public node: <https://node.spencer-morais.pt/>
 - Reference registry: <https://github.com/StrataMesh-Laboratory/spencer-morais-node>
 - **Persisted protocol identifier:** `FOG-NODE-PT-CM-001` (historical PT-CM-001). The institutional display name has changed; no new protocol identifier has been minted or substituted.
-- Legacy designation: Calhegas Morais Node (CMN), retained only in authentic historical evidence and explicit compatibility references.
+- The retired display name is not a current public designation. Earlier signed records and compatibility identifiers remain unmodified.
 
 The display name is not an automatic migration of protocol identities, persistent data, keys, signatures, proofs, account names, origin authority, or any historical legal identity or account registration. ISM is the institutional operator designation in latent mode; no legal person or commercial operator is asserted. The current public telephone is Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). Historical registration addresses are not public contacts and remain unchanged in underlying systems.
 
