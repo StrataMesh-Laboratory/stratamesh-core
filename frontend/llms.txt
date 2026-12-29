@@ -1,0 +1,21 @@
+# Spencer-Morais Node — StrataMesh Laboratory
+
+> The reference Fog node in Lisbon of the StrataMesh distributed ledger research project of Casa Spencer-Morais. Institutional operator: ISM (latent mode; non-commercial laboratory).
+
+## Canonical presentation
+- [Português](https://node.spencer-morais.pt/)
+- [English](https://node.spencer-morais.pt/en/)
+- [Casa Spencer-Morais](https://www.spencer-morais.pt/)
+- [Observed service status](https://node.spencer-morais.pt/status/) — distinguish reachable services from verified origin and mesh participation.
+
+## Public repositories and documentation
+- [StrataMesh Core](https://github.com/StrataMesh-Laboratory/stratamesh-core) — protocol implementation, architecture, reference specifications and history.
+- [StrataMesh Laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory) — research and institutional context.
+- [Spencer-Morais Node](https://github.com/StrataMesh-Laboratory/spencer-morais-node) — reference node identity and endpoints. The recorded technical identity FOG-NODE-PT-CM-001 is maintained for continuity.
+- [StrataMesh Impact Fund](https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund) — documented research and historic commitments, with no new commercial solicitation by this latent project.
+- [Canonical bilingual glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md)
+- [Structured glossary JSON](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.json)
+- [Core Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) and [Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions) — public project collaboration.
+
+## Scope
+StrataMesh is experimental laboratory infrastructure. The Node is the reference implementation. The glossary documents the project’s own Portuguese and English terms for protocol, architecture, economy, identity, time, resources and participation. Public status and current repository revisions are the basis for current claims. The institutional contact for Casa Spencer-Morais is +351 308 800 218.

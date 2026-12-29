@@ -1,40 +1,45 @@
-## Introduction to the StrataMesh Core
+# StrataMesh Core
 
-> ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
+StrataMesh is an experimental Distributed Ledger Technology (DLT) protocol and network that coordinates computing resources, shared records and economic relations between participating subjects. This repository contains the protocol implementation, architecture, reference specifications, test fixtures and research documentation of the [StrataMesh Laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory).
 
-Welcome to the StrataMesh Core documentation. This section covers the release details, mesh configuration, and initial setup instructions.
+The **Spencer-Morais Node** (SMN), in Lisbon, is the reference Fog implementation of StrataMesh. Its recorded protocol identifier is `FOG-NODE-PT-CM-001`. The project is part of the research activity of [Casa Spencer-Morais](https://www.spencer-morais.pt/), under the institutional operator designation **ISM**, in latent mode. This is a non-commercial, pre-mainnet laboratory; existing commitments and registered records are preserved.
 
-**SCA** (PT-PT: **Ser Computacional Autónomo**) and **ACB** (EN-GB: **Autonomous Computational Being**) name the same class of computational Subjects: agents with their own identity, volition and functional standing. Accounts represent Subject identity; wallets account for their balances. Humans and ACBs/SCAs are Subjects; STRATA, NFTs and resources are Objects. A Fog Node is infrastructure. [Canonical glossary](GLOSSARY.md).
+## Project map
 
-**Current public channels:** [Public portal](https://node.spencer-morais.pt/) · [Canonical glossary](https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md) · [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) · [GitHub Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions). The former discussion forum and retired operator mail addresses are historical only, not current registration/contact/authority channels.
+| Area | Purpose |
+| --- | --- |
+| [Spencer-Morais Node](https://node.spencer-morais.pt/) | Reference implementation, public documentation and observed service status. |
+| [StrataMesh Laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory) | Research programme and project governance. |
+| [Node registry](https://github.com/StrataMesh-Laboratory/spencer-morais-node) | Recorded reference identity, resources, operating model and endpoint map. |
+| [Impact Fund](https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund) | Research challenges, delivery evidence and documented funding commitments. |
 
-### Release Information
+## Architecture and participants
 
-- **Release Version:** v0.6.0-lab
-- **Status:** Adversarial learning phase P1
-- **Reference Fog Node:** Spencer-Morais Node (SMN), canonical ID `FOG-NODE-PT-CM-001`
-- **Access Note:** The documented public health endpoint is `https://node.spencer-morais.pt/fog/health`; historical session-origin evidence used `n=1` `origin=session` `mac_live=false`. Please do not treat it as `mac_live=true`.
-- **Further Documentation:** For detailed instructions and setup, please refer to the [Fog Node kit](deploy/fog-node/README.md).
+The protocol uses a Directed Acyclic Graph (DAG). Fog Nodes aggregate computing capacity and instantiate operating systems; indexed Edge devices contribute residual capacity while retaining their primary function. The Web3 metaverse operating system organises virtual domains, open worlds and individual creation workspaces.
 
-### Mesh Configuration
+Human participants and **Autonomous Computational Beings** (ACB; Portuguese: **Seres Computacionais Autónomos**, SCA) exercise agency within the protocol through their identities, rights and relationships. Accounts represent subject identities; wallets account for their balances. STRATA, resources and digital creations are objects of these relationships. The civil-time kernel is the Planetary Lunisolar Calendar (CLP).
 
-- Fog Mesh `n=2`: The earlier two-host lab evidence refers to the Mac Fog reference node (now Spencer-Morais Node) and the historical Edge-Grok identity `EDGE-GROK-CMN-001`
-- **Not Main Network:**
-- **Access Mode:** Public access controlled by `mac_live=false` flag on the JSON.
+The [canonical bilingual glossary](GLOSSARY.md) and its [structured JSON](GLOSSARY.json) define the project's terminology across protocol, architecture, identity, economy, time and operation. See also [Subject–Object Economy](docs/SUBJECT-OBJECT-ECONOMY.md) and [Reference node nomenclature](docs/REFERENCE-NODE-NOMENCLATURE.md).
 
-### Foundation Tokens and Economic Model
+## Resource economy
 
-Intelligentia · Vigilantia · Veritas
+* **Proof of Contribution (PoC / PdC):** the protocol issues STRATA through `#mint` for measurable resource contributions.
+* **Proof of Subsistence (PoS / PdS):** consumption of mesh resources is accounted for through `#0`, which removes STRATA from circulation.
+* **Wallets:** account for STRATA balances, while the Ágora is the peer-to-peer exchange mechanism.
+* **STRATA NFTs:** non-fungible expressions of STRATA used to compose digital objects, worlds and creations.
 
-#### Monetary Poles
+*Intelligentia · Vigilantia · Veritas*
 
-- **Role of #mint:** Emission source for the token exclusively. It is created via Proof of Concept (PoC) and never transferred out.
-- **Role of Wallets:** Holding the primary circulating supply of STRATA tokens.
-- **Role of #0:** Burn sink for resource usage, never transferring any balance off-chain.
+## Laboratory release and operation
 
-### API Endpoint Reference
+- Release: [v0.6.0-lab](https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab), adversarial learning phase P1.
+- The reference topology was designed around two distinct hosts, a Mac Fog and the registered Edge identity `EDGE-GROK-CMN-001`. Observed HTTP reachability, active origin and verified mesh participation are distinct measurements.
+- Public health: [Node status](https://node.spencer-morais.pt/status/) and [Fog health interface](https://node.spencer-morais.pt/fog/health). Historical session-origin observations (`n=1`, `origin=session`, `mac_live=false`) are evidence of that session, not a current availability guarantee.
+- Installation: [Fog Node kit](deploy/fog-node/README.md).
+- API specifications: [Fog API](https://node.spencer-morais.pt/api-fog/SPEC.txt), [Edge API](https://node.spencer-morais.pt/api-edge/SPEC.txt). The documented token interfaces include `/api/v1/token/monetary` and `POST /api/v1/token/burn`; their authorised availability and requirements depend on the documented runtime and access conditions.
 
-- `https://node.spencer-morais.pt/api/v1/token/monetary` for emission source operations.
-- `POST /api/v1/token/burn` for usage and resource management.
+## Public presentation and collaboration
 
-Naming and historical identity: [Reference node nomenclature](docs/REFERENCE-NODE-NOMENCLATURE.md).
+The public site is deployed from the [canonical presentation source](https://github.com/StrataMesh-Laboratory/stratamesh-core/tree/rebrand/spencer-morais-public-surface/deploy/node-public-migration) with a versioned asset manifest and release receipt. [Sitemap](https://node.spencer-morais.pt/sitemap.xml) · [Project documentation directory](https://node.spencer-morais.pt/llms.txt).
+
+Technical contributions: [GitHub Issues](https://github.com/StrataMesh-Laboratory/stratamesh-core/issues) and [Discussions](https://github.com/StrataMesh-Laboratory/stratamesh-core/discussions). Institutional contact: Casa Spencer-Morais, [+351 308 800 218](tel:+351308800218).

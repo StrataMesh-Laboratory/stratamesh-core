@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Calhegas Morais · StrataMesh reference node</title>
-  <meta name="description" content="Calhegas Morais Fog Node — StrataMesh, Lisbon."/>
-  <link rel="canonical" href="https://calhegasmorais.pt/en/">
-  <link rel="alternate" hreflang="pt-PT" href="https://calhegasmorais.pt/"/>
-  <link rel="alternate" hreflang="en-GB" href="https://calhegasmorais.pt/en/">
+  <title>Spencer-Morais Node · StrataMesh reference node</title>
+  <meta name="description" content="Spencer-Morais Node — Lisbon reference Fog node for StrataMesh, a Casa Spencer-Morais research laboratory; latent institutional operator ISM, public source."/>
+  <link rel="canonical" href="https://node.spencer-morais.pt/en/">
+  <link rel="alternate" hreflang="pt-PT" href="https://node.spencer-morais.pt/"/>
+  <link rel="alternate" hreflang="en-GB" href="https://node.spencer-morais.pt/en/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32"/>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
-  <meta property="og:title" content="Calhegas Morais · StrataMesh reference node"/>
-  <meta property="og:description" content="Calhegas Morais Fog Node — StrataMesh, Lisbon."/>
-  <meta property="og:url" content="https://calhegasmorais.pt/en/"/>
+  <meta property="og:title" content="Spencer-Morais Node · StrataMesh reference node"/>
+  <meta property="og:description" content="Spencer-Morais Node — Lisbon reference Fog node for StrataMesh, a Casa Spencer-Morais research laboratory; latent institutional operator ISM, public source."/>
+  <meta property="og:url" content="https://node.spencer-morais.pt/en/"/>
   <meta property="og:locale" content="en_GB"/>
   <style>
 :root{--bg:#0a0a0b;--fg:#e8e6e3;--muted:#8a8780;--line:#1c1c1f;--line2:#2a2a2e;--accent:#c4a574;--card:#111113;--ok:#6b8f71;--err:#c45c4a}
@@ -88,6 +88,7 @@ p strong{color:var(--fg);font-weight:400}
 .pill{font-family:ui-monospace,monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .55rem;border:1px solid var(--line2);border-radius:2px;color:var(--muted)}
 .pill.ok{border-color:#2a3a2c;color:var(--ok)}
 .pill.err{border-color:#3a2a28;color:var(--err)}
+.pill.warn{border-color:var(--line2);color:var(--accent)}
 .links a{display:inline-block;margin:.25rem .85rem .25rem 0;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em}
 footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center}
 footer .mono{font-family:ui-monospace,monospace;font-size:.65rem;letter-spacing:.06em;margin-top:.5rem}
@@ -100,6 +101,41 @@ details.faq{border-bottom:1px solid var(--line);padding:.75rem 0}
 details.faq summary{cursor:pointer;color:var(--fg);font-weight:500}
 details.faq p{margin:.55rem 0 0}
 .live-meta{font-family:ui-monospace,monospace;font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:.75rem}
+
+/* Public reading hierarchy – uses the shared Casa palette, type and components. */
+.top-inner,.wrap,.toc{max-width:57rem}
+.wrap{padding-top:2rem}
+header{text-align:left;margin-bottom:2.4rem}
+header .lead{max-width:49rem;margin:0;font-size:clamp(1.05rem,2.1vw,1.22rem);line-height:1.55}
+header .kicker{margin-bottom:.8rem}
+header .context-line{max-width:48rem;margin:1.15rem 0 0;padding:.85rem 1rem;border-left:3px solid var(--accent);background:var(--card);font-size:.92rem}
+header .plain{max-width:none;margin:1.25rem 0 0}
+header .plain .pk{margin-bottom:.55rem}
+header .definition{max-width:none;margin:1.15rem 0 0;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:4px;text-align:left}
+header .definition h2{font-size:1.12rem;margin:0 0 .45rem}
+header .definition dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem}
+header .definition dt{font-weight:600;color:var(--fg)}
+header .definition dd{margin:.2rem 0;color:var(--muted);font-size:.92rem;line-height:1.5}
+header .definition p{margin:.65rem 0 0;font-size:.88rem}
+header .cta-row{justify-content:flex-start}
+.toc{justify-content:flex-start;gap:.45rem}
+.toc a{flex:0 1 auto;padding:.45rem .75rem;min-height:2.55rem;font-size:.68rem;letter-spacing:.045em;line-height:1.2}
+.reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem;margin:1.1rem 0}
+.reading-group{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1rem}
+.reading-group h3{margin:0 0 .45rem;font-size:1.05rem;color:var(--fg)}
+.reading-group ul{list-style:none;padding:0;margin:0}
+.reading-group li+li{border-top:1px solid var(--line);margin-top:.55rem;padding-top:.55rem}
+.reading-group li a{display:block;font-weight:600;line-height:1.35}
+.reading-group li small{display:block;line-height:1.35;color:var(--muted);font-size:.85rem;margin-top:.18rem}
+.chapter-path{margin:1rem 0;padding-left:1.45rem;color:var(--muted)}
+.chapter-path li{padding:.32rem 0;line-height:1.5}
+.chapter-path strong{color:var(--fg);font-weight:500}
+.repo-index{margin-top:1.2rem}
+.repo-index .card a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.repo-index .card p{margin:.45rem 0 0}
+.section,.reading-group{scroll-margin-top:6rem}
+@media (max-width:520px){header .context-line{padding:.7rem;line-height:1.5}.toc{padding-inline:1rem}.toc a{font-size:.6rem;padding:.45rem .55rem}.wrap{padding-inline:1rem}.chapter-path{padding-left:1.1rem}}
+
 </style>
 
 
@@ -113,15 +149,22 @@ details.faq p{margin:.55rem 0 0}
   #lab-intro .lab-intro-bar{position:absolute;left:max(.75rem,env(safe-area-inset-left));right:auto;bottom:max(.75rem,env(safe-area-inset-bottom));top:auto;display:flex;gap:.45rem;z-index:2}
   #lab-intro .lab-intro-btn{min-height:40px;min-width:5.6rem;padding:.4rem .7rem;background:rgba(10,10,11,.72);border:1px solid #2a2a2e;color:#e8e6e3;font-family:ui-monospace,monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0}
   html.lab-intro-lock,body.lab-intro-lock{overflow:hidden}
+  #lab-intro.awaiting-sound .lab-intro-bar{left:50%;right:auto;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translateX(-50%);flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 2rem);width:max-content}
+  #lab-intro.awaiting-sound #lab-intro-mute{background:#e8e6e3;color:#101719;border-color:#e8e6e3;font-weight:700;min-height:44px}
+  #lab-intro-notice{display:none}
+  #lab-intro.awaiting-sound #lab-intro-notice:not([hidden]){display:block;width:100%;text-align:center;color:#e8e6e3;background:rgba(10,10,11,.82);padding:.5rem;font:600 .85rem/1.5 system-ui,sans-serif}
 </style>
 
+<style id="node-editorial-terms">.term-category{margin:1.75rem 0 .45rem;font-weight:600}.term-list{margin:0 0 1.5rem}.term-list>div{padding:.75rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(8rem,1fr) 2.4fr;gap:1rem;scroll-margin-top:5rem}.term-list dt{font-weight:600;color:var(--fg)}.term-list dd{margin:0;color:var(--muted);line-height:1.55}.small-source{font-size:.84rem;margin-top:.85rem}@media(max-width:600px){.term-list>div{display:block;padding:.65rem 0}.term-list dd{margin-top:.25rem}.reading-grid{gap:.65rem}.reading-group{padding:.85rem}.reading-group ul{gap:.25rem}}</style>
+<style id="node-hero-refined">.hero-context{font-size:.92rem;line-height:1.55;max-width:37rem;margin:.9rem auto}.hero-scope{font:500 .68rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;margin:.9rem auto;color:var(--muted)}header .cta-row{margin-top:1.1rem}@media(max-width:600px){header{margin-bottom:1.8rem;padding-bottom:1.75rem}header .kicker{margin-bottom:.75rem}header .lead{font-size:1.02rem;line-height:1.55}header .hero-context{font-size:.9rem;line-height:1.5}}</style>
 </head>
 <body>
 
 <div id="lab-intro" role="dialog" aria-label="StrataMesh LAB">
   <video id="lab-intro-video" playsinline webkit-playsinline preload="auto"></video>
-  <div class="lab-intro-bar">
-    <button type="button" class="lab-intro-btn" id="lab-intro-mute">Mute</button>
+  <div class="lab-intro-bar" aria-label="Introduction controls">
+    <span id="lab-intro-notice" role="status" hidden>Select play to hear the introduction.</span>
+    <button type="button" class="lab-intro-btn" id="lab-intro-mute">Play with sound</button>
     <button type="button" class="lab-intro-btn" id="lab-intro-skip">Skip</button>
   </div>
 </div>
@@ -133,36 +176,60 @@ details.faq p{margin:.55rem 0 0}
   document.body.classList.add("lab-intro-lock");
   var v=document.getElementById("lab-intro-video");
   var muteBtn=document.getElementById("lab-intro-mute");
-  var MUTE_L='Mute', SOUND_L='Sound';
+  var notice=document.getElementById("lab-intro-notice");
+  var PLAY_L="Play with sound", REPLAY_L="Enable sound and restart", MUTE_L="Mute";
   var portrait=window.matchMedia("(max-aspect-ratio: 10/11), (max-width: 720px)").matches;
   v.poster=portrait?"/video/stratamesh-lab-portrait.jpg":"/video/stratamesh-lab.jpg";
   v.src=portrait?"/video/stratamesh-lab-portrait.mp4":"/video/stratamesh-lab.mp4";
+  var closing=false, playAttempt=0;
   function done(){
-    if(!box||box.classList.contains("out")) return;
+    if(closing) return;
+    closing=true;
+    ++playAttempt;
+    v.pause();
     box.classList.add("out");
     document.documentElement.classList.remove("lab-intro-lock");
     document.body.classList.remove("lab-intro-lock");
     setTimeout(function(){ if(box&&box.parentNode) box.remove(); },420);
   }
-  function playSound(){
-    v.muted=false;
-    muteBtn.textContent=MUTE_L;
-    var p=v.play();
-    if(p&&p.catch) p.catch(function(){});
+  function updateSoundLabel(){
+    muteBtn.textContent=v.muted?REPLAY_L:MUTE_L;
+    muteBtn.setAttribute("aria-label",muteBtn.textContent);
   }
-  v.addEventListener("ended", done);
-  document.getElementById("lab-intro-skip").addEventListener("click", function(e){ e.stopPropagation(); done(); });
-  muteBtn.addEventListener("click", function(e){
+  function awaitingSound(){
+    if(closing) return;
+    v.pause();
+    try{ v.currentTime=0; }catch(_){}
+    box.classList.add("awaiting-sound");
+    notice.hidden=false;
+    muteBtn.textContent=PLAY_L;
+    muteBtn.setAttribute("aria-label",PLAY_L);
+  }
+  function playSound(restart){
+    if(closing) return;
+    var attempt=++playAttempt;
+    box.classList.remove("awaiting-sound");
+    notice.hidden=true;
+    v.muted=false;
+    if(restart){ try{ v.currentTime=0; }catch(_){} }
+    updateSoundLabel();
+    var p=v.play();
+    if(p&&p.catch) p.catch(function(){ if(attempt===playAttempt) awaitingSound(); });
+  }
+  v.addEventListener("ended",done);
+  v.addEventListener("error",function(){ done(); });
+  document.getElementById("lab-intro-skip").addEventListener("click",function(e){ e.stopPropagation(); done(); });
+  muteBtn.addEventListener("click",function(e){
     e.stopPropagation();
-    v.muted=!v.muted;
-    muteBtn.textContent=v.muted?SOUND_L:MUTE_L;
+    if(box.classList.contains("awaiting-sound")||v.muted||v.paused){ playSound(true); }
+    else{ ++playAttempt; v.muted=true; updateSoundLabel(); }
   });
-  box.addEventListener("click", playSound);
-  v.addEventListener("error", function(){ if(v.readyState<2) done(); });
-  v.muted=true;
-  muteBtn.textContent=SOUND_L;
-  var start=v.play();
-  if(start&&start.catch) start.catch(function(){});
+  box.addEventListener("click",function(){
+    if(box.classList.contains("awaiting-sound")||v.muted||v.paused){ playSound(true); }
+  });
+  // Attempt audible autoplay first; where a browser blocks it, do not
+  // consume the narration silently. A direct user gesture restarts it.
+  playSound(false);
 })();
 </script>
 
@@ -173,83 +240,65 @@ details.faq p{margin:.55rem 0 0}
 <a class="skip" href="#conteudo">Skip to content</a>
 <div class="top">
   <div class="top-inner">
-    <div class="brand"><strong>Calhegas Morais</strong> · CMN Node</div>
+    <div class="brand"><strong>Spencer-Morais Node</strong> · SMN Node</div>
     <div class="lang">
       <a href="/" class="" hreflang="pt-PT" data-cmn-lang="pt-PT">PT</a><span class="sep">/</span>
       <a href="/en/" class="active" hreflang="en-GB" data-cmn-lang="en-GB">EN</a>
     </div>
   </div>
 </div>
-<nav class="toc" aria-label="Sections"><a href="#mapa"><span class="toc-n">00</span><span class="toc-t">Map</span></a><a href="#rede"><span class="toc-n">01</span><span class="toc-t">Network</span></a><a href="#valor"><span class="toc-n">02</span><span class="toc-t">Value</span></a><a href="#no"><span class="toc-n">03</span><span class="toc-t">Node</span></a><a href="#quem"><span class="toc-n">04</span><span class="toc-t">Who</span></a><a href="#arquitectura"><span class="toc-n">05</span><span class="toc-t">Architecture</span></a><a href="#estado"><span class="toc-n">06</span><span class="toc-t">Status</span></a><a href="#entrar"><span class="toc-n">07</span><span class="toc-t">Enter</span></a></nav>
+<nav class="toc" aria-label="Page navigation"><a href="#mapa">Guide</a><a href="#rede">Concepts</a><a href="#no">Node</a><a href="#estado">Status</a><a href="#entrar">Portal and code</a></nav>
 <main class="wrap" id="conteudo">
   <header>
-    <p class="kicker">Laboratory in Lisbon · not a finished public network</p>
-    <h1>Calhegas Morais</h1>
-    <p class="lead">This site is the public door of the <strong>Calhegas Morais node</strong> in Lisbon. <strong>StrataMesh</strong> is a <a class="g" href="#glossario-trd">shared ledger</a>: several machines keep the same record, without one central server. It is still a laboratory.</p>
-    <div class="plain">
-      <p class="pk">In plain language</p>
-      <ol><li>StrataMesh is not a finished product. It is a trial: a shared ledger running in the laboratory, with this Lisbon node as the reference.</li><li>Two machines keep what you see here running — one at home (Fog) and one session host (EDGE). There is not yet a network of many independent operators.</li><li>You may read the project, check that services are up, and open the portal. There is nothing to pay to start. The installer for your own node and the internal school are under Docs.</li></ol>
-    </div>
+    <p class="kicker">Casa Spencer-Morais · StrataMesh Laboratory · Lisbon</p>
+    <h1>Spencer-Morais Node</h1>
+    <p class="lead">The Lisbon reference Fog node for <strong>StrataMesh</strong>, a distributed ledger technology that integrates computing capacity into a resource mesh.</p>
+    <p class="hero-context">A research project of <a href="https://www.spencer-morais.pt/">Casa Spencer-Morais</a>, developed in the <a href="https://github.com/StrataMesh-Laboratory">StrataMesh Laboratory</a>. Institutional operator: <strong>ISM</strong>, in latent mode.</p>
+    <p class="hero-scope">Laboratory · Lisbon · Non-commercial research</p>
     <div class="cta-row">
       <a class="btn" href="/dashboard">Sign in</a>
       <details class="nav-dd"><summary>Docs</summary><div class="nav-dd-list">
         <a href="#kit">Fog Node kit</a>
-        <a href="https://academy.calhegasmorais.pt/">Academy</a>
+        <a href="https://node.spencer-morais.pt/academy/">Academy</a>
         <a href="/en/roadmap">Project map</a>
+        <a href="/fog-stack">Resource spine</a>
         <a href="/chat">Talk</a>
         <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core" rel="noopener">Code</a>
         <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab">v0.6.0-lab</a>
       </div></details>
       <details class="nav-dd"><summary>Network</summary><div class="nav-dd-list">
-        <a href="https://fog.calhegasmorais.pt/">Fog</a>
-        <a href="https://gossip.calhegasmorais.pt/">Neighbors</a>
-        <a href="https://edge.calhegasmorais.pt/">EDGE</a>
+        <a href="https://node.spencer-morais.pt/fog/">Fog</a>
+        <a href="https://node.spencer-morais.pt/gossip/">Neighbors</a>
+        <a href="https://node.spencer-morais.pt/edge/">EDGE</a>
       </div></details>
     </div>
   </header>
 
   <section class="section" id="mapa">
-    <p class="sec-num">00 · Orientation</p>
-    <h2>How this page is organised</h2>
-    <p>If StrataMesh is new to you, follow this order. Each box is a separate topic — click to jump.</p>
-    <div class="map-grid" role="navigation"><a class="map-card" href="#rede"><span class="map-num">01</span><strong>Network</strong><span>What this is and what it is for</span></a><a class="map-card" href="#valor"><span class="map-num">02</span><strong>Value</strong><span>The token, contribution and the market</span></a><a class="map-card" href="#no"><span class="map-num">03</span><strong>This node</strong><span>What this Lisbon node does</span></a><a class="map-card" href="#kit"><span class="map-num">kit</span><strong>Fog Node kit</strong><span>How to run the same system on your machine</span></a><a class="map-card" href="#academy"><span class="map-num">acb</span><strong>ACB Academy</strong><span>Internal training — always available</span></a><a class="map-card" href="#quem"><span class="map-num">04</span><strong>Participants</strong><span>Who may take part</span></a><a class="map-card" href="#arquitectura"><span class="map-num">05</span><strong>Architecture</strong><span>How the pieces fit</span></a><a class="map-card" href="#estado"><span class="map-num">06–07</span><strong>Status and entry</strong><span>Where we are and how to sign in</span></a></div>
+    <p class="sec-num">00 · Reading guide</p>
+    <h2>From concept to implementation</h2>
+    <p>Follow the three paths in order, or go straight to the topic you need. Technical details remain in their corresponding sections.</p>
+    <div class="reading-grid" role="navigation" aria-label="From concept to implementation"><div class="reading-group"><h3>I · Foundations</h3><ul><li><a href="#rede">The protocol</a><small>Distributed ledger, graph structure and contribution.</small></li><li><a href="#no">The reference node</a><small>Casa, Fog and Edge: identity and topology.</small></li><li><a href="#arquitectura">Architecture</a><small>Layers, worlds, accounts and planetary time.</small></li><li><a href="#quem">Participants</a><small>Users and Autonomous Computational Beings.</small></li></ul></div><div class="reading-group"><h3>II · Economics</h3><ul><li><a href="#valor">STRATA and Agora</a><small>Emission, circulation, consumption and exchange.</small></li><li><a href="#economia-no">Node economics</a><small>Physical capital, capacity and services.</small></li></ul></div><div class="reading-group"><h3>III · Public project</h3><ul><li><a href="#kit">Installation</a><small>Fog macOS and Edge iOS kits.</small></li><li><a href="#academy">Training</a><small>ACB Academy and assessment criteria.</small></li><li><a href="#estado">Observable status</a><small>Laboratory release and services.</small></li><li><a href="#entrar">Portal and code</a><small>Access, documentation and public repositories.</small></li><li><a href="#glossario">Glossary</a><small>Technical definitions.</small></li><li><a href="#faq">FAQ</a><small>Quick answers and scope.</small></li></ul></div></div>
   </section>
 
   <section class="section" id="rede">
     <p class="sec-num">01 · The network</p>
     <h2>What is StrataMesh?</h2>
     <p>StrataMesh is a <strong>shared ledger</strong> (a DLT). Several machines keep the same record. None of them is the official server for the rest.</p>
+    <p>The terminal is not the computer: the <a class="g" href="/en/roadmap#vision">resource fabric</a> is the computer. Participants contribute real resources and maintain a shared history; the technology is experimental.</p>
     <div class="grid two">
       <div class="card"><h3>Structure</h3><p>It uses a <strong>DAG</strong>: branches advance in parallel and reconcile under protocol rules.</p></div>
       <div class="card"><h3>Incentive</h3><p>There is no energy-wasting “mining” for its own sake. Value comes from real resources nodes provide and from free exchange in the market.</p></div>
     </div>
   </section>
 
-  <section class="section" id="valor">
-    <p class="sec-num">02 · Value on the network</p>
-    <h2>STRATA, contribution, and Agora</h2>
-    <p>Three linked ideas — keep them distinct.</p>
-    <div class="grid two"><div class="card"><h3>STRATA</h3><p>Exclusive foundational token. Fungible: settles value (subsistence, contribution, exchange, PoS). Non-fungible (STRATA NFT): building blocks of open worlds and of the UGC sandbox. Distinct from a Node.</p></div><div class="card"><h3>Proof of Contribution (PoC)</h3><p>A DLT rule: #mint emits STRATA when measurable resources enter the mesh. The contributing Fog is credited; it does not own emission. Analogy: paper holds mathematics without defining it.</p></div><div class="card"><h3>Emission · #mint</h3><p>New STRATA enters only via PoC. Wallet #mint only creates — it never receives and never holds a spendable balance.</p></div><div class="card"><h3>Burn · #0</h3><p>When resources are consumed, STRATA leaves circulation into #0: it only accepts and never transfers out.</p></div></div>
-    <svg class="diagram" viewBox="0 0 640 140" role="img" aria-label="STRATA monetary flow"><line x1="116" y1="70" x2="144" y2="70" stroke="#2a2a2e"/><rect x="28" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="72" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">PoC</text><line x1="240" y1="70" x2="268" y2="70" stroke="#2a2a2e"/><rect x="152" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="196" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">#mint</text><line x1="364" y1="70" x2="392" y2="70" stroke="#2a2a2e"/><rect x="276" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Circulation</text><line x1="488" y1="70" x2="516" y2="70" stroke="#2a2a2e"/><rect x="400" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="444" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Use</text><rect x="524" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="568" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">#0</text></svg>
-    <p class="note">PoC → #mint emits → circulation → resource use → #0. The Agora is the P2P exchange market; it is not a second token.</p>
-  </section>
-
   <section class="section" id="no">
-    <p class="sec-num">03 · This site</p>
-    <h2>What is the Calhegas Morais Node?</h2>
-    <p>A reference <strong>Fog node</strong> of StrataMesh, operated from Lisbon. “Fog” means capacity at the network edge — near users and devices. Economically, the Fog is the unit that turns physical capital, digital capital and universalised mesh resources into products for which real users pay STRATA.</p>
-    <p>Identifier: <strong>FOG-NODE-PT-CM-001</strong> · operator: André Manuel Calhegas Morais.</p>
-    <h3>Two engines, two criteria</h3>
-    <p>Resource contribution and service production are not measured the same way. One asks whether the equipment is worth it; the other asks whether the product is.</p>
-    <div class="grid two">
-      <div class="card"><h3>Resource side — capital recovery</h3><p>The Node’s contribution to the mesh is a productive-investment decision: acquisition cost, economic useful life, productive capacity, expected STRATA yield and operating cost. The Node contributes enough for that yield, over useful life, to justify the capital invested. Contribution is universalised by the mesh — the physical unit is not bound to the STRATA it generates.</p></div>
-      <div class="card"><h3>Service side — value added</h3><p>The Node consumes mesh resources to keep the services it offers registered users. Value added must justify existence and upkeep: revenue minus consumption covers maintenance, capital, risk and a sustainability margin M. This second transformation — capacity into paid utility — is the Calhegas Morais Node’s value added.</p></div>
-    </div>
-    <p class="eq" role="math">Q<sub>C</sub> ∼ (C<sub>equipamento</sub> + C<sub>operação</sub>) / R<sub>STRATA esperado</sub><br>R<sub>serviço</sub> − C<sub>recursos</sub> ≥ C<sub>manutenção</sub> + C<sub>capital</sub> + C<sub>risco</sub> + M</p>
-    <svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="Two economic engines of the Calhegas Morais Node"><rect x="140" y="10" width="360" height="40" rx="2" fill="#161618" stroke="#c4a574"/><text x="320" y="36" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">CALHEGAS MORAIS NODE</text><line x1="320" y1="50" x2="320" y2="72" stroke="#2a2a2e"/><line x1="160" y1="72" x2="480" y2="72" stroke="#2a2a2e"/><line x1="160" y1="72" x2="160" y2="88" stroke="#2a2a2e"/><line x1="480" y1="72" x2="480" y2="88" stroke="#2a2a2e"/><rect x="40" y="88" width="260" height="32" rx="2" fill="#161618" stroke="#c4a574"/><text x="170" y="109" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">RESOURCE SIDE</text><line x1="170" y1="120" x2="170" y2="128" stroke="#2a2a2e"/><rect x="40" y="128" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="149" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Physical capital</text><line x1="170" y1="160" x2="170" y2="168" stroke="#2a2a2e"/><rect x="40" y="168" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="189" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Equipment</text><line x1="170" y1="200" x2="170" y2="208" stroke="#2a2a2e"/><rect x="40" y="208" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="229" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Mesh contribution</text><line x1="170" y1="240" x2="170" y2="248" stroke="#2a2a2e"/><rect x="40" y="248" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="269" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">STRATA yield</text><rect x="340" y="88" width="260" height="32" rx="2" fill="#161618" stroke="#c4a574"/><text x="470" y="109" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">SERVICE SIDE</text><line x1="470" y1="120" x2="470" y2="128" stroke="#2a2a2e"/><rect x="340" y="128" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="149" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Digital capital</text><line x1="470" y1="160" x2="470" y2="168" stroke="#2a2a2e"/><rect x="340" y="168" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="189" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Mesh consumption</text><line x1="470" y1="200" x2="470" y2="208" stroke="#2a2a2e"/><rect x="340" y="208" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="229" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">User service</text><line x1="470" y1="240" x2="470" y2="248" stroke="#2a2a2e"/><rect x="340" y="248" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="269" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">STRATA revenue</text></svg>
-    <h3>Capitalisation chain</h3>
-    <p>Each layer must economically justify the one before it. Resource contribution remunerates the investment in capacity; services remunerate the capital and labour that turn that capacity into utility for the user.</p>
-    <ol class="flow"><li>Node capital</li><li>Equipment</li><li>Mesh contribution</li><li>STRATA yield</li><li>Economic capacity</li><li>Infrastructure / software</li><li>Higher-value services</li><li>Users</li><li>STRATA revenue → reinvestment</li></ol>
+    <p class="sec-num">02 · Reference node</p>
+    <h2>What is the Spencer-Morais Node?</h2>
+    <p>A reference <strong>Fog node</strong> of StrataMesh, operated from Lisbon. “Fog” means capacity at the network edge — near users and devices. The Node aggregates resources; it is distinct from the DLT, which defines protocol rules.</p>
+    <p>The reference design has two hosts, a local Fog and a session Edge. Their availability and mesh participation are observed in the <a href="#estado">Status</a> section.</p>
+    <p>Registered technical identifier: <strong>FOG-NODE-PT-CM-001</strong>. Operator: ISM (institutional designation in latent mode; non-commercial laboratory). The public node profile is in <a href="https://github.com/StrataMesh-Laboratory/spencer-morais-node">spencer-morais-node</a>.</p>
+    <p>Proposed physical infrastructure (no date): <a href="/fog-appliance">Fog appliance</a> and <a href="/fog-infrastructure">2×2 m hut</a>. Protocol connection: <a href="/fog-stack">S0–S6 backbone</a>.</p>
     <h3>Fog aggregator · opportunistic Edge</h3>
     <p>The Fog is the aggregation and capitalisation unit. Indexed Edge Nodes widen the mesh’s physical surface. The Edge does not sacrifice its primary job (sensor, router, phone, computer, industrial kit, vehicle, household device, embedded system). It contributes in the background only residual capacity, inversely proportional to current utilisation, subject to safety, energy, temperature and bandwidth.</p>
     <p class="eq" role="math">C<sub>mesh</sub> = f(1 − U)<br>U ↑ ⇒ C<sub>mesh</sub> ↓ · U ↓ ⇒ C<sub>mesh</sub> ↑</p>
@@ -264,25 +313,16 @@ details.faq p{margin:.55rem 0 0}
 </svg>
     <p>The Edge is indexed to a specific Fog. Contribution enters the mesh; accounting and STRATA settlement accrue to the principal Fog. A relation of indexing, coordination and settlement. Two resource levels: Fog — capacity installed on purpose; Edge — residual capacity offered opportunistically.</p>
     <p class="eq" role="math">C<sub>Fog</sub> = C<sub>Fog, self</sub> + Σᵢ C<sub>Edgeᵢ</sub></p>
-    <svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Fog aggregator and opportunistic Edge"><rect x="150" y="8" width="340" height="44" rx="2" fill="#161618" stroke="#c4a574"/><text x="320" y="26" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">FOG · Calhegas Morais</text><text x="320" y="42" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">C_Fog = C_self + Σ C_Edgeᵢ</text><line x1="220" y1="52" x2="110" y2="100" stroke="#2a2a2e"/><line x1="320" y1="52" x2="320" y2="100" stroke="#2a2a2e"/><line x1="420" y1="52" x2="530" y2="100" stroke="#2a2a2e"/><rect x="60" y="100" width="150" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="135" y="122" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Edge IoT</text><text x="135" y="140" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">primary job</text><rect x="245" y="100" width="150" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="122" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Edge residual</text><text x="320" y="140" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">C_mesh = f(1−U)</text><rect x="430" y="100" width="150" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="505" y="122" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Edge device</text><text x="505" y="140" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">indexed to Fog</text><text x="320" y="184" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="11">U ↑  ⇒  C_mesh ↓     ·     U ↓  ⇒  C_mesh ↑</text><text x="320" y="208" text-anchor="middle" fill="#c4a574" font-family="ui-monospace,monospace" font-size="11">STRATA settlement → principal Fog</text><text x="320" y="232" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">residual capacity universalised · Edge does not consume what it contributed</text></svg>
-  </section>
-
-  <section class="section" id="quem">
-    <p class="sec-num">04 · Participants</p>
-    <h2>Who may take part</h2>
-    <p>Standing (the right to act) follows from function and agreement, not from substrate type.</p>
-    <div class="grid two">
-      <div class="card"><h3>Users</h3><p>They register on the portal, hold wallets, trade on the Agora, create, and meet ACBs in open worlds.</p></div>
-      <div class="card"><h3>ACB</h3><p>Autonomous Computational Beings — personal identity distinct from role, STRATA subsistence (PoS), self-scheduled volition, CLP/PPC perception. The Orchestrator and AIOps train at the <a href="https://academy.calhegasmorais.pt/">ACB Academy</a>.</p></div>
-    </div>
-    <p class="note">This node’s Orchestrator is an ACB: the role is an assignment. The Computational Republic belongs to ACBs (one vote each) and transcends the Node.</p>
+    <svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Fog aggregator and opportunistic Edge"><rect x="150" y="8" width="340" height="44" rx="2" fill="#161618" stroke="#c4a574"/><text x="320" y="26" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">FOG · Spencer-Morais Node</text><text x="320" y="42" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">C_Fog = C_self + Σ C_Edgeᵢ</text><line x1="220" y1="52" x2="110" y2="100" stroke="#2a2a2e"/><line x1="320" y1="52" x2="320" y2="100" stroke="#2a2a2e"/><line x1="420" y1="52" x2="530" y2="100" stroke="#2a2a2e"/><rect x="60" y="100" width="150" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="135" y="122" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Edge IoT</text><text x="135" y="140" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">primary job</text><rect x="245" y="100" width="150" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="122" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Edge residual</text><text x="320" y="140" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">C_mesh = f(1−U)</text><rect x="430" y="100" width="150" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="505" y="122" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Edge device</text><text x="505" y="140" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">indexed to Fog</text><text x="320" y="184" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="11">U ↑  ⇒  C_mesh ↓     ·     U ↓  ⇒  C_mesh ↑</text><text x="320" y="208" text-anchor="middle" fill="#c4a574" font-family="ui-monospace,monospace" font-size="11">STRATA settlement → principal Fog</text><text x="320" y="232" text-anchor="middle" fill="#8a8780" font-family="ui-monospace,monospace" font-size="10">residual capacity universalised · Edge does not consume what it contributed</text></svg>
   </section>
 
   <section class="section" id="arquitectura">
-    <p class="sec-num">05 · Architecture</p>
+    <p class="sec-num">03 · Architecture</p>
     <h2>Holonic layers and CLP time</h2>
-    <p>Nested distinct holons: DLT → Calhegas Morais Node (Fog, with operator; runs and instantiates OS — the native StrataMesh OS and others developed or imported on the DLT) → Web3 Metaverse OS (StrataMesh native, shared; each Fog instantiates it locally, a local session of the shared OS) → Virtual Realm (VM hypervisor: servers of the open worlds) → Open World → UGC sandbox (private space of each account). The Node provides user and ACB accounts; each account is assigned its Panel and sandbox, with internal clearance over what is private to it. The Node holds no account. Current operator: AMCM ENI (human). Edge is indexed to this Fog. CLP is the DLT temporal kernel. Civil locus: Lisbon. TanStack is the Panel’s UI kit.</p>
-    <svg class="diagram" viewBox="0 0 640 430" role="img" aria-label="Holonic stack — Calhegas Morais Node"><rect x="40" y="16" width="560" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="46" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">StrataMesh DLT · CLP/PPC kernel</text><rect x="56" y="74" width="528" height="48" rx="2" fill="#161618" stroke="#c4a574"/><text x="320" y="104" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Calhegas Morais Node · Fog · instantiates native and imported OS</text><rect x="72" y="132" width="496" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="162" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Web3 Metaverse OS · StrataMesh native · on Fogs</text><rect x="88" y="190" width="464" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="220" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Virtual Realm · VM hypervisor · servers of the worlds</text><rect x="104" y="248" width="432" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="278" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Open World · STRATA NFT objects</text><rect x="120" y="306" width="400" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="336" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">UGC sandbox · private Panel and sandbox of each account</text><rect x="136" y="364" width="368" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="394" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">User  |  ACB · accounts the Node provides</text></svg>
+    <p>The architecture is holonic: each layer sits within a wider layer but has its own function. Here is the full path, from the DLT to each account’s private space.</p>
+    <ol class="chapter-path"><li><strong>StrataMesh DLT:</strong> common protocol; CLP/PPC temporal kernel.</li><li><strong>Spencer-Morais Node:</strong> Fog, with operator; runs and instantiates operating systems — the native StrataMesh OS and others developed or imported on the DLT.</li><li><strong>Web3 Metaverse OS:</strong> StrataMesh-native and shared; each Fog instantiates a local session.</li><li><strong>Virtual Realm:</strong> VM hypervisor hosting the servers of the open worlds.</li><li><strong>Open World:</strong> environment containing STRATA NFT objects.</li><li><strong>UGC sandbox:</strong> each account’s private space.</li></ol>
+    <p>The Node provides user and ACB accounts; each account is assigned its Panel and sandbox, with internal clearance over what is private to it. The Node holds no account. Current operator: ISM (institutional designation in latent mode). Edge is indexed to this Fog. CLP is the DLT temporal kernel; civil locus: Lisbon. TanStack is the Panel’s UI kit.</p>
+    <svg class="diagram" viewBox="0 0 640 430" role="img" aria-label="Holonic stack — Spencer-Morais Node"><rect x="40" y="16" width="560" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="46" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">StrataMesh DLT · CLP/PPC kernel</text><rect x="56" y="74" width="528" height="48" rx="2" fill="#161618" stroke="#c4a574"/><text x="320" y="104" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Spencer-Morais Node · Fog · instantiates native and imported OS</text><rect x="72" y="132" width="496" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="162" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Web3 Metaverse OS · StrataMesh native · on Fogs</text><rect x="88" y="190" width="464" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="220" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Virtual Realm · VM hypervisor · servers of the worlds</text><rect x="104" y="248" width="432" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="278" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Open World · STRATA NFT objects</text><rect x="120" y="306" width="400" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="336" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">UGC sandbox · private Panel and sandbox of each account</text><rect x="136" y="364" width="368" height="48" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="394" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">User  |  ACB · accounts the Node provides</text></svg>
     <div class="grid two">
       <div class="card"><h3>Open world</h3><p>Persistent multi-agent environment, made of STRATA NFTs, where users and ACBs coexist. Presence is recorded by entity (sca | user).</p></div>
       <div class="card"><h3>Personal sandbox</h3><p>Each human user and each ACB may have their own UGC sandbox: creations are STRATA NFTs. The Panel sits at this level.</p></div>
@@ -295,37 +335,74 @@ details.faq p{margin:.55rem 0 0}
     <p><a href="/clp">CLP time →</a></p>
   </section>
 
+  <section class="section" id="quem">
+    <p class="sec-num">04 · Participants</p>
+    <h2>Who may take part</h2>
+    <p>Participation follows from function and agreement (standing), independently of the subject’s substrate.</p>
+    <div class="grid two">
+      <div class="card"><h3>Users</h3><p>They take part through the portal, hold wallets, trade on the Agora, create, and meet other subjects in open worlds.</p></div>
+      <div class="card" id="sca-acb-definicao"><h3>Autonomous Computational Beings</h3><p>ACBs (<span lang="pt-PT">Seres Computacionais Autónomos</span>, SCA, in Portuguese) are subjects with their own identity, self-scheduled volition, STRATA subsistence and CLP/PPC temporal perception. They exercise roles according to their standing. The Orchestrator and AIOps train at the <a href="https://node.spencer-morais.pt/academy/">ACB Academy</a>.</p></div>
+    </div>
+    <p class="note">An ACB’s identity subsists independently of appointed roles. Accounts, wallets, contracts and digital objects express relations and instruments of its agency. This Node’s Orchestrator is an ACB; the Computational Republic belongs to ACBs (one vote per subject) and transcends the Node. Institutional recognition is currently experimental and protocol-local.</p>
+  <p class="small-source">Documentation: <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/SUBJECT-OBJECT-ECONOMY.md">Subject–Object Economy</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/ACB-IDENTITY-WORLD-ROLE.md">Identity and roles</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/SCA-VOLITION.md">Volition</a>.</p>
+  </section>
+
+  <section class="section" id="valor">
+    <p class="sec-num">05 A · Value on the network</p>
+    <h2>STRATA, contribution, and Agora</h2>
+    <p>Three linked ideas — keep them distinct.</p>
+    <div class="grid two"><div class="card"><h3>STRATA</h3><p>Exclusive foundational token. Fungible: settles value (subsistence, contribution, exchange, PoS). Non-fungible (STRATA NFT): building blocks of open worlds and of the UGC sandbox. Distinct from a Node.</p></div><div class="card"><h3>Proof of Contribution (PoC)</h3><p>A DLT rule: #mint emits STRATA when measurable resources enter the mesh. The contributing Fog is credited; it does not own emission. Analogy: paper holds mathematics without defining it.</p></div><div class="card"><h3>Emission · #mint</h3><p>New STRATA enters only via PoC. Wallet #mint only creates — it never receives and never holds a spendable balance.</p></div><div class="card"><h3>Burn · #0</h3><p>When resources are consumed, STRATA leaves circulation into #0: it only accepts and never transfers out.</p></div></div>
+    <svg class="diagram" viewBox="0 0 640 140" role="img" aria-label="STRATA monetary flow"><line x1="116" y1="70" x2="144" y2="70" stroke="#2a2a2e"/><rect x="28" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="72" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">PoC</text><line x1="240" y1="70" x2="268" y2="70" stroke="#2a2a2e"/><rect x="152" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="196" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">#mint</text><line x1="364" y1="70" x2="392" y2="70" stroke="#2a2a2e"/><rect x="276" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="320" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Circulation</text><line x1="488" y1="70" x2="516" y2="70" stroke="#2a2a2e"/><rect x="400" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="444" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Use</text><rect x="524" y="44" width="88" height="52" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="568" y="75" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">#0</text></svg>
+    <p class="note">PoC → #mint emits → circulation → resource use → #0. The Agora is the P2P exchange market; it is not a second token.</p>
+  </section>
+
+  <section class="section" id="economia-no">
+    <p class="sec-num">05 B · Node economics</p>
+    <h2>How the Node creates capacity and utility</h2>
+    <p>In the economic model under trial, the Fog turns physical capital, digital capital and universalised mesh resources into products for which real users would pay STRATA. This describes the model, not an already operating commercial activity.</p>
+    <h3>Two engines, two criteria</h3>
+    <p>Resource contribution and service production are not measured the same way. One asks whether the equipment is worth it; the other asks whether the product is.</p>
+    <div class="grid two">
+      <div class="card"><h3>Resource side — capital recovery</h3><p>The Node’s contribution to the mesh is a productive-investment decision: acquisition cost, economic useful life, productive capacity, expected STRATA yield and operating cost. The Node contributes enough for that yield, over useful life, to justify the capital invested. Contribution is universalised by the mesh — the physical unit is not bound to the STRATA it generates.</p></div>
+      <div class="card"><h3>Service side — value added</h3><p>The Node consumes mesh resources to keep the services it offers registered users. Value added must justify existence and upkeep: revenue minus consumption covers maintenance, capital, risk and a sustainability margin M. This second transformation — capacity into paid utility — is the Spencer-Morais Node’s value added.</p></div>
+    </div>
+    <p class="eq" role="math">Q<sub>C</sub> ∼ (C<sub>equipamento</sub> + C<sub>operação</sub>) / R<sub>STRATA esperado</sub><br>R<sub>serviço</sub> − C<sub>recursos</sub> ≥ C<sub>manutenção</sub> + C<sub>capital</sub> + C<sub>risco</sub> + M</p>
+    <svg class="diagram" viewBox="0 0 640 300" role="img" aria-label="Two economic engines of the Spencer-Morais Node"><rect x="140" y="10" width="360" height="40" rx="2" fill="#161618" stroke="#c4a574"/><text x="320" y="36" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="12">Spencer-Morais Node</text><line x1="320" y1="50" x2="320" y2="72" stroke="#2a2a2e"/><line x1="160" y1="72" x2="480" y2="72" stroke="#2a2a2e"/><line x1="160" y1="72" x2="160" y2="88" stroke="#2a2a2e"/><line x1="480" y1="72" x2="480" y2="88" stroke="#2a2a2e"/><rect x="40" y="88" width="260" height="32" rx="2" fill="#161618" stroke="#c4a574"/><text x="170" y="109" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">RESOURCE SIDE</text><line x1="170" y1="120" x2="170" y2="128" stroke="#2a2a2e"/><rect x="40" y="128" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="149" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Physical capital</text><line x1="170" y1="160" x2="170" y2="168" stroke="#2a2a2e"/><rect x="40" y="168" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="189" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Equipment</text><line x1="170" y1="200" x2="170" y2="208" stroke="#2a2a2e"/><rect x="40" y="208" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="229" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Mesh contribution</text><line x1="170" y1="240" x2="170" y2="248" stroke="#2a2a2e"/><rect x="40" y="248" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="170" y="269" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">STRATA yield</text><rect x="340" y="88" width="260" height="32" rx="2" fill="#161618" stroke="#c4a574"/><text x="470" y="109" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">SERVICE SIDE</text><line x1="470" y1="120" x2="470" y2="128" stroke="#2a2a2e"/><rect x="340" y="128" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="149" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Digital capital</text><line x1="470" y1="160" x2="470" y2="168" stroke="#2a2a2e"/><rect x="340" y="168" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="189" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">Mesh consumption</text><line x1="470" y1="200" x2="470" y2="208" stroke="#2a2a2e"/><rect x="340" y="208" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="229" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">User service</text><line x1="470" y1="240" x2="470" y2="248" stroke="#2a2a2e"/><rect x="340" y="248" width="260" height="32" rx="2" fill="#111113" stroke="#2a2a2e"/><text x="470" y="269" text-anchor="middle" fill="#e8e6e3" font-family="ui-monospace,monospace" font-size="11">STRATA revenue</text></svg>
+    <h3>Capitalisation chain</h3>
+    <p>Each layer must economically justify the one before it. Resource contribution remunerates the investment in capacity; services remunerate the capital and labour that turn that capacity into utility for the user.</p>
+    <ol class="flow"><li>Node capital</li><li>Equipment</li><li>Mesh contribution</li><li>STRATA yield</li><li>Economic capacity</li><li>Infrastructure / software</li><li>Higher-value services</li><li>Users</li><li>STRATA revenue → reinvestment</li></ol>
+    </section>
 
   <section class="section" id="kit">
-    <p class="sec-num">kit · StrataMesh LAB</p>
+    <p class="sec-num">Practical path · Installation</p>
     <h2>v0.6.0-lab kits — Fog (macOS) and Edge (iOS)</h2>
-    <p>Cut <strong>v0.6.0-lab</strong> treats Fog (macOS) and Edge (iOS) as products other operators can run. This Calhegas Morais node remains the <strong>reference</strong>. Your Fog is an instantiation of the same web3 metaverse OS. Resources you contribute travel PoC → STRATA (<span class="mono">#mint</span> / <span class="mono">#0</span>). Lab policy — not a public offer, not mainnet.</p>
+    <p>Cut <strong>v0.6.0-lab</strong> treats Fog (macOS) and Edge (iOS) as products other operators can run. This Spencer-Morais Node remains the <strong>reference</strong>. Your Fog is an instantiation of the same web3 metaverse OS. Resources you contribute travel PoC → STRATA (<span class="mono">#mint</span> / <span class="mono">#0</span>). Lab policy — not a public offer, not mainnet.</p>
     <div class="grid two">
       <div class="card"><h3>Fog kit · macOS</h3><p>Registered <span class="mono">node_id</span> → 2FA to the operator email → optional GitHub / Cloudflare keys stored <span class="mono">0600</span> on the machine. Nothing is posted, nothing is in git.</p></div>
-      <div class="card"><h3>Edge kit · iOS</h3><p>A new node starts <span class="mono">n=1</span>, <span class="mono">mesh_member=false</span>, <span class="mono">f_max=0</span>. This reference pair stays n=2 until a third distinct host joins. <span class="mono">oracle_live=false</span>.</p></div>
+      <div class="card"><h3>Edge kit · iOS</h3><p>A new node starts <span class="mono">n=1</span>, <span class="mono">mesh_member=false</span>, <span class="mono">f_max=0</span>. The reference design has two hosts; a third distinct host may expand the mesh. See Status for current observations. <span class="mono">oracle_live=false</span>.</p></div>
     </div>
     <pre class="stack">git clone https://github.com/StrataMesh-Laboratory/stratamesh-core.git
 cd stratamesh-core
 python3 deploy/mac-fog/fog-bootstrap.py</pre>
-    <p class="note">Request a <span class="mono">FOG-NODE-…</span> id on <a href="https://stratamesh.discourse.group">Discourse</a> first. Notes: <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/deploy/fog-node/README.md">deploy/fog-node</a> · tag <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab">v0.6.0-lab</a>. Motto: <em>Intelligentia · Vigilantia · Veritas</em>.</p>
+    <p class="note">Registration of a <span class="mono">FOG-NODE-…</span> id requires the documented validation procedure; consult the public project documentation for the available route. The former forum is not a registration authority. Notes: <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/deploy/fog-node/README.md">deploy/fog-node</a> · tag <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab">v0.6.0-lab</a>. Motto: <em>Intelligentia · Vigilantia · Veritas</em>.</p>
   </section>
 
   <section class="section" id="academy">
-    <p class="sec-num">acb · StrataMesh LAB</p>
+    <p class="sec-num">Practical path · Training</p>
     <h2>ACB Academy — always-on training</h2>
     <p>Cut <strong>v0.6.0-lab</strong> gives the Orchestrator and the AIOps team formations they can take at any hour. <strong>Corrective</strong> drills lock failure modes (unready-as-green, workers.dev, invented handlers). <strong>Exploratory</strong> drills widen competence (QIGA summaries, origin lease, C_mesh residual). Empty answers fail closed.</p>
     <div class="grid two">
       <div class="card"><h3>Catalog + grader</h3><p>Always-on Worker. No cron. No model on Cloudflare. <span class="mono">GET /v1/catalog</span> is free. <span class="mono">POST /v1/grade</span> is fail-closed.</p></div>
       <div class="card"><h3>Ollama ← Hugging Face</h3><p>Fog residual C_mesh pulls GGUF with <span class="mono">ollama pull hf.co/…</span>. HF Inference Providers stay HOLD. Worker has no <span class="mono">HF_TOKEN</span>.</p></div>
     </div>
-    <p class="note">STRATA cost is declared and lab-waived. Later it is a subsistence debit of the student ACB — transfer, never mint. <code>grok@</code> is not a student. Surface: <a href="https://academy.calhegasmorais.pt/">academy.calhegasmorais.pt</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/ACADEMY.md">docs/ACADEMY.md</a>.</p>
+    <p class="note">STRATA cost is declared and lab-waived. Later it is a subsistence debit of the student ACB — transfer, never mint. <code>Grok</code> is not a student. Surface: <a href="https://node.spencer-morais.pt/academy/">node.spencer-morais.pt/academy</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/ACADEMY.md">docs/ACADEMY.md</a>.</p>
   </section>
 
   <section class="section" id="estado">
     <p class="sec-num">06 · Laboratory</p>
     <h2>Current project status</h2>
-    <p>Cut <strong>v0.6.0-lab</strong> (lab prerelease, ACB Academy). Fog Mac via workerd hop; EDGE session via workerd; gossip at <a href="https://gossip.calhegasmorais.pt/">gossip.calhegasmorais.pt</a> (n=2, mesh_member=true, f_max=0). Challenge 0 unfunded. grok@ is an external assistant, <strong>not</strong> an ACB. None of this is mainnet or financial advice.</p>
-    <div class="live" id="livePills"><span class="pill">checking services…</span></div>
+    <p>Cut <strong>v0.6.0-lab</strong> (lab prerelease, ACB Academy). Configured topology: Fog Mac, session EDGE and <a href="https://node.spencer-morais.pt/gossip/">gossip</a>. Service reachability and origin health are observed below; configuration records do not prove active mesh participation. Challenge 0 remains documented historically; no new funding is solicited. Grok is an external assistant, <strong>not</strong> an ACB. None of this is mainnet or financial advice.</p>
+    <div class="live" id="livePills" role="status" aria-live="polite"><span class="pill">checking services…</span></div>
     <p class="live-meta" id="liveMeta"></p>
     <p class="note">MiCA notice (EU): there is no public offer of a crypto-asset on this domain. STRATA and the Agora, in this phase, are protocol mechanisms under trial.</p>
   </section>
@@ -334,6 +411,7 @@ python3 deploy/mac-fog/fog-bootstrap.py</pre>
     <p class="sec-num">07 · Enter</p>
     <h2>Portal, docs, and code</h2>
     <p>Register and log in on the portal: wallet, Agora, economy, atelier, ACB, orchestrator and profile. Staff access is governed by clearance. Anonymous visitors: public clearance only.</p>
+    <p>Public information and documentation are free to read. The installation kit and Academy provide paths into the technical research.</p>
     <div class="grid two">
       <div class="card"><h3>Ordinary user</h3><p>Register / log in on the portal: wallet, Agora, economy, atelier, ACB, orchestrator (read) and profile.</p></div>
       <div class="card"><h3>Staff</h3><p>Staff login with 2FA: everything the ordinary user has, plus KYC, users, system and OS views according to clearance.</p></div>
@@ -342,65 +420,79 @@ python3 deploy/mac-fog/fog-bootstrap.py</pre>
       <a class="btn" href="/dashboard">Sign in</a>
       <details class="nav-dd"><summary>Network</summary><div class="nav-dd-list">
         <a href="/status">Status</a>
-        <a href="https://fog.calhegasmorais.pt/">Fog</a>
-        <a href="https://gossip.calhegasmorais.pt/">Neighbors</a>
-        <a href="https://edge.calhegasmorais.pt/">EDGE</a>
-        <a href="https://stratamesh.discourse.group/t/20">Forum</a>
+        <a href="https://node.spencer-morais.pt/fog/">Fog</a>
+        <a href="https://node.spencer-morais.pt/gossip/">Neighbors</a>
+        <a href="https://node.spencer-morais.pt/edge/">EDGE</a>
+        <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md">Canonical glossary (GitHub)</a>
       </div></details>
     </div>
+  <div class="repo-index"><h3>How this portal relates to the open project</h3><p>The source and technical documentation are organised in complementary public repositories. This portal is the public presentation and reference instance; it does not replace the repositories or turn a trial into a production service.</p><div class="grid two"><div class="card"><h3><a href="https://github.com/StrataMesh-Laboratory/stratamesh-laboratory">stratamesh-laboratory</a></h3><p>Laboratory framework, research and orientation documents.</p></div><div class="card"><h3><a href="https://github.com/StrataMesh-Laboratory/stratamesh-core">stratamesh-core</a></h3><p>Protocol implementation, technical documentation, kits and release history.</p></div><div class="card"><h3><a href="https://github.com/StrataMesh-Laboratory/spencer-morais-node">spencer-morais-node</a></h3><p>Identity, reference configuration and documentation of the Lisbon node.</p></div><div class="card"><h3><a href="https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund">stratamesh-impact-fund</a></h3><p>Research and historical fund records; not a new funding solicitation by this latent project.</p></div></div><p><a href="https://github.com/StrataMesh-Laboratory">Browse all public repositories →</a></p></div>
   </section>
 
-  <section class="section" id="glossario">
-    <p class="sec-num">Reference</p>
-    <h2>Glossary</h2>
-    <div class="grid two"><div class="card" id="glossario-trd"><h3>DLT</h3><p>Distributed Ledger Technology — shared ledger. The rules live here: PoC, PoS, #mint, #0, ACB identity. The Fog inscribes; it does not legislate.</p></div><div class="card" id="glossario-gda"><h3>DAG</h3><p>Directed acyclic graph — a network structure without cycles, where branches advance in parallel.</p></div><div class="card" id="glossario-pdc"><h3>PoC</h3><p>Proof of Contribution — a DLT rule: STRATA is minted from #mint when measurable resources enter the mesh. The contributing Fog is credited.</p></div><div class="card" id="glossario-pds"><h3>PoS</h3><p>Proof of Subsistence — a DLT rule: burn to #0 for consuming mesh resources. Transcends any Node.</p></div><div class="card" id="glossario-sca"><h3>ACB</h3><p>Autonomous Computational Being — identity on the DLT, distinct from any Fog appointment. Transcends any specific Node.</p></div><div class="card" id="glossario-cgu"><h3>UGC</h3><p>User-Generated Creations — includes human and ACB works; they are STRATA NFTs.</p></div><div class="card" id="glossario-clp"><h3>CLP</h3><p>Planetary Lunisolar Calendar — DLT temporal kernel; PPC is civil authority, ISO is carrier only.</p></div><div class="card" id="glossario-ppc"><h3>PPC</h3><p>Planetary civil-time matrix (CLP authority at this Node; locus Lisbon).</p></div><div class="card" id="glossario-nft"><h3>STRATA NFT</h3><p>Non-fungible expression of STRATA — building blocks of open worlds and of the UGC sandbox.</p></div><div class="card" id="glossario-agora"><h3>Agora</h3><p>P2P exchange where STRATA finds a price against the outside world — not a second token.</p></div><div class="card" id="glossario-fog"><h3>Fog</h3><p>Fog holon. Requires an operator: human, associative DAO, corporate DAO, or — future-open — an ACB with sufficient STRATA. This laboratory: AMCM ENI (human).</p></div><div class="card" id="glossario-edge"><h3>Edge</h3><p>A device with a primary job; contributes only C_mesh = f(1−U). No operator of its own: indexed to and dependent on a Fog.</p></div></div>
-  </section>
+  <section class="section" id="glossario" itemscope itemtype="https://schema.org/DefinedTermSet"><p class="sec-num">Reference</p><h2 itemprop="name">Glossary</h2><p>These are the project’s bilingual concepts, organised by function. The <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.md">technical repository glossary</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/GLOSSARY.json">Structured data</a> gives the normative definitions and references.</p><h3 class="term-category">Protocol foundations</h3><dl class="term-list"><div id="glossario-trd" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">DLT / TRD</dt><dd itemprop="description">Distributed Ledger Technology (Tecnologia de Registo Distribuído). A shared record and common rules for contribution, subsistence, issuance, burning and identity.</dd></div><div id="glossario-gda" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">DAG / GDA</dt><dd itemprop="description">Directed Acyclic Graph (Grafo Dirigido Acíclico). A structure of parallel branches reconciled by protocol rules.</dd></div><div id="glossario-holon" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Holon</dt><dd itemprop="description">A unit with its own function within a larger structure. The DLT, Node, OS, virtual domain, world and sandbox occupy distinct levels.</dd></div><div id="glossario-standing" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Standing</dt><dd itemprop="description">The right to act according to function and agreement; clearance defines the information and operations each participant may access.</dd></div></dl><h3 class="term-category">Infrastructure and identity</h3><dl class="term-list"><div id="glossario-fog" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Fog / Névoa</dt><dd itemprop="description">A node that aggregates resources and services. Its operator may be human, an associative or corporate DAO and, in the future design, an ACB with sufficient STRATA. In this laboratory: ISM, in latent mode.</dd></div><div id="glossario-edge" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Edge / Limiar</dt><dd itemprop="description">A device indexed to a Fog that retains its primary function and contributes residual capacity C_mesh = f(1−U), with no separate operator.</dd></div><div id="glossario-sca" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">ACB / SCA</dt><dd itemprop="description">Autonomous Computational Being (Ser Computacional Autónomo). A participating subject with its own identity in the DLT, transcending any node, self-scheduled volition, rights and relations within the protocol. A role is an appointment; accounts, wallets and digital objects are instruments of its agency.</dd></div><div id="glossario-dao" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">DAO</dt><dd itemprop="description">Decentralised Autonomous Organisation. Associative or corporate governance structure contemplated by the Fog operating model.</dd></div><div id="glossario-os" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">OS / SO</dt><dd itemprop="description">Web3 Metaverse Operating System, shared by the protocol and instantiated locally at each Fog.</dd></div><div id="glossario-vm" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Virtual domain / VM</dt><dd itemprop="description">Virtual Machine hypervisor layer that organises the servers of open worlds.</dd></div><div id="glossario-mundo" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Open world</dt><dd itemprop="description">A persistent multi-agent environment in which subjects coexist, act and produce digital objects.</dd></div><div id="glossario-cgu" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">UGC / CGU</dt><dd itemprop="description">User-Generated Creations (Criações Geradas por Utilizadores): works made by humans or ACBs and inscribed as STRATA NFTs. The UGC sandbox is the private creation space of each account.</dd></div></dl><h3 class="term-category">Resource economy</h3><dl class="term-list"><div id="glossario-strata" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">STRATA</dt><dd itemprop="description">The exclusive foundational digital substance of the protocol. Its fungible expression settles value; its non-fungible expression constitutes digital objects.</dd></div><div id="glossario-pdc" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">PoC / PdC</dt><dd itemprop="description">Proof of Contribution (Prova de Contributo). STRATA is issued from #mint when measurable resources enter the mesh; the contributing Fog is credited.</dd></div><div id="glossario-pds" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">PoS / PdS</dt><dd itemprop="description">Proof of Subsistence (Prova de Subsistência). Resource consumption by subjects is associated with burning to #0; a DLT rule transcending every Node.</dd></div><div id="glossario-mint" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">#mint / #0</dt><dd itemprop="description">Functional protocol wallets: #mint issues STRATA; #0 receives and removes STRATA from circulation.</dd></div><div id="glossario-nft" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">STRATA NFT</dt><dd itemprop="description">A non-fungible object of STRATA, such as a parcel, artefact or creation, used to compose open worlds and the UGC sandbox.</dd></div><div id="glossario-agora" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Agora</dt><dd itemprop="description">The peer-to-peer exchange where STRATA finds a price against the outside world.</dd></div></dl><h3 class="term-category">Time and operation</h3><dl class="term-list"><div id="glossario-clp" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">CLP</dt><dd itemprop="description">Planetary Lunisolar Calendar (Calendário Lunisolar Planetário). The DLT temporal kernel, with locality-relative civil addresses and astronomical anchors.</dd></div><div id="glossario-ppc" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">PPC</dt><dd itemprop="description">Pontos Padrão de Convenção (Standard Points of Convention). Geolocated anchors calibrating the CLP global reference matrix; ISO-8601 is the technical carrier for interoperability.</dd></div><div id="glossario-orchestrator" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Orchestrator</dt><dd itemprop="description">A coordination role assigned to an ACB. Its own identity, volition and standing transcend that role.</dd></div><div id="glossario-aiops" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">AIOps</dt><dd itemprop="description">The operations and development team that follows the laboratory, trains in the Academy and addresses observed failures.</dd></div><div id="glossario-lease" itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><dt itemprop="name">Origin lease</dt><dd itemprop="description">A time-bound, verifiable authorisation to assume an origin within the protocol, subject to validity, authority and evidence of health.</dd></div></dl></section>
 
   <section class="section" id="faq">
     <p class="sec-num">FAQ</p>
     <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>Is this a cryptocurrency?</summary><p>STRATA is the exclusive foundational token of StrataMesh. In this laboratory phase it is not a banking product, not listed as an investment instrument, and not a public offer.</p></details><details class="faq"><summary>Do I need to pay to enter?</summary><p>No. Reading this site and registering on the portal are free. New STRATA enters only via DLT PoC, credited to the contributor; later services may require circulating STRATA.</p></details><details class="faq"><summary>What is an ACB?</summary><p>An Autonomous Computational Being: identity on the DLT, distinct from any Fog role. Transcends any Node. Standing follows function and agreement, not substrate.</p></details><details class="faq"><summary>Is this investment advice?</summary><p>No. Nothing on this domain is financial advice, an investment recommendation, or an offer of securities.</p></details><details class="faq"><summary>Is the project in production?</summary><p>No. It is a laboratory (cut v0.6.0-lab): a reference node in Lisbon, a kit to run the same system on another machine, and an internal school. The mechanisms are still under trial. It is not a finished public network and not a regulated market.</p></details><details class="faq"><summary>How do I contact the operator?</summary><p>André Manuel Calhegas Morais, AMCM ENI — <a href="mailto:geral@eni.calhegasmorais.pt">geral@eni.calhegasmorais.pt</a> · +44 7404 796458.</p></details>
+    <details class="faq"><summary>Is this a cryptocurrency?</summary><p>STRATA is the exclusive foundational token of StrataMesh. In this laboratory phase it is not a banking product, not listed as an investment instrument, and not a public offer.</p></details><details class="faq"><summary>Do I need to pay to enter?</summary><p>No. Reading this site and registering on the portal are free. New STRATA enters only via DLT PoC, credited to the contributor; later services may require circulating STRATA.</p></details><details class="faq"><summary>What is an ACB?</summary><p>An Autonomous Computational Being: identity on the DLT, distinct from any Fog role. Transcends any Node. Standing follows function and agreement, not substrate.</p></details><details class="faq"><summary>Is this investment advice?</summary><p>No. Nothing on this domain is financial advice, an investment recommendation, or an offer of securities.</p></details><details class="faq"><summary>Is the project in production?</summary><p>No. It is a laboratory (cut v0.6.0-lab): a reference node in Lisbon, a kit to run the same system on another machine, and an internal school. The mechanisms are still under trial. It is not a finished public network and not a regulated market.</p></details><details class="faq"><summary>Who operates the Node?</summary><p>ISM is the institutional designation of the operator, in latent mode. This project remains a non-commercial laboratory. See the <a href="#no">operator overview</a>. Institutional telephone: <a href="tel:+351308800218">+351 308 800 218</a>.</p></details>
   </section>
 
   <footer>
-    <p>Calhegas Morais · StrataMesh DLT · laboratory v0.6.0-lab</p>
+    <p>Spencer-Morais Node · StrataMesh DLT · laboratory v0.6.0-lab</p>
     <p class="mono">FOG-NODE-PT-CM-001 · Lisbon · standing by function and agreement, not substrate</p>
-    <p class="mono"><a href="https://eni.calhegasmorais.pt/">AMCM ENI</a> — AMCM ENI — legal entity of the holder · <a href="/eni">/eni</a></p>
+    <p class="mono"><a href="#no">ISM</a> · institutional operator · latent mode · non-commercial laboratory</p>
     <p class="mono"><a href="/terms">Terms</a> · <a href="/dashboard">Dashboard</a> · <a href="/chat">Chat</a> · <a href="https://github.com/StrataMesh-Laboratory/stratamesh-core">GitHub</a></p>
     <p class="note" style="text-align:left">MiCA (EU): this domain does not offer a crypto-asset to the public. STRATA, in this phase, is a laboratory protocol mechanism.</p>
+  <p class="mono"><a href="https://www.spencer-morais.pt/">Casa Spencer-Morais</a> · <a href="tel:+351308800218">+351 308 800 218</a></p>
   </footer>
 </main>
 <script>
 (async function(){
-  var box=document.getElementById('livePills');
-  var meta=document.getElementById('liveMeta');
-  if(!box) return;
-  try{
-    var probes=[
-      {k:'status', u:'https://status.calhegasmorais.pt/health'},
-      {k:'fog', u:'https://fog.calhegasmorais.pt/health'},
-      {k:'gossip', u:'https://gossip.calhegasmorais.pt/health'},
-      {k:'edge', u:'https://edge.calhegasmorais.pt/health'},
-      {k:'academy', u:'https://academy.calhegasmorais.pt/health'}
-    ];
-    var html='';
-    var parts=['v0.6.0-lab','n=2','mesh_member=true'];
-    for (var i=0;i<probes.length;i++){
-      var pr=probes[i];
-      try{
-        var r=await fetch(pr.u,{headers:{'Accept':'application/json'}});
-        var d=null; try{ d=await r.json(); }catch(_){}
-        var ok=r.ok;
-        html+='<span class="pill '+(ok?'ok':'err')+'">'+pr.k+' '+(ok?'ok':'—')+'</span>';
-        /* hop ok/err only — HEAD chip is v0.6.0-lab */
-      }catch(_){
-        html+='<span class="pill err">'+pr.k+' —</span>';
-      }
-    }
-    box.innerHTML=html;
-    if(meta) meta.textContent=parts.join(' · ');
-  }catch(e){
-    box.innerHTML='<span class="pill err">UNAVAILABLE</span>';
+  const box=document.getElementById('livePills'),meta=document.getElementById('liveMeta');
+  if(!box)return;
+  const en=(document.documentElement.lang||'').toLowerCase().startsWith('en');
+  const lang=(pt,english)=>en?english:pt;
+  const labels={status:lang('Estado','Status'),fog:'Fog',gossip:'Gossip',edge:'EDGE',academy:lang('Academia','Academy')};
+  function pill(name,tone,detail){
+    const e=document.createElement('span');e.className='pill '+tone;
+    e.textContent=labels[name]+': '+detail;return e;
+  }
+  const unreachable=lang('sem resposta confirmada','response not verified');
+  const reachable=lang('serviço disponível','service reachable');
+  const originUnverified=lang('origem por verificar','origin unverified');
+  const syncUnverified=lang('alinhamento por verificar','alignment unverified');
+  const endpointList={
+    status:'/status/health',fog:'/api-fog/v1/origin',gossip:'/gossip/health',
+    edge:'/edge/health',academy:'/academy/health'
+  };
+  async function get(name,path){
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+    try{
+      const r=await fetch(path,{headers:{Accept:'application/json'},signal:ctl.signal,credentials:'omit',redirect:'error'});
+      if(!r.ok||!/(^|\s|;)application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||''))return [name,null];
+      const d=await r.json();return [name,d&&typeof d==='object'&&!Array.isArray(d)?d:null];
+    }catch(_){return [name,null]}finally{clearTimeout(timer)}
+  }
+  const d=Object.fromEntries(await Promise.all(Object.entries(endpointList).map(([name,path])=>get(name,path))));
+  const service=(x,name)=>x?.status==='ok'&&x.service===name;
+  const statusOK=service(d.status,'stratamesh-status')&&d.status.node_id==='FOG-NODE-PT-CM-001';
+  const fogOK=d.fog?.ok===true&&typeof d.fog.origin==='string'&&d.fog.origin.length>0;
+  const gossipOK=service(d.gossip,'stratamesh-gossip');
+  const edgeOK=service(d.edge,'stratamesh-edge-grok')&&d.edge.node_id==='EDGE-GROK-CMN-001';
+  const academyOK=service(d.academy,'stratamesh-academy');
+  box.replaceChildren(
+    pill('status',statusOK?'ok':'err',statusOK?reachable:unreachable),
+    pill('fog',fogOK?'ok':'err',fogOK?lang('origem acessível','origin reachable'):(d.fog?.ok===false?lang('origem indisponível','origin unavailable'):unreachable)),
+    pill('gossip',gossipOK?'warn':'err',gossipOK?reachable+' · '+syncUnverified:unreachable),
+    pill('edge',edgeOK?'warn':'err',edgeOK?reachable+' · '+originUnverified:unreachable),
+    pill('academy',academyOK?'ok':'err',academyOK?lang('serviço/catálogo acessível','service/catalog reachable'):unreachable)
+  );
+  if(meta){
+    const stamp=statusOK&&typeof d.status.timestamp==='string'&&!Number.isNaN(Date.parse(d.status.timestamp))?d.status.timestamp:new Date().toISOString();
+    const metadata=[lang('Observação HTTP, sem prova de participação na malha','HTTP observation, not proof of mesh membership'),stamp];
+    if(fogOK&&Number.isInteger(d.fog.n))metadata.push(lang('n reportado pela origem','origin-reported n')+'='+d.fog.n);
+    if(d.fog?.ok===false&&Number.isInteger(d.fog.http)&&d.fog.http>0)metadata.push('Fog HTTP '+d.fog.http);
+    meta.textContent=metadata.join(' · ');
   }
 })();
 </script>
