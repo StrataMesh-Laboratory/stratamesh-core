@@ -39,6 +39,20 @@ for p in dst.rglob('*.html'):
  s=p.read_text();t=s
  for a,b in {'stratamesh-iot':'/iot','stratamesh-sca-ml':'/sca-ml','stratamesh-dao':'/dao','stratamesh-gate':'/gate','stratamesh-spa':''}.items():t=t.replace('https://'+a+'.stratamesh.workers.dev',N+b)
  if s!=t:p.write_text(t)
+# Presentation-only institutional naming: preserve legal names, registered mailboxes,
+# protocol IDs, AUTH cookie domains, origin allowlists and terms version.
+for rel in ('portal-en.html','portal-pt.html','dashboard.html','en/portal.html','en/dashboard.html'):
+ p=dst/rel;s=p.read_text();s=s.replace('I accept the Calhegas Morais Node terms and conditions (version node-1.0).','I accept the Spencer-Morais Node terms and conditions (version node-1.0).').replace('Aceito os termos e condições do Nó Calhegas Morais (versão node-1.0).','Aceito os termos e condições do Spencer-Morais Node (versão node-1.0).');p.write_text(s)
+p=dst/'eni.html';s=p.read_text()
+old=s
+for a in ('Nó Fog Calhegas Morais','Nó Calhegas Morais','Calhegas Morais Fog Node','Calhegas Morais Node'):s=s.replace(a,'Spencer-Morais Node')
+s=s.replace('nó de referência Calhegas Morais','nó de referência Spencer-Morais').replace('Calhegas Morais reference node','Spencer-Morais reference node')
+s=re.sub(r'(?<![@\w.-])eni\.calhegasmorais\.pt','node.spencer-morais.pt/eni/',s)
+s=re.sub(r'(?<![@\w.-])calhegasmorais\.pt','node.spencer-morais.pt',s)
+assert s.count('André Manuel Calhegas Morais')==old.count('André Manuel Calhegas Morais') and s.count('geral@eni.calhegasmorais.pt')==old.count('geral@eni.calhegasmorais.pt')
+p.write_text(s)
+for rel,a,b in [('sandbox.html','Sandbox StrataMesh — sessão da conta em sandbox.calhegasmorais.pt.','Sandbox StrataMesh — interface de sessão em node.spencer-morais.pt/sandbox/.'),('en/sandbox.html','StrataMesh sandbox — account session on sandbox.calhegasmorais.pt.','StrataMesh sandbox — session interface on node.spencer-morais.pt/sandbox/.'),('gnu-atelier.html','(location.host || "sandbox.calhegasmorais.pt") + " · "','(location.host || "node.spencer-morais.pt") + " · "')]:
+ p=dst/rel;s=p.read_text();assert s.count(a)+s.count(b)==1,(rel,s.count(a),s.count(b));p.write_text(s.replace(a,b))
 # Preserve both published video paths without transcoding; one asset copy, exposed only by the range-aware worker.
 video=['video/stratamesh-lab.mp4','video/stratamesh-lab-portrait.mp4'];data=[(dst/v).read_bytes() for v in video];assert data[0]==data[1];b=data[0];digest=hashlib.sha256(b).hexdigest();pieces=[];q=dst/'_node_media';q.mkdir(exist_ok=True)
 for i in range(0,len(b),262144):

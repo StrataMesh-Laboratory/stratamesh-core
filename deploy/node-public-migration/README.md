@@ -30,3 +30,7 @@ The additional SVGs and copy were reconstructed from exact institutional landing
 ## Canonical mesh observation (v10)
 
 The exact public GET paths `/api-edge/v1/mesh`, `/api-fog/v1/mesh`, and `/api-fog/v1/origin` use the configured primary Fog tunnel `fog-origin.spencer-morais.pt/health` and existing pure service health/metadata bindings. No legacy DNS, no standby lease, no private API, no credential forwarding. A confirmed unavailable or unverified upstream is a negative observation, not fabricated topology or readiness. Configured metadata is explicitly separated from observed topology. `node test-mesh-read.mjs` verifies negative, positive, missing-binding, request-method and credential boundaries. The separate persistent standby lease remains unresolved; none is created by these GETs.
+
+## Presentation nomenclature (v12)
+
+Nine HTML sources and eight unique derived asset blobs reconcile the displayed Node brand and former ENI/domain labels, sandbox metadata and atelier fallback display. The civil operator name, registered email, persisted protocol identifier, consent document version, cookie domain and AUTH trust policy are unchanged. The builder is idempotent on the corrected sources and reproduces all 105 assets exactly. `python3 test-branding.py build/site-assets` checks the 37 public HTML source pages. Do not treat this presentation correction as an authenticated session or permission change.

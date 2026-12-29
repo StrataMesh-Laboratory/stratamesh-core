@@ -1,0 +1,65 @@
+[
+  {
+    "path": "frontend/portal-en.html",
+    "old_blob": "5e7690a63b1baebeca4b41d5979226066c9f2bdc",
+    "new_blob": "9b27fbc2f7923f2ff38f0b0b140db6946eb518fa",
+    "after_sha256": "a371b552d1181a4dddb980d521d8f7e3a093c7679ab554fc3616733d1c43868b",
+    "size": 309136
+  },
+  {
+    "path": "frontend/portal-pt.html",
+    "old_blob": "09b8815ef5780d9c0ba83edce2818d43ab7bc91b",
+    "new_blob": "91331e2b03ad3db61caac428b458c0a332e571e2",
+    "after_sha256": "bbd9b981cf14905f989787ef327b2218e334b14e00f3003c4447fe666cdf85e7",
+    "size": 329675
+  },
+  {
+    "path": "frontend/eni.html",
+    "old_blob": "910bbf2e0f91a4b29f732ddee14af78e35b7deed",
+    "new_blob": "3616fc8b2034e2da348841f1bdfb3a6ef21b4860",
+    "after_sha256": "ff56e9715bce788effcd24940250f4788c0980c758050351b30b9ed9689411db",
+    "size": 23867
+  },
+  {
+    "path": "frontend/sandbox.html",
+    "old_blob": "fe918dc47183bb721ab943481f63fd58e817fcbb",
+    "new_blob": "ec6fdc809b6225e15f65245562ae8c31a5541c1c",
+    "after_sha256": "a5d2e8cf279cb4406b4bda4013e2f92f1d3eaf0aa03d2059272708b548398fbe",
+    "size": 12568
+  },
+  {
+    "path": "frontend/gnu-atelier.html",
+    "old_blob": "8c64482fc042259d6476b299a6cfdb0b1b3a8330",
+    "new_blob": "1c9006c465b283eceb994fcf809bd55e8c6199dd",
+    "after_sha256": "70a7830d45233e6802bc0add60f7d5e4da875bc92c44103069b3b408a7e1c316",
+    "size": 83225
+  },
+  {
+    "path": "frontend/dashboard.html",
+    "old_blob": "01c355d247554ef7b8f27638a4c86f05d7735a1b",
+    "new_blob": "23df61ed0c8caa1c337628a509a0fc3be8d2f001",
+    "after_sha256": "cae6d9b54fafbe60eae27d4736898999bb2a5708983d23de1eb7165c7d73de08",
+    "size": 331366
+  },
+  {
+    "path": "frontend/en/portal.html",
+    "old_blob": "5e7690a63b1baebeca4b41d5979226066c9f2bdc",
+    "new_blob": "9b27fbc2f7923f2ff38f0b0b140db6946eb518fa",
+    "after_sha256": "a371b552d1181a4dddb980d521d8f7e3a093c7679ab554fc3616733d1c43868b",
+    "size": 309136
+  },
+  {
+    "path": "frontend/en/sandbox.html",
+    "old_blob": "5082a2eceb0488894e49a7bf9a9d897564b83a0f",
+    "new_blob": "59499d8d5e71a4cd267fc223a9d8e731201e3f37",
+    "after_sha256": "be8cee2521528291871ed3bdbd0c7ab074055b903ba0e0652da84b4b7599ff61",
+    "size": 11535
+  },
+  {
+    "path": "frontend/en/dashboard.html",
+    "old_blob": "495a7b601e2c02179c7feb9921b64aaf81bc88a5",
+    "new_blob": "685db34a4ad3eb6fd7cb8cd4a8797d1287363f2f",
+    "after_sha256": "27ba872ee62f6867214c1d5a7c881922e5acbf0e1eced24ca4166f5319bd4836",
+    "size": 310125
+  }
+]

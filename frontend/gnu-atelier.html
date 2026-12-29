@@ -1525,7 +1525,7 @@ async function applySession(me) {
   ADDR.id = "workbench";
   hideGate();
   const chip = document.getElementById("idMeta");
-  if (chip) chip.textContent = (location.host || "sandbox.calhegasmorais.pt") + " · " + CORE + " · " + ADDR.owner;
+  if (chip) chip.textContent = (location.host || "node.spencer-morais.pt") + " · " + CORE + " · " + ADDR.owner;
   paintLandTitle();
   const w = document.getElementById("wallet");
   const lab = me.lab_balance != null ? Number(me.lab_balance) : wallet;
