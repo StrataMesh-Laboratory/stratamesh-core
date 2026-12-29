@@ -1,5 +1,5 @@
 import pathlib,shutil,re,json,hashlib,base64,mimetypes,argparse
-ap=argparse.ArgumentParser();ap.add_argument('--repo',required=True,type=pathlib.Path);ap.add_argument('--out',required=True,type=pathlib.Path);ap.add_argument('--style',required=True,type=pathlib.Path);args=ap.parse_args();root=args.repo.resolve();out=args.out.resolve();src=root/'frontend';dst=out/'site-assets';dst.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--repo',required=True,type=pathlib.Path);ap.add_argument('--out',required=True,type=pathlib.Path);ap.add_argument('--style',required=True,type=pathlib.Path);ap.add_argument('--texture-source',required=True,type=pathlib.Path);ap.add_argument('--texture-provenance',required=True,type=pathlib.Path);args=ap.parse_args();root=args.repo.resolve();out=args.out.resolve();src=root/'frontend';dst=out/'site-assets';dst.mkdir(parents=True,exist_ok=True)
 N='https://node.spencer-morais.pt';paths={'status':'/status','fog':'/fog','edge':'/edge','api-edge':'/api-edge','api.edge':'/api-edge','academy':'/academy','gossip':'/gossip','origin':'/origin','fund':'/fund','sandbox':'/sandbox','aiops':'/aiops','auth':'/auth','dashboard':'','api-fog':'/api-fog','mw':'/mw','deomail':'/deomail','eni':'/eni','forum':'/forum'}
 # Only host-qualified references; preserve plain legal names, persisted identifiers, encoded keys, and provider-independent assets.
 maprev={'stratamesh-token':'/token','stratamesh-holons':'/holons','stratamesh-acb':'/acb','stratamesh-agora':'/agora','stratamesh-dag':'/dag','stratamesh-republic':'/republic','stratamesh-consensus':'/consensus','stratamesh-poc':'/poc','stratamesh-aiops':'/aiops','stratamesh-status':'/status','stratamesh-academy':'/academy','stratamesh-gossip':'/gossip','stratamesh-edge-api':'/api-edge','stratamesh-edge-grok':'/edge','stratamesh-sandbox':'/sandbox','stratamesh-orchestrator':'/orchestrator','stratamesh-auth':'/auth','stratamesh-origin-archive':'/origin','stratamesh-fund':'/fund','stratamesh-ipfs':'/ipfs','stratamesh-realms':'/realms','stratamesh-worlds':'/worlds','stratamesh-eni':'/eni'}
@@ -46,6 +46,14 @@ for i in range(0,len(b),262144):
 assert b==b''.join((dst/x['path'][1:]).read_bytes() for x in pieces)
 for p in video:(dst/p).unlink()
 (out/'media.json').write_text(json.dumps({'paths':['/'+p for p in video],'size':len(b),'sha256':digest,'parts':pieces}))
+# Restore the nine original public OS textures, never the incomplete OS runtime.
+expected=json.loads(args.texture_provenance.read_text())
+assert len(expected)==9
+for route,v in expected.items():
+ assert route.startswith('/os/tex/') and pathlib.PurePosixPath(route).name==route.removeprefix('/os/tex/')
+ f=args.texture_source/pathlib.PurePosixPath(route).name
+ b=f.read_bytes();assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256'] and hashlib.md5(b).hexdigest()==v['md5']
+ o=dst/route[1:];o.parent.mkdir(parents=True,exist_ok=True);o.write_bytes(b)
 manifest={};meta={}
 for f in dst.rglob('*'):
  if not f.is_file():continue

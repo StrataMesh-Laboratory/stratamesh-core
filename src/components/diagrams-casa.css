@@ -1,0 +1,8 @@
+/* Institutional diagram source attributes preserved; Casa palette via scoped CSS. */
+.diagram [fill="#e8e6e3"]{fill:var(--color-fg)}
+.diagram [fill="#8a8780"]{fill:var(--color-muted)}
+.diagram [fill="#c4a574"]{fill:var(--color-accent)}
+.diagram [fill="#111113"]{fill:var(--color-bg)}
+.diagram [fill="#161618"]{fill:var(--panel,#202b2e)}
+.diagram [stroke="#2a2a2e"]{stroke:var(--color-line)}
+.diagram [stroke="#c4a574"]{stroke:var(--color-accent)}

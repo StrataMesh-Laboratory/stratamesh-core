@@ -1,0 +1,65 @@
+{
+  "/os/tex/ceiling.jpg": {
+    "asset_hash": "bb6e4f9533ad7bc39fb3180980d0f0ce",
+    "bytes": 31625,
+    "md5": "60a303de2a9ffda12a1669c66d438f96",
+    "sha256": "fa4ac9fff4edc63aa3150d522b6b3e2f9267dc3fa84389335b43a092ba3dd16d",
+    "source": "stratamesh-fog R2:os/tex/ceiling.jpg"
+  },
+  "/os/tex/pants.jpg": {
+    "asset_hash": "883f2f938b536fddce3953cb36168851",
+    "bytes": 61580,
+    "md5": "4eb7e6bb9e01ccbcc09a71a5404e68cf",
+    "sha256": "770f2fd63b9b6174805407b721dbe6e4002aa79a57d880bf425965609d0ed352",
+    "source": "stratamesh-fog R2:os/tex/pants.jpg"
+  },
+  "/os/tex/plaster.jpg": {
+    "asset_hash": "7e64c3e4eb1634013d56ab3c35f81c87",
+    "bytes": 7299,
+    "md5": "1a4b1047c136af821920e7a0c03803d3",
+    "sha256": "40fa7082f582294fdcf76962e2a3325de23b59da793c7757902ae0ac95d9980c",
+    "source": "stratamesh-fog R2:os/tex/plaster.jpg"
+  },
+  "/os/tex/shirt.jpg": {
+    "asset_hash": "3d96c6ffcf9047d7240d9e37e02110b2",
+    "bytes": 10070,
+    "md5": "25894196e3e514b5829bede1b49cbfff",
+    "sha256": "b2dab669de9a7e87a67b5cb8ffc34b8e8f7e07dc95b59ee043030f775f9f4237",
+    "source": "stratamesh-fog R2:os/tex/shirt.jpg"
+  },
+  "/os/tex/sprites-1bit.png": {
+    "asset_hash": "4d7fe88d752dc02b1d1ffd0bbaeaaafa",
+    "bytes": 41931,
+    "md5": "cc979748eb1538608ebfd71060cfbadd",
+    "sha256": "50487a9c304d1da6ecc46bdf417498939950b7acf2237a3e88c6e2b7f92c2f6b",
+    "source": "stratamesh-fog R2:os/tex/sprites-1bit.png"
+  },
+  "/os/tex/tiles-dungeon.png": {
+    "asset_hash": "d5e7724a5f8ac77f2dd71a50e95da70d",
+    "bytes": 11190,
+    "md5": "22a5e4a5f021ffa72956f25884382be5",
+    "sha256": "ebeabbcbff0f680bdaafc8ebef5a6f547ec695d55717aa2baf8aaff758803421",
+    "source": "stratamesh-fog R2:os/tex/tiles-dungeon.png"
+  },
+  "/os/tex/wood-dark.jpg": {
+    "asset_hash": "f146ee4fb5ee594b0c82e0d173a58d61",
+    "bytes": 41782,
+    "md5": "c14366b4728c73fba4b48874fbee9b85",
+    "sha256": "b7d19b720a8d65dee16a6866f7ff20ee9195de1a355535f69ec158e4768067db",
+    "source": "stratamesh-fog R2:os/tex/wood-dark.jpg"
+  },
+  "/os/tex/wood-floor.jpg": {
+    "asset_hash": "70935fb76fb162a72808a2ac8630bdc2",
+    "bytes": 35095,
+    "md5": "3b2b4aeb4665bb4ad900091c7cbec441",
+    "sha256": "51b94d4d33364067bc43642855c7f3f4a7868ac444955b689487307d5a7db9a3",
+    "source": "stratamesh-fog R2:os/tex/wood-floor.jpg"
+  },
+  "/os/tex/wood-table.jpg": {
+    "asset_hash": "fe375f1aa3d28e3ad592b5edf01a1af4",
+    "bytes": 60431,
+    "md5": "71b270f96cefb8b11ef4fb0ef80b11ab",
+    "sha256": "198d034c8b2aefac574b7d9b59737026adaa11ebe46225899786a50a072a7db4",
+    "source": "stratamesh-fog R2:os/tex/wood-table.jpg"
+  }
+}

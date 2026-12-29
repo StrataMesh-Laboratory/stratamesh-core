@@ -7,7 +7,7 @@ Canonical host: https://node.spencer-morais.pt/. The original public frontend is
 From this directory, using the repository revision that contains the reconciled public frontend:
 
 ```sh
-python3 build-assets.py --repo ../.. --out ./build --style casa-style.mjs
+python3 build-assets.py --repo ../.. --out ./build --style casa-style.mjs --texture-source /path/to/verified-original-textures --texture-provenance texture-provenance.json
 cmp asset-manifest.json build/asset-manifest.json
 cmp media.json build/media.json
 NODE_ASSET_DIR=build/site-assets NODE_SOURCE_REPO=../.. node test-assets.mjs
@@ -20,3 +20,9 @@ The video is reconstructed from byte-exact chunks and supports HTTP Range reques
 ## Canonical API documentation adapter (v8)
 
 `api-docs.mjs` projects the complete existing Edge and Fog contracts into callable public GET operations and an explicit pending-operation extension; no write, credentials or upstream-dependent mesh operation is enabled. The pre-migration public response fixtures in `docs-source/` are historical regression inputs, never active network destinations or deployed assets. Run `node test-api-docs.mjs && node test-api-docs-worker.mjs` from this directory. The latter requires Miniflare. Retain the registered identities, provider authority and old contractual descriptions in the test fixtures; do not make a pending endpoint callable by merely editing its documentation.
+
+## Original OS graphical assets (v9)
+
+The nine original public textures from `stratamesh-fog`, R2 keys `os/tex/*`, are preserved byte-for-byte, with SHA-256, ETag/MD5 and size in `texture-provenance.json`. Obtain those nine exact objects from the authorized storage or their verified canonical public paths. The builder validates every byte against provenance, then reproduces the 105-file manifest. `NODE_ASSET_DIR=build/site-assets node test-textures.mjs` verifies all nine routes and confirms the unrecovered OS JS is not published. Only the exact texture paths are published; no state/auth or OS runtime activation.
+
+The additional SVGs and copy were reconstructed from exact institutional landing PT/EN source. This does not certify historical status claims as current. The original authority-bearing state and UI action contracts are still unresolved; no test-only read-only adapter is included in the live payload.
