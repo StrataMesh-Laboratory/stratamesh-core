@@ -1,4 +1,4 @@
-# Align origin.calhegasmorais.pt with git. No wrangler. No workers.dev.
+# Align the private Spencer-Morais Node archive only against an authorised health endpoint.
 name: origin-align
 
 on:
@@ -7,7 +7,6 @@ on:
     paths:
       - "workers/stratamesh-origin-archive.js"
       - "ops/bin/cf-put-origin.py"
-      - ".github/workflows/origin-align.yml"
   workflow_dispatch:
 
 concurrency:
@@ -27,16 +26,36 @@ jobs:
       CF_ACCOUNT: f3645fcb56675cf7250d8ba7358eb252
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Confirm authorised archive ingress before publication
+        env:
+          ARCHIVE_HEALTH_URL: ${{ vars.STRATAMESH_ORIGIN_ARCHIVE_HEALTH_URL }}
+        run: |
+          python3 - <<'PY'
+          import os, json
+          from urllib.parse import urlparse
+          from urllib.request import urlopen, Request
+          url = os.environ.get('ARCHIVE_HEALTH_URL','')
+          u = urlparse(url)
+          if u.scheme != 'https' or not u.hostname or not (u.hostname == 'spencer-morais.pt' or u.hostname.endswith('.spencer-morais.pt')) or u.username or u.password or u.query or u.fragment:
+              raise SystemExit('HOLD: authorised institutional archive health URL not configured')
+          with urlopen(Request(url, headers={'User-Agent':'origin-align-ci'}), timeout=15) as r:
+              assert r.geturl() == url, 'Unexpected archive ingress redirect'
+              d = json.loads(r.read(131072).decode())
+          assert d.get('ok') is True and d.get('service') == 'stratamesh-origin-archive' and d.get('staff_gated') is True, 'Archive identity not verified'
+          PY
       - name: PUT origin-archive
         run: python3 ops/bin/cf-put-origin.py
       - name: Probe live health
+        env:
+          ARCHIVE_HEALTH_URL: ${{ vars.STRATAMESH_ORIGIN_ARCHIVE_HEALTH_URL }}
         run: |
           python3 - <<'PY'
           from urllib.request import urlopen, Request
-          import json
-          r = urlopen(Request("https://origin.calhegasmorais.pt/health", headers={"User-Agent":"origin-align-ci"}), timeout=15)
-          d = json.loads(r.read().decode())
+          import json, os
+          r = urlopen(Request(os.environ['ARCHIVE_HEALTH_URL'], headers={"User-Agent":"origin-align-ci"}), timeout=15)
+          assert r.geturl() == os.environ['ARCHIVE_HEALTH_URL'], 'Unexpected archive ingress redirect'
+          d = json.loads(r.read(131072).decode())
           print("version", d.get("version"), "core", d.get("core_prerelease"))
-          assert d.get("ok") is True
+          assert d.get("ok") is True and d.get("service") == "stratamesh-origin-archive" and d.get("staff_gated") is True
           assert "0.5.0" in str(d.get("version") or "") or "0.5.0" in str(d.get("core_prerelease") or "")
           PY

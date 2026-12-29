@@ -33,7 +33,7 @@ permissions:
   pull-requests: write
 
 env:
-  EDGE_GROK_API: https://api-edge.calhegasmorais.pt
+  EDGE_GROK_API: ${{ vars.STRATAMESH_EDGE_DESK_API }}
   EDGE_GROK_ENDPOINT: /automation/desk/tasks
 
 jobs:
@@ -159,7 +159,7 @@ jobs:
       - name: Create EDGE-GROK task
         id: edge_grok_create
         if: github.event.inputs.edge_grok_notify == 'true'
-        continue-on-error: true
+
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         env:
           PR_NUMBER: ${{ steps.pr_details.outputs.number }}
@@ -172,7 +172,12 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const axios = require('axios');
+            const base = new URL(process.env.EDGE_GROK_API || 'about:blank');
+            if (base.protocol !== 'https:' || !base.hostname.endsWith('.spencer-morais.pt') || base.username || base.password || base.search || base.hash) {
+              core.setFailed('EDGE desk ingress not configured as an authorised institutional HTTPS endpoint');
+              return;
+            }
+            const endpoint = base.href.replace(/\/$/, '') + '/automation/desk/tasks';
             const prNum = parseInt(process.env.PR_NUMBER, 10);
             const action = process.env.ACTION;
             const auditScore = parseInt(process.env.AUDIT_SCORE, 10);
@@ -197,26 +202,25 @@ jobs:
             };
             
             try {
-              const response = await axios.post(
-                process.env.EDGE_GROK_API + '/automation/desk/tasks',
-                taskPayload,
-                {
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'X-GitHub-Repository': context.repo.owner + '/' + context.repo.repo,
-                    'X-GitHub-Workflow': 'universal-contribution-audit',
-                    'X-GitHub-Run-ID': String(context.runId)
-                  },
-                  timeout: 10000,
-                  validateStatus: function() { return true; }
-                }
-              );
-              
-              const taskId = response.data?.task_id || response.data?.id || 'task-' + Date.now();
+              const response = await fetch(endpoint, {
+                method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-GitHub-Repository': context.repo.owner + '/' + context.repo.repo,
+                  'X-GitHub-Workflow': 'universal-contribution-audit',
+                  'X-GitHub-Run-ID': String(context.runId)
+                },
+                body: JSON.stringify(taskPayload)
+              });
+              if (!response.ok) throw new Error('HTTP ' + response.status);
+              const data = await response.json();
+              const receipt = data?.task_id ?? data?.id;
+              const taskId = Number.isSafeInteger(receipt) && receipt > 0 ? String(receipt) : receipt;
+              if (typeof taskId !== 'string' || !/^[A-Za-z0-9._:-]{1,128}$/.test(taskId)) throw new Error('missing valid task receipt');
               core.setOutput('task_id', taskId);
               core.notice(`EDGE-GROK task created: ${taskId}`);
             } catch (error) {
-              core.warning(`EDGE-GROK create warning: ${error.message}`);
+              core.setFailed('EDGE-GROK task creation was not confirmed');
               core.setOutput('task_id', 'error');
             }
 
@@ -374,8 +378,8 @@ jobs:
 
       - name: Update EDGE-GROK task
         id: edge_grok_update
-        if: github.event.inputs.edge_grok_notify == 'true' && steps.edge_grok_create.outputs.task_id != 'error'
-        continue-on-error: true
+        if: github.event.inputs.edge_grok_notify == 'true' && steps.edge_grok_create.outputs.task_id != '' && steps.edge_grok_create.outputs.task_id != 'error'
+
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         env:
           EDGE_GROK_API: ${{ env.EDGE_GROK_API }}
@@ -387,7 +391,12 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const axios = require('axios');
+            const base = new URL(process.env.EDGE_GROK_API || 'about:blank');
+            if (base.protocol !== 'https:' || !base.hostname.endsWith('.spencer-morais.pt') || base.username || base.password || base.search || base.hash) {
+              core.setFailed('EDGE desk ingress not configured as an authorised institutional HTTPS endpoint');
+              return;
+            }
+            const endpoint = base.href.replace(/\/$/, '') + '/automation/desk/tasks';
             const taskId = process.env.TASK_ID;
             const auditPassed = process.env.AUDIT_PASSED === 'true';
             
@@ -403,23 +412,20 @@ jobs:
             };
             
             try {
-              const response = await axios.patch(
-                process.env.EDGE_GROK_API + '/automation/desk/tasks/' + taskId,
-                updatePayload,
-                {
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'X-GitHub-Run-ID': String(context.runId)
-                  },
-                  timeout: 10000,
-                  validateStatus: function() { return true; }
-                }
-              );
+              const response = await fetch(endpoint + '/' + encodeURIComponent(taskId), {
+                method: 'PATCH', redirect: 'error', signal: AbortSignal.timeout(10000),
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-GitHub-Run-ID': String(context.runId)
+                },
+                body: JSON.stringify(updatePayload)
+              });
+              if (!response.ok) throw new Error('HTTP ' + response.status);
               
               core.setOutput('status', 'updated');
               core.notice(`EDGE-GROK task updated: ${taskId}`);
             } catch (error) {
-              core.warning(`EDGE-GROK update failed: ${error.message}`);
+              core.setFailed('EDGE-GROK task update was not confirmed');
               core.setOutput('status', 'update_failed');
             }
 

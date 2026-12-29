@@ -21,7 +21,7 @@ jobs:
         run: |
           set +e
           code=$(curl -sS -m 12 \
-            -A "EDGE-GROK-CMN-001-gha" \
+            -A "StrataMesh-Node-CI" \
             -H "Accept: application/json" \
             -o /tmp/e.body -w "%{http_code}" \
             https://node.spencer-morais.pt/edge/health)
@@ -92,6 +92,6 @@ jobs:
         if: env.TS_AUTHKEY != ''
         continue-on-error: true
         run: |
-          curl -sS -m 8 -A EDGE-GROK-CMN-001-gha http://mbpv.taild31dc1.ts.net:8788/health | head -c 200 || true
+          curl -sS -m 8 -A StrataMesh-Node-CI http://mbpv.taild31dc1.ts.net:8788/health | head -c 200 || true
           echo
           echo "Tailscale miss is not a lab fail"
