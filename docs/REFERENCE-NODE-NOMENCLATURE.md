@@ -9,6 +9,10 @@ Canonical public designation: **Spencer-Morais Node (SMN)**.
 
 The display name is not an automatic migration of protocol identities, persistent data, keys, signatures, proofs, account names, origin authority, or any historical legal identity or account registration. ISM is the institutional operator designation in latent mode; no legal person or commercial operator is asserted. The current public telephone is Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). Historical registration addresses are not public contacts and remain unchanged in underlying systems.
 
+## Previous designation
+
+The Calhegas Morais Node (CMN) and the Spencer-Morais Node (SMN) are one and the same node, which changed its name and domain. CMN is the legacy, extinct designation of this node; its current name is Spencer-Morais Node, served at <https://node.spencer-morais.pt/>. The SMN is the current node itself: it is not a portal or a mirror of the CMN, and no second node called CMN exists. The persisted technical identifier `FOG-NODE-PT-CM-001` is kept for continuity and does not denote another node. The public identifier is PT-SM-001. Node pages on calhegasmorais.pt and its node subdomains redirect permanently (HTTP 301) to https://node.spencer-morais.pt/.
+
 ## Verified public transition (29 December 2026 UTC)
 
 The canonical Node router now serves the original public frontend with the Casa matte visual system; 105 exact assets and 176 allowlisted static aliases include all nine original published OS textures. The OS runtime itself is not activated. Public service navigation, Edge/Fog specifications, status and other verified GET routes use the canonical host rather than the retired public DNS domain.
