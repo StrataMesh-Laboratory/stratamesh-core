@@ -18,7 +18,7 @@ jobs:
         run: |
           echo "HOLD: no wrangler deploy from GitHub Actions."
           echo "workflow_dispatch only. No push trigger. No workers.dev. No live Worker deploy."
-          echo "Ship path: Git Data API + CF PUT /content on calhegasmorais.pt."
+          echo "Ship path: repository-controlled publication to the canonical Spencer-Morais Node."
       - name: wrangler --version (HOLD, not deploy)
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
         with:
