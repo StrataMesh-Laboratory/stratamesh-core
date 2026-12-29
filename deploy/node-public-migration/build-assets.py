@@ -1,5 +1,6 @@
 import pathlib,shutil,re,json,hashlib,base64,mimetypes,argparse
-ap=argparse.ArgumentParser();ap.add_argument('--repo',required=True,type=pathlib.Path);ap.add_argument('--out',required=True,type=pathlib.Path);ap.add_argument('--style',required=True,type=pathlib.Path);ap.add_argument('--texture-source',required=True,type=pathlib.Path);ap.add_argument('--texture-provenance',required=True,type=pathlib.Path);args=ap.parse_args();root=args.repo.resolve();out=args.out.resolve();src=root/'frontend';dst=out/'site-assets';dst.mkdir(parents=True,exist_ok=True)
+from intro_media import stage_intro,write_routes
+ap=argparse.ArgumentParser();ap.add_argument('--repo',required=True,type=pathlib.Path);ap.add_argument('--out',required=True,type=pathlib.Path);ap.add_argument('--style',required=True,type=pathlib.Path);ap.add_argument('--texture-source',required=True,type=pathlib.Path);ap.add_argument('--texture-provenance',required=True,type=pathlib.Path);ap.add_argument('--intro-desktop',required=True,type=pathlib.Path);ap.add_argument('--intro-portrait',required=True,type=pathlib.Path);ap.add_argument('--poster-desktop',required=True,type=pathlib.Path);ap.add_argument('--poster-portrait',required=True,type=pathlib.Path);ap.add_argument('--routes-template',required=True,type=pathlib.Path);args=ap.parse_args();root=args.repo.resolve();out=args.out.resolve();src=root/'frontend';dst=out/'site-assets';dst.mkdir(parents=True,exist_ok=True)
 N='https://node.spencer-morais.pt';paths={'status':'/status','fog':'/fog','edge':'/edge','api-edge':'/api-edge','api.edge':'/api-edge','academy':'/academy','gossip':'/gossip','origin':'/origin','fund':'/fund','sandbox':'/sandbox','aiops':'/aiops','auth':'/auth','dashboard':'','api-fog':'/api-fog','mw':'/mw','deomail':'/deomail','eni':'/eni','forum':'/forum'}
 # Only host-qualified references; preserve plain legal names, persisted identifiers, encoded keys, and provider-independent assets.
 maprev={'stratamesh-token':'/token','stratamesh-holons':'/holons','stratamesh-acb':'/acb','stratamesh-agora':'/agora','stratamesh-dag':'/dag','stratamesh-republic':'/republic','stratamesh-consensus':'/consensus','stratamesh-poc':'/poc','stratamesh-aiops':'/aiops','stratamesh-status':'/status','stratamesh-academy':'/academy','stratamesh-gossip':'/gossip','stratamesh-edge-api':'/api-edge','stratamesh-edge-grok':'/edge','stratamesh-sandbox':'/sandbox','stratamesh-orchestrator':'/orchestrator','stratamesh-auth':'/auth','stratamesh-origin-archive':'/origin','stratamesh-fund':'/fund','stratamesh-ipfs':'/ipfs','stratamesh-realms':'/realms','stratamesh-worlds':'/worlds','stratamesh-eni':'/eni'}
@@ -53,13 +54,9 @@ assert s.count('André Manuel Calhegas Morais')==old.count('André Manuel Calheg
 p.write_text(s)
 for rel,a,b in [('sandbox.html','Sandbox StrataMesh — sessão da conta em sandbox.calhegasmorais.pt.','Sandbox StrataMesh — interface de sessão em node.spencer-morais.pt/sandbox/.'),('en/sandbox.html','StrataMesh sandbox — account session on sandbox.calhegasmorais.pt.','StrataMesh sandbox — session interface on node.spencer-morais.pt/sandbox/.'),('gnu-atelier.html','(location.host || "sandbox.calhegasmorais.pt") + " · "','(location.host || "node.spencer-morais.pt") + " · "')]:
  p=dst/rel;s=p.read_text();assert s.count(a)+s.count(b)==1,(rel,s.count(a),s.count(b));p.write_text(s.replace(a,b))
-# Preserve both published video paths without transcoding; one asset copy, exposed only by the range-aware worker.
-video=['video/stratamesh-lab.mp4','video/stratamesh-lab-portrait.mp4'];data=[(dst/v).read_bytes() for v in video];assert data[0]==data[1];b=data[0];digest=hashlib.sha256(b).hexdigest();pieces=[];q=dst/'_node_media';q.mkdir(exist_ok=True)
-for i in range(0,len(b),262144):
- c=b[i:i+262144];p=q/f'{digest[:16]}-{i//262144:02}.bin';p.write_bytes(c);pieces.append({'path':'/'+p.relative_to(dst).as_posix(),'size':len(c)})
-assert b==b''.join((dst/x['path'][1:]).read_bytes() for x in pieces)
-for p in video:(dst/p).unlink()
-(out/'media.json').write_text(json.dumps({'paths':['/'+p for p in video],'size':len(b),'sha256':digest,'parts':pieces}))
+# Stage two independently rendered native introductions, versioned by their exact bytes.
+intro=stage_intro(dst,{'desktop':(args.intro_desktop,args.poster_desktop),'portrait':(args.intro_portrait,args.poster_portrait)})
+(out/'media.json').write_text(json.dumps(intro['media'],sort_keys=True));(out/'intro-landing-receipt.json').write_text(json.dumps(intro['landing_receipt'],indent=2));write_routes(args.routes_template,out/'asset-routes.mjs',intro['media'])
 # Restore the nine original public OS textures, never the incomplete OS runtime.
 expected=json.loads(args.texture_provenance.read_text())
 assert len(expected)==9

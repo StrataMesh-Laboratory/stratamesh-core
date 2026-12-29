@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/index.html",
+    "before_sha256": "e44b48727b0d96045a618c8945ea90dae221d74d3c7d7ad982dfa5c745c43db0",
+    "after_sha256": "2ecbbc9a5f6c426863a5a775ce2bc0662a7bc0bfe405ed3ed5d71fd9736f40fc",
+    "only_url_revision": true
+  },
+  {
+    "path": "/en/index.html",
+    "before_sha256": "7e7a23cd067a2957349b7072f5ce95ffec45a824113f297e325d1cd18e3cc756",
+    "after_sha256": "15b76f612edb6bbb61aa2fedc6ca8082a944131d3043889e326450c0dfd8928d",
+    "only_url_revision": true
+  },
+  {
+    "path": "/pt/index.html",
+    "before_sha256": "e44b48727b0d96045a618c8945ea90dae221d74d3c7d7ad982dfa5c745c43db0",
+    "after_sha256": "2ecbbc9a5f6c426863a5a775ce2bc0662a7bc0bfe405ed3ed5d71fd9736f40fc",
+    "only_url_revision": true
+  },
+  {
+    "path": "/landing-pt.html",
+    "before_sha256": "e44b48727b0d96045a618c8945ea90dae221d74d3c7d7ad982dfa5c745c43db0",
+    "after_sha256": "2ecbbc9a5f6c426863a5a775ce2bc0662a7bc0bfe405ed3ed5d71fd9736f40fc",
+    "only_url_revision": true
+  },
+  {
+    "path": "/landing-en.html",
+    "before_sha256": "84580d852d41851c13f4732c13bd13f6fb11a4c14ec444ea46511a1d1351161e",
+    "after_sha256": "6a248cd3d15535c853ac56374e039626382adbb5b66c4d246010f1be0f182864",
+    "only_url_revision": true
+  }
+]
