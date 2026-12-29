@@ -26,7 +26,7 @@ export function publicJson(path,j){
  }else if(path==='/aiops/'&&typeof j.service==='string'&&j.service.toLowerCase().includes('aiops')){
   put(j,'mandate','Continuous development and operations of the Calhegas Morais Fog Node — not health-check theatre','Continuous development and operations of the Spencer-Morais Node — not health-check theatre');
  }else if(path==='/academy/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('academy')){put(j,'host','https://academy.calhegasmorais.pt',ROOT+'/academy')}
- else if(path==='/gossip/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('gossip')){if(replaceExact(j,'host','gossip.calhegasmorais.pt','node.spencer-morais.pt')){j.base_path='/gossip';j.public_url=ROOT+'/gossip/';changed=true}}
+ else if((path==='/gossip/'||path==='/gossip/health')&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('gossip')){if(replaceExact(j,'host','gossip.calhegasmorais.pt','node.spencer-morais.pt')){j.base_path='/gossip';j.public_url=ROOT+'/gossip/';changed=true}}
  else if(path==='/api-edge/'&&j.service==='stratamesh-edge-api'){
   const edgeBase='https://api-edge.calhegasmorais.pt', fogBase='https://api-fog.calhegasmorais.pt';
   put(j,'preferred_host',edgeBase,ROOT+'/api-edge');put(j.managed_by,'desk','https://edge.calhegasmorais.pt',ROOT+'/edge/');
@@ -69,6 +69,15 @@ export default {async fetch(req,env){
     const original=await boundedText(r);const projected=original===null?null:projectDoc(doc[0],doc[1],original,ct);
     if(projected!==null)return new Response(projected,{status:200,headers:headersFor(r,true)});
    }
+  }
+  if(!u.search&&['/edge/health','/gossip/health'].includes(u.pathname)&&r.status===200&&!r.headers.has('Set-Cookie')&&!SIGNED.some(k=>r.headers.has(k))&&/^application\/json(?:\s*;|$)/i.test(r.headers.get('Content-Type')||'')){
+   if(req.method==='HEAD')return new Response(null,{status:200,headers:headersFor(r,true)});
+   const j=await boundedJSON(r);
+   if(u.pathname==='/edge/health'&&isObject(j)&&j.service==='stratamesh-edge-grok'&&j.node_id==='EDGE-GROK-CMN-001'&&j.role==='edge'&&j.status==='ok'&&!['signature','signature_input','content_digest','hmac','signed_payload'].some(k=>Object.hasOwn(j,k))){
+    j.configured_topology={n:j.n??null,mesh_member:j.mesh_member??null};j.n=null;j.mesh_member=null;j.mesh_status='unverified';j.origin_status='unverified';j.institutional_authority='not_verified';j.service_response='reachable';
+    return new Response(JSON.stringify(j,null,2)+'\n',{status:200,headers:headersFor(r,true)});
+   }
+   if(u.pathname==='/gossip/health'&&j!==null&&publicJson(u.pathname,j))return new Response(JSON.stringify(j,null,2)+'\n',{status:200,headers:headersFor(r,true)});
   }
   const family=target[0]==='FUND'?'/fund/':target[0]==='EDGE'?'/edge/':null;
   if(r.status===200&&/^text\/html(?:\s*;|$)/i.test(r.headers.get('Content-Type')||'')&&!r.headers.has('Set-Cookie')&&!SIGNED.some(k=>r.headers.has(k))){const hh=headersFor(r);if(req.method==='HEAD')return new Response(null,{status:r.status,headers:hh});let rw=family?htmlRewriter(family):new HTMLRewriter().on('head',{element(e){e.append('<style id="csm-node-casa-style">'+casaStyle+'</style>',{html:true})}});if(doc)rw=rw.on('a[href]',{element(e){const h=canonicalDocLink(doc[0],e.getAttribute('href'));if(h===null){e.tagName='span';e.removeAttribute('href');e.append(' (migration pending)',{html:false})}else e.setAttribute('href',h)}}).on('body',{element(e){e.prepend('<p class="migration-notice">'+documentationBanner(doc[0]).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>',{html:true})}}).on('link[href]',{element(e){const h=canonicalDocLink(doc[0],e.getAttribute('href'));if(h===null)e.remove();else e.setAttribute('href',h)}}).on('h1',docTextRewriter(doc[0])).on('pre',docTextRewriter(doc[0],true));

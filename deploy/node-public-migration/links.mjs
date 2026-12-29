@@ -12,6 +12,7 @@ export const rewrites=Object.freeze({
 export const serviceRoutes=Object.freeze({
  ...Object.fromEntries(fundPaths.map(p=>['/fund'+p,['FUND',p]])),
  ...Object.fromEntries(edgePaths.filter(p=>p!=='/health'&&p!=='/.well-known/agent-catalog.json').map(p=>['/edge'+p,['EDGE',p]])),
+ '/edge/health':['EDGE','/health'],
  '/edge/.well-known/agent-catalog.json':['PRIOR','/edge/agent-catalog.json'],
  '/api-edge/v1/install-guide':['EDGE_API','/v1/install-guide'],
  '/api-edge/SPEC.txt':['EDGE_API','/SPEC.txt'],

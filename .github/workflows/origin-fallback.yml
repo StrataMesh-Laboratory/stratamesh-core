@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - name: Probe fog origin
         id: probe
-        run: python3 ops/bin/origin-fallback-watch.py
+        run: python3 deploy/node-public-migration/origin-fallback-watch.py
       - name: Ledger #123 when DARK
         if: steps.probe.outputs.dark == 'true'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
