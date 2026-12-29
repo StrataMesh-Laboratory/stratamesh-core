@@ -1,7 +1,6 @@
-# Live-from-git — D1 HTML ship on main. No wrangler deploy. No 6th cron.
-# Route 1: push main (path filter) writes only changed files.
-# Route 2 fallback: PATH_MAP fans each file to every key spa reads;
-#   workflow_dispatch / --all rewrites the full map.
+# Legacy ledger publication for services still explicitly using it.
+# Canonical Node assets are released independently. Never infer a full ledger write
+# from a metadata-only push, missing Git history, or an empty selection.
 name: live-from-git
 
 on:
@@ -26,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       force_all:
-        description: Rewrite every mapped D1 key (route 2 fallback)
+        description: Explicitly request full legacy ledger publication (not the canonical Node release)
         required: false
         type: boolean
         default: false
@@ -57,28 +56,29 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Changed files or full map
         id: files
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force_all }}" = "true" ]; then
-            echo "mode=all" >> "$GITHUB_OUTPUT"
-            echo "list=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=all" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event.inputs.force_all }}" = "true" ]; then
+              echo "mode=all" >> "$GITHUB_OUTPUT"
+            else
+              echo "mode=none" >> "$GITHUB_OUTPUT"
+            fi
             echo "list=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           BEFORE="${{ github.event.before }}"
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            echo "mode=all" >> "$GITHUB_OUTPUT"
+            echo "Cannot establish exact previous revision; no automatic publication."
+            echo "mode=none" >> "$GITHUB_OUTPUT"
             echo "list=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          mapfile -t CHANGED < <(git diff --name-only "$BEFORE" HEAD || true)
+          git diff --name-only --diff-filter=AMR "$BEFORE" HEAD > /tmp/ledger-changed-files
+          mapfile -t CHANGED < /tmp/ledger-changed-files
           LIST=""
           for f in "${CHANGED[@]}"; do
             case "$f" in
@@ -88,16 +88,17 @@ jobs:
             esac
           done
           LIST="${LIST# }"
-          echo "mode=diff" >> "$GITHUB_OUTPUT"
+          if [ -n "$LIST" ]; then echo "mode=diff" >> "$GITHUB_OUTPUT"; else echo "mode=none" >> "$GITHUB_OUTPUT"; fi
           echo "list=$LIST" >> "$GITHUB_OUTPUT"
           echo "changed: $LIST"
-      - name: D1 put (path map)
+      - name: Legacy ledger publication (explicit selection only)
+        if: steps.files.outputs.mode == 'all' || steps.files.outputs.mode == 'diff'
         env:
           GOD_API: ${{ secrets.GOD_API }}
           CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
         run: |
           set -euo pipefail
-          if [ "${{ steps.files.outputs.mode }}" = "all" ] || [ -z "${{ steps.files.outputs.list }}" ]; then
+          if [ "${{ steps.files.outputs.mode }}" = "all" ]; then
             python3 ops/bin/d1-put-html.py --all
           else
             python3 ops/bin/d1-put-html.py ${{ steps.files.outputs.list }}

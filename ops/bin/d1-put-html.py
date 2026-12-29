@@ -65,9 +65,13 @@ def cf(method: str, path: str, data=None, content_type="application/json"):
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")[:400]
-        body = re.sub(r"(ghp_|ghu_|github_pat_|cfat_|cfut_|Bearer\s+)[A-Za-z0-9_\-.]{8,}", r"\1[redacted]", body)
-        raise SystemExit(f"CF {method} {path} {e.code}") from e
+        # Report provider error codes only: never print request data, headers or secret values.
+        try:
+            errors = json.loads(e.read(65536)).get("errors", [])
+            codes = [x.get("code") for x in errors if isinstance(x, dict) and isinstance(x.get("code"), int)]
+        except Exception:
+            codes = []
+        raise SystemExit(f"CF {method} HTTP {e.code}; provider error codes={codes}") from e
 
 
 def d1(sql: str, params=None):
@@ -138,7 +142,7 @@ def put_module_worker(script: str, source: bytes) -> None:
 def main() -> int:
     files = [a for a in sys.argv[1:] if a and not a.startswith("-")]
     force = "--all" in sys.argv
-    if force or not files:
+    if force:
         files = [p for p in PATH_MAP if os.path.isfile(p)]
         extra = [p for p in WORKER_MAP if os.path.isfile(p)]
     else:
