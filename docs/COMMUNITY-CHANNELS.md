@@ -2,7 +2,7 @@
 
 > Current posture: ISM is the institutional operator designation in latent mode. StrataMesh is a non-commercial laboratory project; this designation does not identify a legal person, trader or fiscal operator. The former operator’s personal payment and contact routes are not represented as ISM’s own solicitation. Existing grants, contractual obligations, registered beneficiaries and automation remain unchanged; any new institutional financial representation requires explicit verification. Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218).
 
-**Institutional operator:** ISM (institutional operator, latent; non-commercial project) · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-SM-001<br>
+**Institutional operator:** ISM (institutional operator, latent; non-commercial project) · **Lab:** StrataMesh Laboratory · **Node:** FOG-NODE-PT-CM-001<br>
 **Tone:** open-source protocol lab, not crypto hype.  
 **Status:** Discourse **live** · GitHub org **live** · Hugging Face Hub **live (catalog)** · Reddit discontinued (ban) · Discord not primary
 
@@ -18,8 +18,7 @@
 | **Hugging Face Hub** | Catalog of means (not a subject) | https://huggingface.co/stratamesh | **Live (catalog)** |
 | **Reference node** | Public FOG node surface | https://node.spencer-morais.pt | **Live** |
 | **Status** | Pulse / health JSON | https://node.spencer-morais.pt/status | **Live** |
-| **Impact Fund** | Contributor grants (GitHub evidence) | https://node.spencer-morais.pt/fund | Lab V0 |
-| **ENI** | Legal entity | https://node.spencer-morais.pt/eni/ | Live |
+| **Impact Fund** | Public contribution evidence; historical grants subject to verification | https://node.spencer-morais.pt/fund | Lab V0 |
 | Contact | Institutional voice telephone | Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218) | Public contact; no active email asserted |
 
 ### Division of labour
@@ -29,7 +28,6 @@
 | **Discourse** | Human discussion, design critique, onboarding narrative |
 | **Hugging Face Hub** | Objects / means: dataset card, private desk model card, static org Space, Xet bucket catalog |
 | **node.spencer-morais.pt** | Public node, portal, status, fund UI |
-| **DeoMail ENI** | Operational mail (`geral@` / `noreply@eni…`) |
 
 Hub inference is a **separate prepaid meter** (HOLD). See [HUB.md](./HUB.md) and [ops/METABOLISM.md](../ops/METABOLISM.md).
 
@@ -68,7 +66,7 @@ Setup runbook: [DISCOURSE-SETUP.md](./DISCOURSE-SETUP.md)
 | Repo | Role |
 |------|------|
 | [stratamesh-core](https://github.com/StrataMesh-Laboratory/stratamesh-core) | Protocol / node reference |
-| [spencer-morais-node](https://github.com/StrataMesh-Laboratory/spencer-morais-node) | FOG-NODE-PT-SM-001 surface |
+| [spencer-morais-node](https://github.com/StrataMesh-Laboratory/spencer-morais-node) | FOG-NODE-PT-CM-001 surface |
 | [stratamesh-laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory) | Lab meta |
 | [stratamesh-impact-fund](https://github.com/StrataMesh-Laboratory/stratamesh-impact-fund) | Fund app |
 | [.github](https://github.com/StrataMesh-Laboratory/.github) | Org profile / templates |
@@ -81,7 +79,7 @@ Setup runbook: [DISCOURSE-SETUP.md](./DISCOURSE-SETUP.md)
 
 | Object | Kind | URL | Note |
 |--------|------|-----|------|
-| Org | — | https://huggingface.co/stratamesh | Admin `calhegasmorais` |
+| Org | — | https://huggingface.co/stratamesh | Organisation account; no legal or operator attribution |
 | `stratamesh/README` | static Space | https://huggingface.co/spaces/stratamesh/README | Org card. Free. |
 | `stratamesh/lab` | dataset | https://huggingface.co/datasets/stratamesh/lab | Public facts. No weights/tokens/secrets. |
 | `stratamesh/edge-grok` | model (private) | https://huggingface.co/stratamesh/edge-grok | Desk means, not a being. |
