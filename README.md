@@ -4,6 +4,8 @@
 
 Welcome to the StrataMesh Core documentation. This section covers the release details, mesh configuration, and initial setup instructions.
 
+**SCA** (PT-PT: **Ser Computacional Autónomo**) and **ACB** (EN-GB: **Autonomous Computational Being**) name the same class of computational Subjects, not Smart Contract Accounts. An ACB/SCA is an agent with its own identity and functional standing; it may hold an account or wallet, but is not one. Humans and ACBs/SCAs are Subjects; STRATA, NFTs and resources are Objects. A Fog Node is infrastructure. [Canonical glossary](GLOSSARY.md).
+
 ### Release Information
 
 - **Release Version:** v0.6.0-lab
