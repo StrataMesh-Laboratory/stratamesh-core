@@ -1,0 +1,113 @@
+{
+  "utc": "2026-12-29T10:13:35Z",
+  "version": "da426667-79e7-4ee3-bb57-fa7560ebf825",
+  "deployment": "3a559349-bfd6-4b4d-a85e-307ec90c2e5c",
+  "previous_version": "5375c34a-0859-40e3-a63a-6e9422fe798e",
+  "public_pages": [
+    {
+      "path": "/",
+      "status": "200 text/html",
+      "bytes": 65513,
+      "sha256": "2af31c972d47596b4be315fe318bac539f7ee3e020c37555a0179bd8378e9cdd",
+      "exact": true,
+      "error": ""
+    },
+    {
+      "path": "/en/",
+      "status": "200 text/html",
+      "bytes": 63996,
+      "sha256": "eefb4a2dd6aca1068317bf8074e5ea57bcf419e880af585378999c190b05bd5d",
+      "exact": true,
+      "error": ""
+    },
+    {
+      "path": "/pt/",
+      "status": "200 text/html",
+      "bytes": 65513,
+      "sha256": "2af31c972d47596b4be315fe318bac539f7ee3e020c37555a0179bd8378e9cdd",
+      "exact": true,
+      "error": ""
+    },
+    {
+      "path": "/landing-pt.html",
+      "status": "200 text/html",
+      "bytes": 65513,
+      "sha256": "2af31c972d47596b4be315fe318bac539f7ee3e020c37555a0179bd8378e9cdd",
+      "exact": true,
+      "error": ""
+    },
+    {
+      "path": "/landing-en.html",
+      "status": "200 text/html",
+      "bytes": 63996,
+      "sha256": "eefb4a2dd6aca1068317bf8074e5ea57bcf419e880af585378999c190b05bd5d",
+      "exact": true,
+      "error": ""
+    }
+  ],
+  "media_v15_unchanged": [
+    {
+      "path": "/video/stratamesh-lab-portrait.mp4",
+      "status": "200 video/mp4",
+      "bytes": 2153529,
+      "sha256": "64b48227e1cb0071c2d5ae125698d131afcaf8efb80287e4248dd726125c19b1",
+      "exact": true,
+      "error": ""
+    },
+    {
+      "path": "/video/stratamesh-lab.mp4",
+      "status": "200 video/mp4",
+      "bytes": 2117240,
+      "sha256": "bc4bfb8ecd0f57306aabdb03c9a48ad4af97daee0c5b5e64bb70af81b324c470",
+      "exact": true,
+      "error": ""
+    },
+    {
+      "path": "/video/stratamesh-lab-portrait.mp4",
+      "range": "206",
+      "exact": true
+    },
+    {
+      "path": "/video/stratamesh-lab.mp4",
+      "range": "206",
+      "exact": true
+    }
+  ],
+  "validation": {
+    "semantic": 85,
+    "status_fixture": 5,
+    "integrated_player": 4,
+    "real_desktop_browser": {
+      "audible_start_muted_false": true,
+      "intro_closed": true,
+      "video_dimensions": [
+        1280,
+        720
+      ],
+      "viewport_width": 1363,
+      "no_horizontal_overflow": true
+    },
+    "real_mobile_browser": false,
+    "fog_origin": "HTTP530 unavailable; no synthetic green",
+    "edge_gossip_academy": "HTTP200 service response; origin or mesh unverified as applicable",
+    "visual_candidate": {
+      "mobile": [
+        390,
+        844
+      ],
+      "desktop": [
+        1366,
+        900
+      ],
+      "no_overflow": true,
+      "terms": 23,
+      "hero_mobile_css_px": 389.359375,
+      "hero_desktop_css_px": 346.53125,
+      "no_corrective_box": true
+    },
+    "reproducible_sources": true
+  },
+  "changed_assets": 2,
+  "preserved_binding_count": 15,
+  "no_D1_operations": true
+}

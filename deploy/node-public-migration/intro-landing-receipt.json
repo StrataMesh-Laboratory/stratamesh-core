@@ -1,32 +1,32 @@
 [
   {
     "path": "/index.html",
-    "before_sha256": "f4a250718fd8e9fa5a3bea8b226e78a280a900672bf95817833d0fef7aed685a",
-    "after_sha256": "a408a073da53e9b9e7868bf9efaf54c1b2e881756b6dfa65823502d28b4c7986",
+    "before_sha256": "06eea2bfaf79a1dd9ea51fc827f026863fc352412d3b561b5b91ecd2b9a3e6d5",
+    "after_sha256": "2af31c972d47596b4be315fe318bac539f7ee3e020c37555a0179bd8378e9cdd",
     "only_url_revision": true
   },
   {
     "path": "/en/index.html",
-    "before_sha256": "01923a87e618213205a043c9dcdcbe812e02b18229038d869405650eed6f4b40",
-    "after_sha256": "e21283ffb74e30ea177f9e383fb49ba2e92e678382825c5d39ef0edbc344396f",
+    "before_sha256": "c2b2a6dc44c1a290b3664235744b45c7780c09aa9690803289df7bd82dd743f8",
+    "after_sha256": "eefb4a2dd6aca1068317bf8074e5ea57bcf419e880af585378999c190b05bd5d",
     "only_url_revision": true
   },
   {
     "path": "/pt/index.html",
-    "before_sha256": "f4a250718fd8e9fa5a3bea8b226e78a280a900672bf95817833d0fef7aed685a",
-    "after_sha256": "a408a073da53e9b9e7868bf9efaf54c1b2e881756b6dfa65823502d28b4c7986",
+    "before_sha256": "06eea2bfaf79a1dd9ea51fc827f026863fc352412d3b561b5b91ecd2b9a3e6d5",
+    "after_sha256": "2af31c972d47596b4be315fe318bac539f7ee3e020c37555a0179bd8378e9cdd",
     "only_url_revision": true
   },
   {
     "path": "/landing-pt.html",
-    "before_sha256": "f4a250718fd8e9fa5a3bea8b226e78a280a900672bf95817833d0fef7aed685a",
-    "after_sha256": "a408a073da53e9b9e7868bf9efaf54c1b2e881756b6dfa65823502d28b4c7986",
+    "before_sha256": "06eea2bfaf79a1dd9ea51fc827f026863fc352412d3b561b5b91ecd2b9a3e6d5",
+    "after_sha256": "2af31c972d47596b4be315fe318bac539f7ee3e020c37555a0179bd8378e9cdd",
     "only_url_revision": true
   },
   {
     "path": "/landing-en.html",
-    "before_sha256": "d72509fb807077b6dda6b24d2d3320f7efa9085052b2c4cedf3cc961624d5da5",
-    "after_sha256": "3bbb232c38ac9d709cbfa77380f651380b98f7d509e0b2b2d041fed35161975d",
+    "before_sha256": "c2b2a6dc44c1a290b3664235744b45c7780c09aa9690803289df7bd82dd743f8",
+    "after_sha256": "eefb4a2dd6aca1068317bf8074e5ea57bcf419e880af585378999c190b05bd5d",
     "only_url_revision": true
   }
 ]

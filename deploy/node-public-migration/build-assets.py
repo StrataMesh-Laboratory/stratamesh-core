@@ -18,11 +18,10 @@ for f in src.rglob('*'):
   for h,pp in maprev.items():s=s.replace('https://'+h+'.stratamesh.workers.dev',N+pp)
   s=s.replace(N+'/edge/api/',N+'/api-edge/').replace(N+'/edge/api"',N+'/api-edge"').replace(N+'/sandbox/sandbox',N+'/sandbox').replace(N+'/sandbox/gnu-atelier.html',N+'/gnu-atelier.html').replace(N+'/status/status',N+'/status/')
   if rel.suffix=='.html':s=s.replace('</head>','<link rel="stylesheet" href="/assets/casa-node.css"/>\n</head>',1)
-  # Replace the old five live probes in the landing with one authoritative aggregate, with no synthetic status claims.
+  # Source owns the truthful health projection; do not overwrite it at build time.
   if str(rel) in ('index.html','en/index.html','pt/index.html','landing-pt.html','landing-en.html'):
-   pat=r'\(async function\(\)\{\s*var box=document\.getElementById\(\x27livePills\x27\);.*?\}\)\(\);'
-   new="""(async function(){const box=document.getElementById('livePills'),meta=document.getElementById('liveMeta');if(!box)return;function pill(label,value){const e=document.createElement('span');e.className='pill '+(value===true?'ok':value===false?'err':'');e.textContent=label+' '+(value===true?'OK':value===false?'—':'?');return e}try{const r=await fetch('/status/',{headers:{Accept:'application/json'}});if(!r.ok)throw Error('status');const d=await r.json();box.replaceChildren(pill('status',true),pill('fog',typeof d.upstream?.fog==='boolean'?d.upstream.fog:undefined),pill('gossip',typeof d.spa?.aligned_with_gossip==='boolean'?d.spa.aligned_with_gossip:undefined),pill('edge',undefined),pill('academy',undefined));if(meta)meta.textContent=[d.version||'status',d.spa?.total!==undefined?'n='+d.spa.total:'',typeof d.spa?.mesh_member==='boolean'?'mesh_member='+d.spa.mesh_member:'',d.timestamp||''].filter(Boolean).join(' · ')}catch(_){box.replaceChildren(pill('status',false));if(meta)meta.textContent=''}})();"""
-   s,n=re.subn(pat,lambda _:new,s,count=1,flags=re.S);assert n==1,rel
+   assert all(x in s for x in ('/status/health','/api-fog/v1/origin','/gossip/health','/edge/health','/academy/health','origin unverified')),(rel,'canonical status script missing')
+   assert "pill('edge',undefined)" not in s and 'stratamesh.discourse.group' not in s,(rel,'stale public content')
   assert old.count('André Manuel Calhegas Morais')==s.count('André Manuel Calhegas Morais'),rel
   if s!=old:changes.append(str(rel));b=s.encode()
  o.write_bytes(b)

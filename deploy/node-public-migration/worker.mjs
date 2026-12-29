@@ -79,6 +79,7 @@ export default {async fetch(req,env){
    const j=await boundedJSON(r);
    if(u.pathname==='/edge/health'&&isObject(j)&&j.service==='stratamesh-edge-grok'&&j.node_id==='EDGE-GROK-CMN-001'&&j.role==='edge'&&j.status==='ok'&&!['signature','signature_input','content_digest','hmac','signed_payload'].some(k=>Object.hasOwn(j,k))){
     j.configured_topology={n:j.n??null,mesh_member:j.mesh_member??null};j.n=null;j.mesh_member=null;j.mesh_status='unverified';j.origin_status='unverified';j.institutional_authority='not_verified';j.service_response='reachable';
+    if(isObject(j.agent)&&typeof j.agent.email==='string'&&j.agent.email.endsWith('@calhegasmorais.pt'))delete j.agent.email;
     return new Response(JSON.stringify(j,null,2)+'\n',{status:200,headers:headersFor(r,true)});
    }
    if(u.pathname==='/gossip/health'&&j!==null&&publicJson(u.pathname,j))return new Response(JSON.stringify(j,null,2)+'\n',{status:200,headers:headersFor(r,true)});

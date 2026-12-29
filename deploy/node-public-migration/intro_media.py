@@ -55,7 +55,10 @@ def patch_landing_urls(dst:pathlib.Path,media:dict)->list[dict]:
    rx=re.compile(r'(["\'])'+re.escape(path)+r'(?:\?v=[0-9a-f]{64})?\1')
    after,n=rx.subn(lambda m:m.group(1)+path+'?v='+desc['sha256']+m.group(1),after)
    assert n==1,(rel,path,n)
-  assert all(after.count(x)==s.count(x)==1 for x in ['v.addEventListener("ended", done)','v.muted=true;','var portrait=window.matchMedia(', 'classList.add("lab-intro-lock")'] if x not in ['classList.add("lab-intro-lock")'])
+  # Support archived fixtures and the current audible player; never modify controls.
+  controls=['v.muted=true;','var portrait=window.matchMedia(']
+  controls+=(['v.addEventListener("ended",done)','playSound(false);'] if 'playSound(false);' in s else ['v.addEventListener("ended", done)'])
+  assert all(after.count(x)==s.count(x)==1 for x in controls)
   # Prove normalization back to prior URL values is byte-exact apart from revision query.
   norm=lambda x:re.sub(r'(/video/stratamesh-lab(?:-portrait)?\.(?:mp4|jpg))\?v=[0-9a-f]{64}',r'\1',x)
   assert norm(after)==norm(s),(rel,'non-URL change')
