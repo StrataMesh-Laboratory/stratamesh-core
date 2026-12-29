@@ -1,0 +1,5 @@
+# OS source recovery (staging only)
+
+Restored the original BancadaCanvas from bf329e83464efb7d2bcf06b66b6b876b689b5310, SHA-256 78912dc6b84c787eb4a30970ed59f0fe7f65c10bb9516cac7fff54f54e0d219d. Recovered tracked stylesheet bytes and reconstructed stateless UI and pure calculation modules from the historical compiled artifact. Reconstruction is not presented as original source. Casa styling and Spencer-Morais Node branding applied separately.
+
+70 local parity checks passed against historical compiled functions; a strictly isolated fixture compiled 57 modules. The normal OS build is not ready: missing real node-state, stateful UI, diagrams and site copy sources; some original graphical assets remain missing. This commit contains neither the legacy authority shim nor any test-only authentication, fabricated state, or compiled fixture. Do not deploy the OS until the real source and authorised end-to-end contracts are restored. Public presentation remains on its separately validated asset deployment.

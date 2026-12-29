@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { Painel } from "@/components/painel";
 import "./styles.css";
+import "./os-casa.css";
 
 const lang: "pt" | "en" = window.location.pathname.startsWith("/en") ? "en" : "pt";
 document.documentElement.lang = lang === "en" ? "en-GB" : "pt-PT";
@@ -15,7 +16,7 @@ function Chrome() {
       <div className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-6 py-3">
           <a href="/" className="mono text-[0.75rem] text-muted">
-            <strong className="text-fg">Calhegas Morais</strong> · {pt ? "Painel OS" : "OS panel"}
+            <strong className="text-fg">Spencer-Morais Node</strong> · {pt ? "Painel OS" : "OS panel"}
           </a>
           <nav className="mono flex flex-wrap items-center gap-3 text-[0.75rem] text-muted" aria-label={pt ? "Navegação" : "Navigation"}>
             <a href="/roadmap">{pt ? "Mapa" : "Map"}</a>

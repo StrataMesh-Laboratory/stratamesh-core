@@ -18,13 +18,13 @@ export const PHASES: Phase[] = [
       kicker: "Fundação",
       title: "Nó de laboratório",
       body: "FOG-NODE-PT-CM-001 sob AMCM ENI. Identidade visual, sítio institucional, portal de leitura. Sem oferta pública MiCA.",
-      items: ["Domínio calhegasmorais.pt", "Clearance pública / interna / staff", "Orquestrador grounded (não chatbot)"],
+      items: ["Domínio node.spencer-morais.pt", "Clearance pública / interna / staff", "Orquestrador grounded (não chatbot)"],
     },
     en: {
       kicker: "Foundation",
       title: "Laboratory node",
       body: "FOG-NODE-PT-CM-001 under AMCM ENI. Visual identity, institutional site, reading portal. No MiCA public offer.",
-      items: ["Domain calhegasmorais.pt", "Public / internal / staff clearance", "Grounded Orchestrator (not a chatbot)"],
+      items: ["Domain node.spencer-morais.pt", "Public / internal / staff clearance", "Grounded Orchestrator (not a chatbot)"],
     },
   },
   {

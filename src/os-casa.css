@@ -1,0 +1,10 @@
+
+/* Spencer-Morais Casa public visual language; preserve all functional UI geometry. */
+:root{color-scheme:light dark;--color-bg:#f6f2e9;--color-fg:#1e2421;--color-muted:#514b41;--color-line:#a1ada9;--color-line2:#a1ada9;--color-accent:#42595f;--font-serif:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;--font-sans:var(--font-serif);--font-mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media screen{:root{color-scheme:dark;--color-bg:#171f22;--color-fg:#f3f0e9;--color-muted:#ccd4d1;--color-line:#617476;--color-line2:#617476;--color-accent:#c5dcd8}}
+body{font-family:var(--font-serif);font-size:1.1875rem;line-height:1.62;font-weight:400;background:var(--color-bg);color:var(--color-fg)}
+@media screen{body{background:radial-gradient(ellipse at 60% 4%,#293639 0,transparent 35rem),linear-gradient(165deg,#1b2529,#171f22 65%)}}
+h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:-.025em;color:var(--color-fg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+@media(max-width:640px){body{font-size:1.0625rem}}
+@media print{body{background:#fff!important;color:#000!important}}
