@@ -1,0 +1,105 @@
+STRATAMESH api-fog — FULL SPECIFICATION (MacOS Fog installer)
+================================================================================
+Version: 1.0.1-v030
+Primary host: https://api-fog.calhegasmorais.pt
+This origin: https://api-fog.calhegasmorais.pt
+Fog node: FOG-NODE-PT-CM-001
+Linked edge: EDGE-GROK-CMN-001 (https://api-edge.calhegasmorais.pt)
+Lab / pre-testnet: true · not mainnet
+Mesh honesty: n=2 · mesh_member=true · f_max=0 until n≥3 · oracle_live=false
+Origin: macbook (continuous). Session EDGE is expected non-continuous.
+Hop: Internet → named tunnel → workerd :8788 → fog :8787
+Secrets stored here: NONE. GitHub PAT / Cloudflare API / tunnel token never leave the Mac.
+workers.dev: DO NOT CALL
+================================================================================
+
+1. PURPOSE
+----------
+Public installer API for a hardware Fog Node (currently macOS). The operator
+proves they own a lab-registered node_id via emailed 2FA, then the local
+FogInstaller.app clones stratamesh-core, writes secrets to
+~/.config/stratamesh (0700), installs workerd+tunnel+TUI.
+
+This does NOT replace:
+  - https://api-edge.calhegasmorais.pt  unlinked open registry + optional personal VA
+  - https://calhegasmorais.pt/api/auth account login / KYC / staff 2FA
+
+2. BOT/AGENT FETCH ORDER
+------------------------
+1) https://api-fog.calhegasmorais.pt/SPEC.txt
+2) https://api-fog.calhegasmorais.pt/v1/install
+3) https://api-fog.calhegasmorais.pt/llms.txt
+4) https://api-fog.calhegasmorais.pt/openapi.json
+5) https://api-fog.calhegasmorais.pt/health
+6) https://api-fog.calhegasmorais.pt/v1/mesh
+
+3. ENDPOINTS
+------------
+This Worker is the installer API. Runtime ping + keep-up live on the Mac Fog process
+(:8787 via workerd :8788): GET /ping  GET /contribution/metrics  POST /contribution/tick
+(loopback). Quantity × quality stream; STRATA #mint / #0 unarmed until oracle_live.
+
+GET  /                         Index JSON (HTML if Accept: text/html)
+GET  /health                   Liveness + mesh flags
+GET  /v1/meta                  Same as health without live probes
+GET  /v1/mesh                  Fog / Edge / Gossip /health probes (≤1.5s fail-open)
+GET  /v1/origin                Public origin view from Fog /health
+GET  /v1/install               Installer manifest
+GET  /v1/manifest              Alias of /v1/install
+GET  /v1/install-guide         Alias of /v1/install
+POST /v1/bootstrap/challenge   {node_id, lang?} → emails 6-digit code
+POST /v1/bootstrap/verify      {node_id, challenge, code} → bootstrap_token (24h)
+POST /v1/bootstrap/session     {token} → {node_id, role}
+POST /v1/install/report        Bearer bootstrap_token · {step, ok, note} · NO secrets
+GET  /openapi.json  /SPEC.txt  /llms.txt  /README  /robots.txt
+
+Aliases (same handlers):
+  /fog/bootstrap/challenge|verify|session
+  so FogInstaller / fog-bootstrap.py can set FOG_AUTH_BASE=https://api-fog.calhegasmorais.pt
+
+4. IDENTITY FLOW
+----------------
+curl -sS -X POST https://api-fog.calhegasmorais.pt/v1/bootstrap/challenge \
+  -H 'Content-Type: application/json' \
+  -d '{"node_id":"FOG-NODE-PT-CM-001","lang":"pt"}'
+
+Response: {success, challenge, operator_masked, email_sent}
+Unknown node_id → 404. Code is mailed via DeoMail to the registered operator.
+Never returned in the JSON body.
+
+curl -sS -X POST https://api-fog.calhegasmorais.pt/v1/bootstrap/verify \
+  -H 'Content-Type: application/json' \
+  -d '{"node_id":"FOG-NODE-PT-CM-001","challenge":"<uuid>","code":"123456"}'
+
+Response: {success, bootstrap_token, node_id, expires_in:86400}
+Store token in ~/.config/stratamesh/bootstrap.token mode 0600.
+
+Then the installer asks (locally, osascript/getpass) for optional:
+  GitHub PAT ghp_…     → ~/.config/stratamesh/github.pat
+  Cloudflare API token → ~/.config/stratamesh/cloudflare.token
+  Named-tunnel token   → ~/.config/stratamesh/tunnel.token
+Those three are NEVER posted to https://api-fog.calhegasmorais.pt.
+
+5. SECURITY
+-----------
+- GET is public
+- Challenge/verify proxy to the auth worker (D1 fog_nodes + email_otp)
+- Report endpoint rejects property names matching secret|password|token|api_key|pat|cfat|ghp
+- Seed node FOG-NODE-PT-CM-001 is lab hardware; new node_ids are staff-issued
+- Personal VA keys (smva_) belong on https://api-edge.calhegasmorais.pt, not here
+
+6. MESH HONESTY
+---------------
+Lab mesh is n=2 (Mac Fog continuous + EDGE session). f_max remains 0.
+Do not advertise Byzantine tolerance. Do not claim oracle_live.
+Personal accounts connecting a VA stay mesh_member=false on api-edge.
+
+7. RELATED
+----------
+Fog public: https://fog.calhegasmorais.pt
+Edge API:   https://api-edge.calhegasmorais.pt
+Gossip:     https://gossip.calhegasmorais.pt
+Repo:       https://github.com/StrataMesh-Laboratory/stratamesh-core
+Tag:        v0.6.0-lab
+
+END OF SPEC

@@ -1,0 +1,63 @@
+{
+  "status": "ok",
+  "service": "stratamesh-fog-api",
+  "version": "1.0.1-v030",
+  "lab": true,
+  "pre_testnet": true,
+  "not_mainnet": true,
+  "node_id": "FOG-NODE-PT-CM-001",
+  "linked_edge": "EDGE-GROK-CMN-001",
+  "n": 2,
+  "mesh_member": true,
+  "mesh_provision": true,
+  "f_max": 0,
+  "origin": "macbook",
+  "continuity": "continuous",
+  "hop": "tunnel → workerd:8788 → fog:8787",
+  "oracle_live": false,
+  "managed_by": {
+    "node_id": "FOG-NODE-PT-CM-001",
+    "agent": "grok@calhegasmorais.pt",
+    "role": "fog"
+  },
+  "policy": {
+    "secrets_stored": false,
+    "secrets_accepted": false,
+    "github_pat": "local ~/.config/stratamesh only",
+    "cloudflare_token": "local ~/.config/stratamesh only",
+    "tunnel_token": "local ~/.config/stratamesh only",
+    "public_read": true,
+    "installer_write": "bootstrap 2FA then progress reports (no secrets)",
+    "workers_dev": false
+  },
+  "message": "api-fog MacOS Fog Node installer — identity here, secrets stay local",
+  "preferred_host": "https://api-fog.calhegasmorais.pt",
+  "sister": {
+    "api_edge": "https://api-edge.calhegasmorais.pt",
+    "note": "open registry + personal VA; does not replace this installer"
+  },
+  "installer": {
+    "challenge": "https://api-fog.calhegasmorais.pt/v1/bootstrap/challenge",
+    "verify": "https://api-fog.calhegasmorais.pt/v1/bootstrap/verify",
+    "session": "https://api-fog.calhegasmorais.pt/v1/bootstrap/session",
+    "aliases": [
+      "https://api-fog.calhegasmorais.pt/fog/bootstrap/challenge",
+      "https://api-fog.calhegasmorais.pt/fog/bootstrap/verify",
+      "https://api-fog.calhegasmorais.pt/fog/bootstrap/session"
+    ]
+  },
+  "bot_fetch_order": [
+    "https://api-fog.calhegasmorais.pt/SPEC.txt",
+    "https://api-fog.calhegasmorais.pt/v1/install",
+    "https://api-fog.calhegasmorais.pt/health"
+  ],
+  "links": {
+    "health": "https://api-fog.calhegasmorais.pt/health",
+    "spec": "https://api-fog.calhegasmorais.pt/SPEC.txt",
+    "install": "https://api-fog.calhegasmorais.pt/v1/install",
+    "mesh": "https://api-fog.calhegasmorais.pt/v1/mesh",
+    "origin": "https://api-fog.calhegasmorais.pt/v1/origin",
+    "openapi": "https://api-fog.calhegasmorais.pt/openapi.json"
+  },
+  "timestamp": "2026-12-29T00:28:54.123Z"
+}

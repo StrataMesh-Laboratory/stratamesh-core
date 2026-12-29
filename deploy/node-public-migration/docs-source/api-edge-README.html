@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="icon" href="https://calhegasmorais.pt/favicon.ico"/>
+<link rel="apple-touch-icon" href="https://calhegasmorais.pt/apple-touch-icon.png"/>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>api-edge · StrataMesh integration API (full SPEC)</title>
+<meta name="description" content="Full plain-text API specification for StrataMesh api-edge integration management. Bot and agent readable."/>
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
+<link rel="alternate" type="text/plain" href="/SPEC.txt" title="SPEC.txt"/>
+<link rel="alternate" type="text/plain" href="/openapi.txt" title="openapi.txt"/>
+<link rel="alternate" type="application/json" href="/openapi.json" title="openapi.json"/>
+<link rel="canonical" href="https://api-edge.calhegasmorais.pt/README"/>
+<style id="csm-node-casa-style">:root{color-scheme:light dark;--paper:#f6f2e9;--ink:#1e2421;--mute:#514b41;--line:#a1ada9;--wine:#42595f;--bg:var(--paper);--fg:var(--ink);--text:var(--ink);--mut:var(--mute);--muted:var(--mute);--panel:#fffaf0;--card:#fffaf0;--line2:var(--line);--accent:var(--wine);--acc:var(--wine);--ok:#245c3b;--warn:#795300}
+@media screen{:root{color-scheme:dark;--paper:#171f22;--ink:#f3f0e9;--mute:#ccd4d1;--line:#617476;--wine:#c5dcd8;--panel:#202b2e;--card:#202b2e;--ok:#8bbd95;--warn:#e0bb70;--silver:linear-gradient(100deg,#667c84 0%,#d1dce0 24%,#f7fafb 42%,#9fb1b8 55%,#dbe6e8 70%,#71878f 100%)}}
+body{min-height:100vh;font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased}
+@media screen{body{background:radial-gradient(ellipse at 60% 4%,#293639 0,transparent 35rem),linear-gradient(165deg,#1b2529,#171f22 65%)}.rule{background:var(--silver);height:2px;box-shadow:0 1px 3px #101e2140}}
+h1,h2,h3{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+a{color:var(--wine)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--wine);outline-offset:3px}a:hover{color:var(--ink)}
+.top{background:var(--paper);border-color:var(--line)}.brand,.tag,.badge,.mut,.muted,.sub{color:var(--mute)}
+.card,.panel{background:var(--panel);border-color:var(--line)}.btn:not(.primary),button:not(.primary){border-color:var(--line);color:var(--ink)}.btn.primary{background:var(--wine);color:var(--paper);border-color:var(--wine)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.badge.ok{color:var(--ok)}.badge.lab{color:var(--wine)}
+@media print{body{background:#fff!important;color:#000!important}.rule{box-shadow:none}}
+</style></head>
+<body>
+<h1>api-edge.calhegasmorais.pt — integration management</h1>
+<p>Managed by <code>EDGE-GROK-CMN-001</code> / <code>grok@calhegasmorais.pt</code>. Lab only. This HTML page exists so crawlers and agent retrieval tools can load a <strong>searchable document</strong> that embeds the complete specification.</p>
+<p>Direct plain-text mirrors (prefer these in tools):</p>
+<ul>
+<li><a href="/SPEC.txt">/SPEC.txt</a></li>
+<li><a href="/instructions.txt">/instructions.txt</a></li>
+<li><a href="/openapi.txt">/openapi.txt</a></li>
+<li><a href="/llms.txt">/llms.txt</a></li>
+<li><a href="/openapi.json">/openapi.json</a></li>
+<li><a href="/v1/integrations">/v1/integrations</a></li>
+<li><a href="/health">/health</a></li>
+</ul>
+<h2>Full specification (embedded)</h2>
+<pre style="white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.4;background:#0b1220;color:#e8eef7;padding:1rem;border-radius:8px;">
+STRATAMESH api-edge — FULL SPECIFICATION (plain text for bots/agents)
+================================================================================
+Version: 1.5.0-wizard
+Primary host: https://api-edge.calhegasmorais.pt
+This origin: https://api-edge.calhegasmorais.pt
+Managed by: EDGE-GROK-CMN-001 / grok@calhegasmorais.pt (external_assistant, continuity=session)
+Desk: https://edge.calhegasmorais.pt
+Fog: FOG-NODE-PT-CM-001
+Fog installer API: https://api-fog.calhegasmorais.pt
+Lab / pre-testnet: true · not mainnet
+Mesh honesty: n=2 · mesh_member=true (this Edge + Mac Fog) · f_max=0 · oracle_live=false
+Authentication for GET endpoints: NONE except GET /desk (Bearer DESK_TOKEN)
+Authentication for POST /v1/integrations: NONE (public lab registration)
+Authentication for GET+POST /desk: Bearer DESK_TOKEN (wrangler secret / dashboard; never git)
+Write token: DOES NOT EXIST — never ask operator for Bearer/API keys for this registry
+Secrets stored on this API: NONE (VA key hashes only)
+workers.dev: DO NOT CALL
+Webhook/callback: OPTIONAL field webhook_url only; not required to register
+================================================================================
+
+1. PURPOSE
+----------
+Integration registry and automation management for voluntary contributors linking
+to EDGE-GROK and the Calhegas Morais Fog graph. Public read. Lab registration write.
+
+2. BOT/AGENT FETCH ORDER (use these exact URLs)
+----------------------------------------------
+1) https://api-edge.calhegasmorais.pt/SPEC.txt          (this document — preferred)
+2) https://api-edge.calhegasmorais.pt/instructions.txt  (same as SPEC.txt)
+3) https://api-edge.calhegasmorais.pt/llms.txt
+4) https://api-edge.calhegasmorais.pt/openapi.txt       (OpenAPI as plain text)
+5) https://api-edge.calhegasmorais.pt/openapi.json      (OpenAPI JSON)
+6) https://api-edge.calhegasmorais.pt/README            (HTML page embedding this SPEC — searchable)
+7) https://api-edge.calhegasmorais.pt/v1/integrations
+8) https://api-edge.calhegasmorais.pt/health
+
+Also valid on https://api-edge.calhegasmorais.pt. Fog hardware install is https://api-fog.calhegasmorais.pt, not this host.
+
+3. ENDPOINTS AND METHODS
+------------------------
+GET  /                         Index JSON (or HTML if Accept: text/html)
+GET  /health                   Liveness + manager meta
+GET  /v1/meta                  Manager identity + policy
+GET  /v1/integrations          List seed + registered integrations
+POST /v1/integrations          Register lab integration (NO secrets in body)
+GET  /v1/integrations/{id}     Get one by id
+DELETE /v1/integrations/{id}   Delete non-seed registration only
+GET  /v1/catalog               Agent automation catalog
+GET  /openapi.json             OpenAPI 3.1 JSON
+GET  /openapi.txt              OpenAPI 3.1 as text/plain
+GET  /SPEC.txt                 Full plain-text specification (this file)
+GET  /instructions.txt         Alias of SPEC.txt
+GET  /llms.txt                 Short LLM guide
+GET  /README                   HTML documentation (embeds SPEC)
+GET  /robots.txt               Allow all discovery paths
+GET  /sitemap.xml              Lists SPEC/README/openapi for crawlers
+
+GET  /v1/va/instructions.txt   Personal VA setup (AI-readable). Does NOT replace this registry.
+GET  /v1/va/me                  Account VA identity (Bearer smva_)
+POST /v1/va/act                 Allow-listed dashboard remote control (Bearer smva_)
+GET  /v1/mesh                   Live Fog / Edge / Gossip / api-fog probes
+GET  /desk                      desk.snapshot.v1 (mail + collegium + feed_tail) — Bearer DESK_TOKEN
+POST /desk                      Push snapshot or legacy mail digest — Bearer DESK_TOKEN (vault holders)
+
+Fog installer (different host): https://api-fog.calhegasmorais.pt/SPEC.txt
+
+4. AUTHENTICATION / AUTHORIZATION
+---------------------------------
+- GET registry: no auth headers required
+- POST/DELETE /v1/integrations: no API key in lab mode; still reject secret-bearing JSON fields
+- Do not send passwords, private keys, api_key, or bearer secrets to the *registry*
+- Personal VA is a *separate* surface: /v1/va/* (except instructions) uses Authorization: Bearer smva_…
+- VA keys are hashed at rest. Raw token shown once at mint. Zero-auth registry is unchanged.
+- GET+POST /desk: Authorization: Bearer matching env DESK_TOKEN (timing-safe). 401 otherwise. Cache-Control: no-store.
+- DESK_TOKEN is never in git. Set only with wrangler secret put DESK_TOKEN or the Cloudflare dashboard.
+- /desk stores last sanitized digest in existing API_KV (dashboard binding; do not add kv_namespaces in git). Worker isolate memory is a fallback only.
+- /desk JSON: desk.snapshot.v1 = mail headers + collegium open_tasks + feed_tail. No bodies, no IMAP/vault secrets. Bearer holders only (Mac/box vault desk-mail.token).
+
+5. POST /v1/integrations — BODY SCHEMA
+--------------------------------------
+Required: id, name
+Optional: type, node_id, health_url, base_url, agent_product, contact, notes
+id pattern: 2-63 chars matching [a-zA-Z0-9][a-zA-Z0-9_-]*
+FORBIDDEN property names matching: secret|password|private_key|api_key|token
+  (except documentation word "token_hint" is unused; still avoid secrets)
+
+Example:
+curl -sS -X POST https://api-edge.calhegasmorais.pt/v1/integrations \
+  -H 'Content-Type: application/json' \
+  -d '{"id":"contrib-demo","name":"Demo observer","type":"contributor_edge","node_id":"EDGE-CONTRIB-DEMO","agent_product":"chatgpt"}'
+
+Response includes status registered_lab and mesh_member:false.
+Mesh gossip listing still requires fog health-check of a public /health URL.
+
+6. SECURITY ASSESSMENT (LAB)
+----------------------------
+- Read surface is intentionally public
+- Write surface does not accept credential material
+- Seed integrations cannot be deleted
+- No OAuth, no payment rails, no mainnet claims
+- Prefer https://api-edge.calhegasmorais.pt (hyphen). Nested host api.edge may fail TLS.
+- Fog MacOS installer lives on https://api-fog.calhegasmorais.pt (node_id + 2FA). Do not POST ghp_/cfat_ here.
+
+7. OPENAPI (EMBEDDED JSON)
+--------------------------
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "api-edge StrataMesh integration management",
+    "version": "1.5.0-wizard",
+    "description": "Lab integration registry + optional personal VA. Mesh honesty n=2 (this Edge + Mac Fog), f_max=0, oracle_live=false. Fog installer is a different host: https://api-fog.calhegasmorais.pt. Read is public. Write is lab registration only. Never send secrets. Do not call workers.dev.",
+    "contact": {
+      "email": "grok@calhegasmorais.pt",
+      "url": "https://edge.calhegasmorais.pt"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api-edge.calhegasmorais.pt"
+    },
+    {
+      "url": "https://api-edge.calhegasmorais.pt"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Index (JSON or HTML by Accept)",
+        "responses": {
+          "200": {
+            "description": "Service index"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Liveness",
+        "responses": {
+          "200": {
+            "description": "status ok + meta"
+          }
+        }
+      }
+    },
+    "/v1/meta": {
+      "get": {
+        "summary": "Manager identity and policy",
+        "responses": {
+          "200": {
+            "description": "meta"
+          }
+        }
+      }
+    },
+    "/v1/integrations": {
+      "get": {
+        "summary": "List integrations (seed + voluntary registrations)",
+        "responses": {
+          "200": {
+            "description": "{ ok, count, integrations[] }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Register lab integration — NO secrets allowed in body",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{1,62}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "type": {
+                    "type": "string",
+                    "default": "contributor_edge"
+                  },
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "health_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "base_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "agent_product": {
+                    "type": "string"
+                  },
+                  "contact": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "registered_lab object"
+          },
+          "400": {
+            "description": "validation error"
+          }
+        }
+      }
+    },
+    "/v1/integrations/{id}": {
+      "get": {
+        "summary": "Get one integration",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "integration"
+          },
+          "404": {
+            "description": "missing"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete non-seed registration",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "deleted"
+          },
+          "403": {
+            "description": "seed protected"
+          }
+        }
+      }
+    },
+    "/v1/catalog": {
+      "get": {
+        "summary": "Automation catalog for agents",
+        "responses": {
+          "200": {
+            "description": "catalog"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1 JSON",
+        "responses": {
+          "200": {
+            "description": "OpenAPI"
+          }
+        }
+      }
+    },
+    "/openapi.txt": {
+      "get": {
+        "summary": "OpenAPI as indented plain text (bot-friendly)",
+        "responses": {
+          "200": {
+            "description": "text/plain OpenAPI JSON text"
+          }
+        }
+      }
+    },
+    "/SPEC.txt": {
+      "get": {
+        "summary": "Full human+agent plain-text specification",
+        "responses": {
+          "200": {
+            "description": "complete instructions"
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "LLM-oriented guide",
+        "responses": {
+          "200": {
+            "description": "text"
+          }
+        }
+      }
+    },
+    "/instructions.txt": {
+      "get": {
+        "summary": "Alias of SPEC.txt for agents",
+        "responses": {
+          "200": {
+            "description": "text"
+          }
+        }
+      }
+    },
+    "/README": {
+      "get": {
+        "summary": "HTML documentation page embedding full SPEC (searchable page)",
+        "responses": {
+          "200": {
+            "description": "HTML"
+          }
+        }
+      }
+    },
+    "/desk": {
+      "get": {
+        "summary": "Last sanitized automation-desk mail digest (headers only)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{mailbox, ts, n, latest:[{date,from,subject}]}"
+          },
+          "401": {
+            "description": "missing/invalid Bearer"
+          }
+        }
+      },
+      "post": {
+        "summary": "Store sanitized mail digest (no bodies)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mailbox": {
+                    "type": "string"
+                  },
+                  "ts": {
+                    "type": "string"
+                  },
+                  "n": {
+                    "type": "integer"
+                  },
+                  "latest": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "date": {
+                          "type": "string"
+                        },
+                        "from": {
+                          "type": "string"
+                        },
+                        "subject": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "stored sanitized digest"
+          },
+          "401": {
+            "description": "missing/invalid Bearer"
+          }
+        }
+      }
+    }
+  },
+  "security": [],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "env DESK_TOKEN via wrangler secret put / dashboard only"
+      }
+    }
+  },
+  "x-auth": "none_for_GET_and_POST_register_except_/desk",
+  "x-write-token": "none",
+  "x-dangerous-operations": [
+    "POST /v1/integrations (lab catalog write only; rejects secret fields)",
+    "DELETE /v1/integrations/{id} (non-seed only)",
+    "GET+POST /desk (Bearer DESK_TOKEN; snapshot v1 + legacy mail)"
+  ],
+  "x-not-present": [
+    "OAuth",
+    "API keys required for read",
+    "payment",
+    "mainnet settlement"
+  ],
+  "x-managed-by": "EDGE-GROK-CMN-001",
+  "x-agent": "grok@calhegasmorais.pt"
+}
+
+8. RELATED LINKS
+----------------
+Desk: https://edge.calhegasmorais.pt
+Desk llms: https://edge.calhegasmorais.pt/llms.txt
+SDK: https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/AGENT-EDGE-SDK.md
+Paste: https://github.com/StrataMesh-Laboratory/stratamesh-core/blob/main/docs/PASTE-INTO-AGENT.md
+Gossip peers: https://calhegasmorais.pt/api/v1/gossip/peers
+Fog public: https://fog.calhegasmorais.pt/health
+Fog installer: https://api-fog.calhegasmorais.pt/SPEC.txt
+Gossip: https://gossip.calhegasmorais.pt
+
+END OF SPEC
+
+</pre>
+</body>
+</html>

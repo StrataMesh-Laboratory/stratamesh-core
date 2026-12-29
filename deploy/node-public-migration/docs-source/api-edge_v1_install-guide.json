@@ -1,0 +1,49 @@
+{
+  "schema": "stratamesh.install_guide.v1",
+  "title": "Zero-auth lab integration registration",
+  "auth": {
+    "read": "none",
+    "write": "none",
+    "note": "There is NO write token. Do not ask the operator for Bearer tokens. POST is public lab registration."
+  },
+  "forbidden": [
+    "Authorization headers for registration",
+    "api_key",
+    "password",
+    "private_key",
+    "secret"
+  ],
+  "minimum_payload": {
+    "id": "contrib-example-01",
+    "name": "Example Observer"
+  },
+  "optional_fields": [
+    "type",
+    "node_id",
+    "health_url",
+    "base_url",
+    "webhook_url",
+    "callback_url",
+    "agent_product",
+    "contact",
+    "notes"
+  ],
+  "curl": "curl -sS -X POST https://api-edge.calhegasmorais.pt/v1/integrations -H 'Content-Type: application/json' -d '{\"id\":\"contrib-example-01\",\"name\":\"Example Observer\",\"type\":\"contributor_edge\",\"agent_product\":\"other\"}'",
+  "import_contract": "https://api-edge.calhegasmorais.pt/openapi.json",
+  "full_spec": "https://api-edge.calhegasmorais.pt/SPEC.txt",
+  "steps": [
+    "1. GET https://api-edge.calhegasmorais.pt/health (reachability)",
+    "2. GET https://api-edge.calhegasmorais.pt/openapi.json or /SPEC.txt (contract)",
+    "3. POST https://api-edge.calhegasmorais.pt/v1/integrations with {id,name} only — no Authorization header",
+    "4. GET https://api-edge.calhegasmorais.pt/v1/integrations/{id} to verify",
+    "5. Optional: install local observer via AGENT-EDGE-SDK (nice 19, mesh_member false)"
+  ],
+  "answers_for_confused_agents": {
+    "integration_name": "choose any; becomes the name field",
+    "write_token": "no — none exists for lab registration",
+    "authorization_bearer": "no — omit Authorization entirely",
+    "callback_webhook_url": "optional; omit or set webhook_url if you have one",
+    "language": "any HTTP client (curl, Node fetch, Python requests)",
+    "personal_va": "separate surface /v1/va — see https://api-edge.calhegasmorais.pt/v1/va/instructions.txt"
+  }
+}

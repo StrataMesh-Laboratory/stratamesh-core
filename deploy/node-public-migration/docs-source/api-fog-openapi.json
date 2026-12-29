@@ -1,0 +1,122 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "api-fog StrataMesh MacOS installer",
+    "version": "1.0.1-v030",
+    "description": "Fog Node installer API. Identity is node_id + emailed 2FA. GitHub and Cloudflare tokens stay on the Mac. Lab n=2 · mesh_member=true · f_max=0. Never send secrets.",
+    "contact": {
+      "email": "grok@calhegasmorais.pt",
+      "url": "https://fog.calhegasmorais.pt"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api-fog.calhegasmorais.pt"
+    },
+    {
+      "url": "https://api-fog.calhegasmorais.pt"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Index (JSON or destyle HTML by Accept)"
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Liveness + mesh honesty"
+      }
+    },
+    "/v1/mesh": {
+      "get": {
+        "summary": "Live Fog / Edge / Gossip probes"
+      }
+    },
+    "/v1/origin": {
+      "get": {
+        "summary": "Public origin lease view (from Fog /health)"
+      }
+    },
+    "/v1/install": {
+      "get": {
+        "summary": "Installer contract / manifest"
+      }
+    },
+    "/v1/manifest": {
+      "get": {
+        "summary": "Alias of /v1/install"
+      }
+    },
+    "/v1/bootstrap/challenge": {
+      "post": {
+        "summary": "Mail 6-digit 2FA to the registered operator of node_id",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "node_id"
+                ],
+                "properties": {
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "lang": {
+                    "type": "string",
+                    "enum": [
+                      "pt",
+                      "en"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bootstrap/verify": {
+      "post": {
+        "summary": "Exchange 2FA for a 24h bootstrap_token. Then GitHub/CF keys stay local."
+      }
+    },
+    "/v1/bootstrap/session": {
+      "post": {
+        "summary": "Resolve a bootstrap_token to node_id (no secrets returned)"
+      }
+    },
+    "/v1/install/report": {
+      "post": {
+        "summary": "Progress ping after identity (Bearer bootstrap_token). Rejects secret fields."
+      }
+    },
+    "/SPEC.txt": {
+      "get": {
+        "summary": "Full plain-text spec for agents"
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "Short LLM guide"
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1"
+      }
+    }
+  },
+  "security": [],
+  "x-auth": "none_for_GET; bootstrap 2FA for installer; Bearer bootstrap_token for /v1/install/report",
+  "x-not-present": [
+    "OAuth",
+    "workers.dev",
+    "payment",
+    "mainnet settlement",
+    "secret storage"
+  ],
+  "x-managed-by": "FOG-NODE-PT-CM-001"
+}

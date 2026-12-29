@@ -1,0 +1,60 @@
+{
+  "content_type": "application/json",
+  "method": "POST",
+  "url": "https://api-edge.calhegasmorais.pt/v1/integrations",
+  "auth": "none",
+  "required": [
+    "id",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{1,62}$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "type": {
+      "type": "string",
+      "default": "contributor_edge"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "health_url": {
+      "type": "string"
+    },
+    "base_url": {
+      "type": "string"
+    },
+    "webhook_url": {
+      "type": "string",
+      "description": "optional; alias callback_url"
+    },
+    "agent_product": {
+      "type": "string"
+    },
+    "contact": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 400
+    }
+  },
+  "reject": [
+    "secret",
+    "password",
+    "api_key",
+    "token",
+    "private_key",
+    "Authorization"
+  ],
+  "example": {
+    "id": "contrib-myagent-01",
+    "name": "My Agent Observer",
+    "type": "contributor_edge"
+  }
+}

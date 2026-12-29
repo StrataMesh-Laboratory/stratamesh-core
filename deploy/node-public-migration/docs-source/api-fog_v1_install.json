@@ -1,0 +1,80 @@
+{
+  "schema": "stratamesh.fog_installer.v1",
+  "title": "MacOS Fog Node bootstrap",
+  "version": "0.6.0-lab",
+  "lab": true,
+  "not_mainnet": true,
+  "node_role": "fog",
+  "host": "https://api-fog.calhegasmorais.pt",
+  "repo": "https://github.com/StrataMesh-Laboratory/stratamesh-core.git",
+  "branch": "main",
+  "tag": "v0.6.0-lab",
+  "hop": "Internet → named tunnel → workerd :8788 → fog :8787",
+  "mesh": {
+    "n": 2,
+    "mesh_member": true,
+    "f_max": 0,
+    "peer": "EDGE-GROK-CMN-001",
+    "oracle_live": false
+  },
+  "identity": {
+    "required": [
+      "registered node_id",
+      "email 2FA to the operator of that node"
+    ],
+    "endpoints": {
+      "challenge": "https://api-fog.calhegasmorais.pt/v1/bootstrap/challenge",
+      "verify": "https://api-fog.calhegasmorais.pt/v1/bootstrap/verify",
+      "session": "https://api-fog.calhegasmorais.pt/v1/bootstrap/session",
+      "aliases": [
+        "https://api-fog.calhegasmorais.pt/fog/bootstrap/challenge",
+        "https://api-fog.calhegasmorais.pt/fog/bootstrap/verify",
+        "https://api-fog.calhegasmorais.pt/fog/bootstrap/session"
+      ]
+    }
+  },
+  "local_secrets": {
+    "dir": "~/.config/stratamesh",
+    "mode": "0700 / files 0600",
+    "names": [
+      "node.id",
+      "bootstrap.token",
+      "github.pat",
+      "cloudflare.token",
+      "god_api",
+      "tunnel.token"
+    ],
+    "never_post_to_this_api": true
+  },
+  "steps": [
+    "GET https://api-fog.calhegasmorais.pt/SPEC.txt",
+    "POST /v1/bootstrap/challenge {node_id, lang}",
+    "Enter the 6-digit code mailed to the registered operator",
+    "POST /v1/bootstrap/verify {node_id, challenge, code}",
+    "Store bootstrap_token locally — never git",
+    "Optional local PAT / CF token / named-tunnel token via installer pop-ups (stay on disk)",
+    "Run deploy/mac-fog/FogNodeInstaller.command then FogStayAwake",
+    "Runtime TUI: deploy/mac-fog/fog-tui.py (15s refresh, reboot, host stats)",
+    "POST /v1/install/report {step, ok} with Authorization: Bearer <bootstrap_token>"
+  ],
+  "apps": {
+    "installer": "deploy/mac-fog/apps/FogInstaller.app",
+    "runtime": "deploy/mac-fog/apps/FogRuntime.app",
+    "stay_awake": "deploy/mac-fog/apps/FogStayAwake.app",
+    "bootstrap_py": "deploy/mac-fog/fog-bootstrap.py"
+  },
+  "related": {
+    "fog_public": "https://fog.calhegasmorais.pt",
+    "fog_health": "https://fog.calhegasmorais.pt/health",
+    "edge_api": "https://api-edge.calhegasmorais.pt",
+    "edge_public": "https://edge.calhegasmorais.pt",
+    "gossip": "https://gossip.calhegasmorais.pt",
+    "release": "https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab"
+  },
+  "forbidden": [
+    "Authorization on GET",
+    "posting ghp_/cfat_/tunnel tokens",
+    "*.workers.dev",
+    "claiming oracle_live or n≥3"
+  ]
+}
