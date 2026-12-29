@@ -1,0 +1,65 @@
+import { rewrites, serviceRoutes } from './links.mjs';
+import { casaStyle } from './casa-style.mjs';
+import { nodePublicAssets } from './public-assets.mjs';
+const ROOT='https://node.spencer-morais.pt';
+const OLD_REGISTRY='https://github.com/StrataMesh-Laboratory/calhegas-morais-node';
+const NEW_REGISTRY='https://github.com/StrataMesh-Laboratory/spencer-morais-node';
+const JSON_PATHS=new Set(['/status/','/aiops/','/academy/','/gossip/']);
+const MAX_JSON=128*1024;
+const SIGNED=['Signature','Signature-Input','Content-Digest','Digest','X-Signature','X-Content-Signature'];
+function isObject(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)}
+function replaceExact(o,k,old,next){if(isObject(o)&&o[k]===old){o[k]=next;return true}return false}
+// Do not change any node_id, canonical signed CLP/PPC payload, timestamp, operator, auth or upstream origin.
+export function publicJson(path,j){
+ if(!isObject(j)||['signature','signature_input','content_digest','hmac','signed_payload'].some(k=>Object.hasOwn(j,k)))return false;
+ let changed=false;
+ const put=(o,k,a,b)=>{if(replaceExact(o,k,a,b))changed=true};
+ if(path==='/status/'&&j.node_id==='FOG-NODE-PT-CM-001'&&isObject(j.foundation?.node)&&j.foundation.node.node_id===j.node_id&&isObject(j.links)){
+  put(j,'name','Calhegas Morais','Spencer-Morais Node');
+  put(j,'name_pt','Nó de Névoa Calhegas Morais','Nó de Névoa Spencer-Morais');
+  put(j.foundation.node,'name','Calhegas Morais Node','Spencer-Morais Node');
+  put(j.links,'site','https://calhegasmorais.pt/',ROOT+'/');
+  put(j.links,'node_registry',OLD_REGISTRY,NEW_REGISTRY);
+ }else if(path==='/aiops/'&&typeof j.service==='string'&&j.service.toLowerCase().includes('aiops')){
+  put(j,'mandate','Continuous development and operations of the Calhegas Morais Fog Node — not health-check theatre','Continuous development and operations of the Spencer-Morais Node — not health-check theatre');
+ }else if(path==='/academy/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('academy')){put(j,'host','https://academy.calhegasmorais.pt',ROOT+'/academy')}
+ else if(path==='/gossip/'&&j.service&&typeof j.service==='string'&&j.service.toLowerCase().includes('gossip')){if(replaceExact(j,'host','gossip.calhegasmorais.pt','node.spencer-morais.pt')){j.base_path='/gossip';j.public_url=ROOT+'/gossip/';changed=true}}
+ return changed;
+}
+function eligible(req,u){return u.hostname==='node.spencer-morais.pt'&&u.protocol==='https:'&&!u.search&&!req.headers.has('Range')&&['GET','HEAD'].includes(req.method)&&(Object.hasOwn(rewrites,u.pathname)||JSON_PATHS.has(u.pathname));}
+function headersFor(upstream,json=false){const h=new Headers(upstream.headers);h.delete('Content-Length');h.delete('ETag');h.delete('Last-Modified');if(json)h.delete('Content-Encoding');else h.set('Cache-Control','no-store');return h}
+async function boundedJSON(upstream){
+ const size=upstream.headers.get('Content-Length');if(size!==null&&Number(size)>MAX_JSON)return null;
+ const copy=upstream.clone();if(!copy.body)return null;const reader=copy.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let s='',n=0;
+ try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>MAX_JSON){void reader.cancel().catch(()=>{});return null}s+=decoder.decode(value,{stream:true})}s+=decoder.decode();return JSON.parse(s)}catch{void reader.cancel().catch(()=>{});return null}
+}
+function textRewriter(from,to){let text='',bypass=false;return {text(t){if(bypass){if(t.lastInTextNode)bypass=false;return}text+=t.text;if(t.lastInTextNode){t.replace(text.split(from).join(to),{html:false});text='';return}if(text.length>16384){t.replace(text,{html:false});text='';bypass=true;return}t.remove()}}}
+function htmlRewriter(path){
+ const table=rewrites[path];let r=new HTMLRewriter().on('a[href]',{element(e){const href=e.getAttribute('href');if(!Object.hasOwn(table,href))return;const target=table[href];if(target)e.setAttribute('href',target);else{e.tagName='span';for(const k of ['href','target','rel','download','ping','tabindex','onclick'])e.removeAttribute(k);e.setAttribute('data-node-link','unavailable');e.append(' (ligação indisponível)',{html:false})}}});
+ if(path==='/fund/')r=r.on(`a[href="${OLD_REGISTRY}"]`,{element(e){e.setAttribute('href',NEW_REGISTRY);e.setInnerContent('spencer-morais-node',{html:false})}}).on('link[rel="canonical"][href="https://fund.calhegasmorais.pt/"]',{element(e){e.setAttribute('href',ROOT+'/fund/')}});
+ if(path==='/edge/')r=r.on('p.quote',textRewriter('a mirror of calhegasmorais.pt','a mirror of node.spencer-morais.pt')).on('link[rel="canonical"][href="https://edge.calhegasmorais.pt/"]',{element(e){e.setAttribute('href',ROOT+'/edge/')}}).on('meta[property="og:url"][content="https://edge.calhegasmorais.pt/"]',{element(e){e.setAttribute('content',ROOT+'/edge/')}}).on('link[href]',{element(e){const h=e.getAttribute('href');const icons=['/favicon.ico','/favicon-32.png','/apple-touch-icon.png'];for(const p of icons)if(h==='https://calhegasmorais.pt'+p)e.setAttribute('href',ROOT+p)}}).on('meta[name="agent-catalog"][content="https://edge.calhegasmorais.pt/.well-known/agent-catalog.json"]',{element(e){e.setAttribute('content',ROOT+'/edge/agent-catalog.json')}}).on('script[type="application/ld+json"]',textRewriter('https://edge.calhegasmorais.pt','https://node.spencer-morais.pt/edge/'));
+ return r.on('head',{element(e){e.append('<style id="csm-node-casa-style">'+casaStyle+'</style>',{html:true})}});
+}
+export default {async fetch(req,env){
+ const u=new URL(req.url);
+ const asset=await nodePublicAssets(req,env);if(asset)return asset;
+ const target=(u.hostname==='node.spencer-morais.pt'&&u.protocol==='https:'&&['GET','HEAD'].includes(req.method)&&!req.headers.has('Range'))?serviceRoutes[u.pathname]:undefined;
+ if(target&&env[target[0]]){
+  const dest=new URL(u);dest.pathname=target[1];const h=new Headers();for(const k of ['Accept','Accept-Language','User-Agent'])if(req.headers.has(k))h.set(k,req.headers.get(k));
+  const forwarded=new Request(dest,{method:req.method,headers:h});const r=await env[target[0]].fetch(forwarded);
+  const family=target[0]==='FUND'?'/fund/':target[0]==='EDGE'?'/edge/':null;
+  if(r.status===200&&/^text\/html(?:\s*;|$)/i.test(r.headers.get('Content-Type')||'')&&!r.headers.has('Set-Cookie')&&!SIGNED.some(k=>r.headers.has(k))){const hh=headersFor(r);if(req.method==='HEAD')return new Response(null,{status:r.status,headers:hh});let rw=family?htmlRewriter(family):new HTMLRewriter().on('head',{element(e){e.append('<style id="csm-node-casa-style">'+casaStyle+'</style>',{html:true})}});if(target[0]==='ENI_PAY')rw=rw.on('a[href="https://eni.calhegasmorais.pt/"]',{element(e){e.setAttribute('href',ROOT+'/eni/')}}).on('a[href="https://calhegasmorais.pt/"]',{element(e){e.setAttribute('href',ROOT+'/');e.setInnerContent('Spencer-Morais Node',{html:false})}});const b=rw.transform(r);return new Response(b.body,{status:r.status,headers:hh})}
+  return r;
+ }
+ const upstream=await env.PRIOR.fetch(req);
+ if(!eligible(req,u)||upstream.status!==200||upstream.headers.has('Set-Cookie')||SIGNED.some(k=>upstream.headers.has(k)))return upstream;
+ const ct=upstream.headers.get('Content-Type')||'';
+ if(JSON_PATHS.has(u.pathname)&&/^application\/json(?:\s*;|$)/i.test(ct)){
+  if(req.method==='HEAD')return new Response(null,{status:upstream.status,headers:headersFor(upstream,true)});
+  const j=await boundedJSON(upstream);if(j===null||!publicJson(u.pathname,j))return upstream;
+  return new Response(JSON.stringify(j,null,2)+'\n',{status:upstream.status,headers:headersFor(upstream,true)});
+ }
+ if(!Object.hasOwn(rewrites,u.pathname)||!/^text\/html(?:\s*;|$)/i.test(ct))return upstream;
+ const h=headersFor(upstream);if(req.method==='HEAD')return new Response(null,{status:upstream.status,headers:h});
+ const body=htmlRewriter(u.pathname).transform(upstream);return new Response(body.body,{status:upstream.status,headers:h});
+}};
