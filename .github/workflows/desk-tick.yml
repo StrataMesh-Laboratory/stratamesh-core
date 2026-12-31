@@ -27,6 +27,8 @@ jobs:
       DESK_TICK_OUT: ${{ github.workspace }}/artifacts
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check canonical probe contracts (offline)
+        run: python3 ops/lib/test_desk_tick_canonical.py
       - name: desk-tick
         id: tick
         run: python3 ops/bin/desk-tick.py

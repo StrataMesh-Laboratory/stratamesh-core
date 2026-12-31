@@ -1,25 +1,20 @@
 {
-  "ua": "StrataMesh-DeskTick/1.1 (+https://github.com/StrataMesh-Laboratory/stratamesh-core)",
-  "never": ["workers.dev", "status.calhegasmorais.pt/status"],
-  "core": [
-    "https://status.calhegasmorais.pt/health",
-    "https://fog.calhegasmorais.pt/health",
-    "https://gossip.calhegasmorais.pt/health",
-    "https://edge.calhegasmorais.pt/health"
-  ],
-  "health": [
-    "https://calhegasmorais.pt/",
-    "https://status.calhegasmorais.pt/health",
-    "https://fog.calhegasmorais.pt/health",
-    "https://gossip.calhegasmorais.pt/health",
-    "https://gossip.calhegasmorais.pt/have",
-    "https://origin.calhegasmorais.pt/",
-    "https://edge.calhegasmorais.pt/health",
-    "https://fund.calhegasmorais.pt/health",
-    "https://calhegasmorais.pt/api/v1/holons/health"
-  ],
-  "fog_status": "https://fog.calhegasmorais.pt/status",
-  "session_expected_http": {
-    "https://edge.calhegasmorais.pt/health": [429, 530]
+  "ua": "StrataMesh-DeskTick/1.2 (+https://github.com/StrataMesh-Laboratory/stratamesh-core)",
+  "canonical_origin": "https://node.spencer-morais.pt",
+  "never": ["workers.dev", "https://node.spencer-morais.pt/status/status"],
+  "probes": {
+    "/": {"kind": "site"},
+    "/status/health": {"kind": "service", "service": "stratamesh-status", "node_id": "FOG-NODE-PT-CM-001"},
+    "/fog/health": {"kind": "fog"},
+    "/gossip/health": {"kind": "service", "service": "stratamesh-gossip"},
+    "/api-fog/v1/origin": {"kind": "origin"},
+    "/edge/health": {"kind": "service", "service": "stratamesh-edge-grok", "node_id": "EDGE-GROK-CMN-001", "session_expected_http": [429, 530]},
+    "/fund/api/v1/lab-progress": {"kind": "document", "schema": "desk.lab.progress.v1"},
+    "/api/v1/holons/health": {"kind": "service", "service": "stratamesh-holons"}
+  },
+  "unmapped": {
+    "gossip /have": "No verified canonical read-only mapping; /peers is a different observation.",
+    "fund /health": "No verified canonical health mapping; lab-progress is a document, not service health.",
+    "fog /status": "No verified canonical status mapping; honesty checks reuse the single Fog health response."
   }
 }

@@ -16,44 +16,34 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ZONE = "calhegasmorais.pt"
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "ops/lib"))
-from gha_observe import TRANSIENT_HTTP, is_hold_http  # noqa: E402
 
+# Configuration is required. Never silently resurrect a retired endpoint.
+_PROBES = json.loads((ROOT / "ops/config/health-probes.json").read_text())
+ORIGIN = _PROBES["canonical_origin"]
+if ORIGIN != "https://node.spencer-morais.pt":
+    raise ValueError("unexpected canonical Node origin")
+ROUTES = _PROBES["probes"]
+NEVER = tuple(x.lower() for x in _PROBES["never"])
+if "/fog/health" not in ROUTES or any(
+    not path.startswith("/") or path.startswith("//") or "?" in path or "#" in path
+    or "\\" in path or ".." in path or "workers.dev" in path.lower()
+    or any(block in (ORIGIN + path).lower() for block in NEVER)
+    for path in ROUTES
+):
+    raise ValueError("invalid or forbidden desk-tick route")
+HEALTH = [ORIGIN + path for path in ROUTES]
+FOG_HEALTH = ORIGIN + "/fog/health"
+UA = _PROBES["ua"]
+UNMAPPED = _PROBES.get("unmapped", {})
+MAX_BODY = 128 * 1024
+ORIGIN_SOURCE = "https://fog-origin.spencer-morais.pt/health"
 
-def _load_probes() -> dict[str, Any]:
-    p = ROOT / "ops/config/health-probes.json"
-    if p.is_file():
-        return json.loads(p.read_text())
-    return {}
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
 
-
-_PROBES = _load_probes()
-CORE_HEALTH = set(_PROBES.get("core") or [
-    f"https://status.{ZONE}/health",
-    f"https://fog.{ZONE}/health",
-    f"https://gossip.{ZONE}/health",
-    f"https://edge.{ZONE}/health",
-])
-HEALTH = list(_PROBES.get("health") or [
-    f"https://{ZONE}/",
-    f"https://status.{ZONE}/health",
-    f"https://fog.{ZONE}/health",
-    f"https://gossip.{ZONE}/health",
-    f"https://origin.{ZONE}/",
-    f"https://edge.{ZONE}/health",
-    f"https://fund.{ZONE}/health",
-])
-FOG_STATUS = _PROBES.get("fog_status") or f"https://fog.{ZONE}/status"
-UA = _PROBES.get("ua") or "StrataMesh-DeskTick/1.1 (+https://github.com/StrataMesh-Laboratory/stratamesh-core)"
-# EDGE hop is session (non-continuous). WAF/timeout/530 = HOLD via gha_observe.
-SESSION_EXPECTED_HTTP = {
-    str(k): {int(x) for x in (v or [])}
-    for k, v in (_PROBES.get("session_expected_http") or {
-        f"https://edge.{ZONE}/health": [429, 530, 403, 0],
-    }).items()
-}
 CF_ACCOUNT = os.environ.get("CF_ACCOUNT") or "f3645fcb56675cf7250d8ba7358eb252"
 CF_DAILY = 100_000
 
@@ -71,40 +61,83 @@ def _secret(name: str) -> str:
     return ""
 
 
-def fetch(url: str, timeout: int = 15, accept: str = "*/*") -> dict[str, Any]:
-    low = url.lower()
-    if "workers.dev" in low:
-        return {"url": url, "ok": False, "error": "STASIS workers.dev forbidden", "http": 0}
-    if low.rstrip("/").endswith("status.calhegasmorais.pt/status"):
-        return {"url": url, "ok": False, "error": "never status-worker /status", "http": 0}
-    if accept == "*/*" and low.rstrip("/").endswith("/health"):
-        accept = "application/json"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": UA, "Accept": accept},
-        method="GET",
-    )
+def validate_response(url: str, final_url: str, status: int, headers: Any, raw: bytes) -> dict[str, Any]:
+    """Validate the actual endpoint and its contract, not a redirect or an HTTP envelope."""
+    cfg = ROUTES.get(url.removeprefix(ORIGIN)) if url.startswith(ORIGIN + "/") else None
+    ct = headers.get("Content-Type") or ""
+    result = {"url": url, "final_url": final_url, "http": status, "ct": ct,
+              "ok": False, "kind": cfg["kind"] if cfg else "unknown"}
+    def reject(msg):
+        return {**result, "error": msg}
+    if cfg is None or final_url != url:
+        return reject("unverified destination")
+    if status != 200:
+        return reject("non-200")
+    if len(raw) > MAX_BODY:
+        return reject("body too large")
+    if cfg["kind"] == "site":
+        if ct.split(";")[0].strip().lower() != "text/html":
+            return reject("not HTML")
+        page = raw.decode("utf-8", "replace")
+        if "Spencer-Morais Node" not in page or "Laboratório em manutenção" in page:
+            return reject("site identity or maintenance")
+        return {**result, "ok": True, "observation": "public site only"}
+    if ct.split(";")[0].strip().lower() != "application/json":
+        return reject("not JSON")
+    try:
+        body = json.loads(raw)
+    except (ValueError, UnicodeError):
+        return reject("invalid JSON")
+    if not isinstance(body, dict):
+        return reject("unexpected JSON shape")
+    result["body"] = body
+    if isinstance(body.get("http"), int) and not 200 <= body["http"] < 300:
+        result["upstream_http"] = body["http"]
+        return reject("upstream unavailable")
+    if body.get("ok") is False or body.get("status") in ("error", "degraded", "unverified"):
+        return reject("reported unavailable")
+    kind = cfg["kind"]
+    if kind == "service":
+        if body.get("status") != "ok" or body.get("service") != cfg["service"]:
+            return reject("wrong service identity or health")
+        if "node_id" in cfg and body.get("node_id") != cfg["node_id"]:
+            return reject("wrong node identity")
+    elif kind == "fog":
+        if body.get("node_id") != "FOG-NODE-PT-CM-001" or not (
+            body.get("status") in ("ok", "operational") or body.get("ok") is True
+        ):
+            return reject("unverified Fog identity or health")
+    elif kind == "origin":
+        if (headers.get("X-Node-Mesh-Observation") != "canonical-read-only"
+            or body.get("source") != ORIGIN_SOURCE or body.get("ok") is not True
+            or body.get("origin") != "macbook" or body.get("http") != 200):
+            return reject("unverified primary origin observation")
+    elif kind == "document":
+        if body.get("schema") != cfg["schema"]:
+            return reject("wrong document schema")
+    else:
+        return reject("unknown probe contract")
+    return {**result, "ok": True, "observation":
+            "document only; not Fund health" if kind == "document" else
+            "endpoint response; not physical or mesh proof"}
+
+
+def fetch(url: str, timeout: int = 15) -> dict[str, Any]:
+    cfg = ROUTES.get(url.removeprefix(ORIGIN)) if url.startswith(ORIGIN + "/") else None
+    if cfg is None:
+        return {"url": url, "ok": False, "error": "forbidden or unmapped URL", "http": 0}
+    accept = "text/html" if cfg["kind"] == "site" else "application/json"
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept}, method="GET")
     t0 = datetime.now(timezone.utc)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read()
-            dt = (datetime.now(timezone.utc) - t0).total_seconds()
-            ct = r.headers.get("Content-Type") or ""
-            body: Any
-            try:
-                body = json.loads(raw.decode() or "{}")
-            except Exception:
-                body = {"_text": raw[:240].decode("utf-8", "replace")}
-            return {
-                "url": url,
-                "ok": 200 <= r.status < 400,
-                "http": r.status,
-                "ms": int(dt * 1000),
-                "ct": ct,
-                "body": body,
-            }
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=timeout) as r:
+            raw = r.read(MAX_BODY + 1)
+            result = validate_response(url, r.geturl(), r.status, r.headers, raw)
+            result["ms"] = int((datetime.now(timezone.utc) - t0).total_seconds() * 1000)
+            return result
     except urllib.error.HTTPError as e:
-        return {"url": url, "ok": False, "http": e.code, "error": str(e.reason), "ms": 0}
+        return {"url": url, "final_url": e.geturl(), "redirect_location": e.headers.get("Location"),
+                "ok": False, "http": e.code, "error": str(e.reason), "ms": 0}
     except Exception as e:
         return {"url": url, "ok": False, "http": 0, "error": f"{type(e).__name__}: {e}", "ms": 0}
 
@@ -181,15 +214,16 @@ def honesty(fog_status: dict[str, Any]) -> list[str]:
     holds: list[str] = []
     body = fog_status.get("body") if isinstance(fog_status.get("body"), dict) else {}
     if not fog_status.get("ok"):
-        if is_hold_http(fog_status.get("http")):
-            return []
-        holds.append("fog /status not 200 (tunnel/Fog process)")
+        # Failure is already recorded in the health observation.
+        holds.append("Fog honesty unavailable; no validated Fog response")
         return holds
     n = body.get("n")
-    if body.get("mesh_member") is True and (n is None or int(n) < 2):
+    def count(value):
+        return value if type(value) is int and value >= 0 else 0
+    if body.get("mesh_member") is True and (n is None or count(n) < 2):
         holds.append("honesty: mesh_member true while n<2")
     prov = body.get("mesh_provision") if isinstance(body.get("mesh_provision"), dict) else {}
-    if prov.get("mesh_member") is True and int(prov.get("n") or n or 0) < 2:
+    if prov.get("mesh_member") is True and count(prov.get("n") if prov.get("n") is not None else n) < 2:
         holds.append("honesty: mesh_provision.mesh_member true while n<2")
     if body.get("oracle_live") is True:
         holds.append("honesty: oracle_live true")
@@ -205,18 +239,19 @@ def markdown(report: dict[str, Any]) -> str:
         "",
         f"ok={report['ok']}  fails={len(report['fails'])}  probes={report['ok_probes']}/{report['n_probes']}",
         "",
-        "| URL | HTTP | ms | note |",
-        "|---|---:|---:|---|",
+        "| URL | final URL | HTTP / upstream | ms | observation |",
+        "|---|---|---:|---:|---|",
     ]
     for p in report["probes"]:
-        note = p.get("error") or (
-            (p.get("body") or {}).get("version")
-            if isinstance(p.get("body"), dict)
-            else ""
-        )
+        note = p.get("error") or p.get("observation") or ""
         if p.get("session_expected"):
             note = f"session-expected http={p.get('http')} (EDGE hop, not Fog P0)"
-        lines.append(f"| `{p['url']}` | {p.get('http', 0)} | {p.get('ms', 0)} | {note} |")
+        final = p.get("final_url") or "unverified"
+        upstream = p.get("upstream_http")
+        codes = str(p.get("http", 0)) + (f" / {upstream}" if upstream is not None else "")
+        lines.append(f"| `{p['url']}` | `{final}` | {codes} | {p.get('ms', 0)} | {note or p.get('observation', '')} |")
+    lines += ["", "## Unmapped observations (not counted healthy)"]
+    lines += [f"- {k}: {v}" for k, v in report["unmapped"].items()]
     metab = report.get("metabolism")
     if metab:
         lines += ["", "## cf-worker-req", f"```json\n{json.dumps(metab, indent=2)}\n```"]
@@ -230,19 +265,19 @@ def markdown(report: dict[str, Any]) -> str:
 def main() -> int:
     now = datetime.now(timezone.utc)
     probes = [fetch(u) for u in HEALTH]
-    fog = fetch(FOG_STATUS, accept="application/json")
+    fog = next(p for p in probes if p["url"] == FOG_HEALTH)
     holds: list[str] = honesty(fog)
     hard: list[str] = []
     for p in probes:
-        if "workers.dev" in (p.get("url") or "").lower():
-            hard.append(f"workers.dev {p['url']}")
-        if not p.get("ok") and p["url"] in CORE_HEALTH:
+        if not p.get("ok"):
             http = int(p.get("http") or 0)
-            allowed = SESSION_EXPECTED_HTTP.get(p["url"]) or set()
-            if http in allowed or is_hold_http(http):
+            cfg = ROUTES[p["url"].removeprefix(ORIGIN)]
+            if http in cfg.get("session_expected_http", []):
                 p["session_expected"] = True
                 continue
-            holds.append(f"health down {p['url']} http={p.get('http')} {p.get('error') or ''}")
+            holds.append(f"unverified {p['url']} http={http} {p.get('error') or ''}")
+    if UNMAPPED:
+        holds.append("unmapped legacy observations: " + ", ".join(UNMAPPED))
 
     email = os.environ.get("CLOUDFLARE_EMAIL") or "amcmorais@icloud.com"
     token = _secret("GOD_API") or _secret("CLOUDFLARE_API_TOKEN")
@@ -262,8 +297,14 @@ def main() -> int:
         "fails": fails,
         "n_probes": len(probes),
         "ok_probes": ok_probes,
+        "n_unmapped": len(UNMAPPED),
+        "validated_health_probes": sum(1 for p in probes if p.get("ok") and p.get("kind") in ("service", "fog", "origin")),
+        "mesh_membership_verified": False,
         "probes": probes,
+        "unmapped": UNMAPPED,
         "fog_status": {
+            "source": FOG_HEALTH,
+            "verified": fog.get("ok") is True,
             "http": fog.get("http"),
             "version": (fog.get("body") or {}).get("version") if isinstance(fog.get("body"), dict) else None,
             "mesh_member": (fog.get("body") or {}).get("mesh_member") if isinstance(fog.get("body"), dict) else None,
