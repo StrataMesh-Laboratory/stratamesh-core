@@ -2,7 +2,7 @@
 
 StrataMesh is an experimental Distributed Ledger Technology (DLT) protocol and network that coordinates computing resources, shared records and economic relations between participating subjects. This repository contains the protocol implementation, architecture, reference specifications, test fixtures and research documentation of the [StrataMesh Laboratory](https://github.com/StrataMesh-Laboratory/stratamesh-laboratory).
 
-The **Spencer-Morais Node** (SMN), in Lisbon, is the reference Fog implementation of StrataMesh. Its recorded protocol identifier is `FOG-NODE-PT-CM-001`. The project is part of the research activity of [Casa Spencer-Morais](https://www.spencer-morais.pt/), under the institutional operator designation **ISM**, in latent mode. This is a non-commercial, pre-mainnet laboratory; existing commitments and registered records are preserved.
+The **Spencer-Morais Node** (SMN), in Lisbon, is the reference Fog implementation of StrataMesh. Its current identifier is `FOG-NODE-PT-SM-001` (PT-SM-001), and its canonical public endpoint is <https://node.spencer-morais.pt/>. All prior publications identifying the node by the CM designation, CM identifier or former node domain are superseded by this current identity. Those references are legacy and must not be used as current topology. The project is part of the research activity of [Casa Spencer-Morais](https://www.spencer-morais.pt/), under the institutional operator designation **ISM**, in latent mode. This is a non-commercial, pre-mainnet laboratory. Earlier node-identity and endpoint records are superseded by the current SM identity.
 
 ## Project map
 
@@ -33,7 +33,7 @@ The [canonical bilingual glossary](GLOSSARY.md) and its [structured JSON](GLOSSA
 ## Laboratory release and operation
 
 - Release: [v0.6.0-lab](https://github.com/StrataMesh-Laboratory/stratamesh-core/releases/tag/v0.6.0-lab), adversarial learning phase P1.
-- The reference topology was designed around two distinct hosts, a Mac Fog and the registered Edge identity `EDGE-GROK-CMN-001`. Observed HTTP reachability, active origin and verified mesh participation are distinct measurements.
+- The reference topology was designed around two distinct hosts, a Mac Fog and an Edge host in a historical, superseded topology description. That diagram is not a statement of current node identity or membership. Observed HTTP reachability, active origin and verified mesh participation are distinct measurements.
 - Public health: [Node status](https://node.spencer-morais.pt/status/) and [Fog health interface](https://node.spencer-morais.pt/fog/health). Historical session-origin observations (`n=1`, `origin=session`, `mac_live=false`) are evidence of that session, not a current availability guarantee.
 - Installation: [Fog Node kit](deploy/fog-node/README.md).
 - API specifications: [Fog API](https://node.spencer-morais.pt/api-fog/SPEC.txt), [Edge API](https://node.spencer-morais.pt/api-edge/SPEC.txt). The documented token interfaces include `/api/v1/token/monetary` and `POST /api/v1/token/burn`; their authorised availability and requirements depend on the documented runtime and access conditions.
