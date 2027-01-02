@@ -623,8 +623,8 @@
       "id": "smn",
       "pt": "Spencer-Morais Node (SMN)",
       "en": "Spencer-Morais Node (SMN)",
-      "definition_pt": "Nó de referência laboratorial em Lisboa, cujo identificador protocolar persistido é FOG-NODE-PT-CM-001.",
-      "definition_en": "Reference laboratory node in Lisbon with persisted protocol identifier FOG-NODE-PT-CM-001.",
+      "definition_pt": "Nó de referência laboratorial em Lisboa, com identificador actual FOG-NODE-PT-SM-001; a identificação CM é legada e foi superada.",
+      "definition_en": "Reference laboratory node in Lisbon with current identifier FOG-NODE-PT-SM-001; the CM identity is superseded legacy.",
       "sources": [
         "docs/REFERENCE-NODE-NOMENCLATURE.md"
       ]
