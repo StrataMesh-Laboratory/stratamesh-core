@@ -1,17 +1,16 @@
 # Spencer-Morais Node — reference naming and transition
 
-Canonical public designation: **Spencer-Morais Node (SMN)**.
+Canonical designation: **Spencer-Morais Node (SMN)**, current identifier `FOG-NODE-PT-SM-001` (PT-SM-001).
 
 - Public node: <https://node.spencer-morais.pt/>
 - Reference registry: <https://github.com/StrataMesh-Laboratory/spencer-morais-node>
-- **Persisted protocol identifier:** `FOG-NODE-PT-CM-001` (historical PT-CM-001). The institutional display name has changed; no new protocol identifier has been minted or substituted.
-- The retired display name is not a current public designation. Earlier signed records and compatibility identifiers remain unmodified.
+- **Superseded legacy identity:** CMN, `FOG-NODE-PT-CM-001` (PT-CM-001) and former node endpoints on calhegasmorais.pt are obsolete. This document supersedes every earlier node-identity or endpoint statement using those designations, including signed or historical records insofar as they describe the current node. They must not be used as evidence of present topology, identity or operational endpoints.
 
-The display name is not an automatic migration of protocol identities, persistent data, keys, signatures, proofs, account names, origin authority, or any historical legal identity or account registration. ISM is the institutional operator designation in latent mode; no legal person or commercial operator is asserted. The current public telephone is Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). Historical registration addresses are not public contacts and remain unchanged in underlying systems.
+The current SM identity supersedes former node identification in all publications and records. Historical signatures and documentary provenance are not rewritten; their former identity descriptions are superseded, not alternative current identities. ISM is the institutional operator designation in latent mode; no legal person or commercial operator is asserted. The current public telephone is Casa Spencer-Morais: [+351 308 800 218](tel:+351308800218). Historical registration addresses are not public contacts and remain unchanged in underlying systems.
 
 ## Previous designation
 
-The Calhegas Morais Node (CMN) and the Spencer-Morais Node (SMN) are one and the same node, which changed its name and domain. CMN is the legacy, extinct designation of this node; its current name is Spencer-Morais Node, served at <https://node.spencer-morais.pt/>. The SMN is the current node itself: it is not a portal or a mirror of the CMN, and no second node called CMN exists. The persisted technical identifier `FOG-NODE-PT-CM-001` is kept for continuity and does not denote another node. The public identifier is PT-SM-001. Node pages on calhegasmorais.pt and its node subdomains redirect permanently (HTTP 301) to https://node.spencer-morais.pt/.
+The Calhegas Morais Node (CMN) and the Spencer-Morais Node (SMN) are one and the same node, which changed its name and domain. CMN is the legacy, extinct designation of this node; its current name is Spencer-Morais Node, served at <https://node.spencer-morais.pt/>. The SMN is the current node itself: it is not a portal or a mirror of the CMN, and no second node called CMN exists. The old CM identifier is superseded; the current identifier is `FOG-NODE-PT-SM-001` (PT-SM-001). Node pages on calhegasmorais.pt and its node subdomains redirect permanently (HTTP 301) to https://node.spencer-morais.pt/.
 
 ## Verified public transition (29 December 2026 UTC)
 
@@ -25,4 +24,4 @@ The canonical Node router now serves the original public frontend with the Casa 
 
 The primary tunnel is configured and presently unavailable. Its persistent standby lease requires a separately verified implementation; no fallback is represented as operational solely on the strength of a metadata response. AUTH, installer bootstrap, personal VA, desk and other protected operations await authorized end-to-end migration; the contracts are retained in the public specifications. Do not send credentials or attempt pending operations. Do not use the historical public domain as a runtime dependency.
 
-The reproducible public deployment source is in `deploy/node-public-migration/`. Production receipts and actual health observations supersede earlier routing proposals, but never relabel historical evidence.
+The reproducible public deployment source is in `deploy/node-public-migration/`. Production receipts and actual health observations supersede earlier routing proposals. All earlier CM node identity and endpoint descriptions are superseded by this document.
